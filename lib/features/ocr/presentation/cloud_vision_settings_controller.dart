@@ -28,12 +28,19 @@ class CloudVisionSettingsState {
   bool get keyringLocked => keyringAvailability == KeyringAvailability.locked;
 }
 
-@Riverpod(keepAlive: true)
+@Riverpod()
 class CloudVisionSettings extends _$CloudVisionSettings {
   @override
   Future<CloudVisionSettingsState> build() {
     ref.watch(cloudVisionStoreProvider);
     return _load();
+  }
+
+  /// Re-probe the keyring. Leaving Ajustes disposes this provider; calling
+  /// this (or opening Ajustes again) must not reuse a cached locked/slow.
+  Future<void> reload() async {
+    state = const AsyncLoading();
+    state = AsyncData(await _load());
   }
 
   Future<CloudVisionSettingsState> _load() async {
@@ -56,9 +63,9 @@ class CloudVisionSettings extends _$CloudVisionSettings {
       final enabled = await store.isEnabled;
       return CloudVisionSettingsState(
         keyringAvailability: availability,
-        // A slow read does not mean the key is gone. If the toggle was on,
-        // there was a key; keep that so the UI does not blank the field.
-        hasKey: enabled,
+        // A slow read does not mean the key is gone. Toggle on (legacy) or
+        // the saved-key hint (toggle off) both keep «Chave salva».
+        hasKey: enabled || await store.hasKeyHint,
         enabled: enabled,
         privacyAccepted: await store.privacyAccepted,
       );
@@ -68,7 +75,7 @@ class CloudVisionSettings extends _$CloudVisionSettings {
       final enabled = await store.isEnabled;
       return CloudVisionSettingsState(
         keyringAvailability: availability,
-        hasKey: enabled,
+        hasKey: enabled || await store.hasKeyHint,
         enabled: enabled,
         privacyAccepted: await store.privacyAccepted,
       );
@@ -81,7 +88,7 @@ class CloudVisionSettings extends _$CloudVisionSettings {
       final enabled = await store.isEnabled;
       return CloudVisionSettingsState(
         keyringAvailability: KeyringAvailability.slow,
-        hasKey: enabled,
+        hasKey: enabled || await store.hasKeyHint,
         enabled: enabled,
         privacyAccepted: await store.privacyAccepted,
       );
@@ -89,7 +96,7 @@ class CloudVisionSettings extends _$CloudVisionSettings {
       final enabled = await store.isEnabled;
       return CloudVisionSettingsState(
         keyringAvailability: KeyringAvailability.locked,
-        hasKey: enabled,
+        hasKey: enabled || await store.hasKeyHint,
         enabled: enabled,
         privacyAccepted: await store.privacyAccepted,
       );

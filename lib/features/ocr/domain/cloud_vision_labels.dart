@@ -18,8 +18,10 @@ abstract final class CloudVisionLabels {
   static const keyringSlow =
       'Armazenamento seguro demorou para responder. '
       'A chave não foi apagada — tente de novo.';
+  static const retryKeyring = 'Tentar de novo';
   static const needKeyFirst = 'Cole uma chave primeiro.';
   static const testOk = 'Chave válida.';
+  static const keySaved = 'Chave salva.';
   static const keyRemoved = 'Chave removida.';
   static const privacyTitle = 'OCR na nuvem';
   static const privacyBody =

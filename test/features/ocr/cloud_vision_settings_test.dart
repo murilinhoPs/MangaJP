@@ -182,7 +182,10 @@ void main() {
         final store = MemoryCloudVisionStore(keyringLocked: true);
         await _openSettings(tester, store: store, size: size);
 
-        expect(find.byKey(CloudVisionKeys.keyringLockedWarning), findsOneWidget);
+        expect(
+          find.byKey(CloudVisionKeys.keyringLockedWarning),
+          findsOneWidget,
+        );
         expect(find.text(CloudVisionLabels.keyringLocked), findsOneWidget);
         expect(find.text(CloudVisionLabels.keyringUnavailable), findsNothing);
         expect(
@@ -311,6 +314,89 @@ void main() {
       expect(_switch(tester).value, isTrue);
       expect(find.text(_fakeKey), findsNothing);
     });
+
+    testWidgets('saving the key shows Chave salva at $label', (tester) async {
+      final store = MemoryCloudVisionStore();
+      await _openSettings(tester, store: store, size: size);
+
+      await tester.enterText(find.byKey(CloudVisionKeys.apiKey), _fakeKey);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.descendant(
+          of: find.byType(SnackBar),
+          matching: find.text(CloudVisionLabels.keySaved),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text(CloudVisionLabels.apiKeySavedHint), findsOneWidget);
+      expect(await store.readApiKey(), _fakeKey);
+      expect(find.text(_fakeKey), findsNothing);
+    });
+
+    testWidgets(
+      'reopening Ajustes after locked re-probes the keyring at $label',
+      (tester) async {
+        final store = MemoryCloudVisionStore(keyringLocked: true);
+        await _openSettings(tester, store: store, size: size);
+
+        expect(find.text(CloudVisionLabels.keyringLocked), findsOneWidget);
+        expect(find.text(CloudVisionLabels.keyringSlow), findsNothing);
+        final firstProbes = store.availabilityProbes;
+        expect(firstProbes, greaterThan(0));
+
+        const HomeRoute().go(tester.element(find.byType(SettingsPage)));
+        await tester.pumpAndSettle();
+        expect(find.byType(HomePage), findsOneWidget);
+
+        const SettingsRoute().go(tester.element(find.byType(HomePage)));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(SettingsPage), findsOneWidget);
+        expect(find.text(CloudVisionLabels.keyringLocked), findsOneWidget);
+        expect(store.availabilityProbes, greaterThan(firstProbes));
+      },
+    );
+
+    testWidgets('Tentar de novo after locked re-probes at $label', (
+      tester,
+    ) async {
+      final store = MemoryCloudVisionStore(keyringLocked: true);
+      await _openSettings(tester, store: store, size: size);
+
+      final firstProbes = store.availabilityProbes;
+      await tester.ensureVisible(find.byKey(CloudVisionKeys.retryKeyring));
+      await tester.tap(find.byKey(CloudVisionKeys.retryKeyring));
+      await tester.pumpAndSettle();
+
+      expect(store.availabilityProbes, greaterThan(firstProbes));
+      expect(find.text(CloudVisionLabels.keyringLocked), findsOneWidget);
+      expect(find.text(CloudVisionLabels.keyringSlow), findsNothing);
+    });
+
+    testWidgets(
+      'hasKey with toggle off and slow keyring keeps Chave salva at $label',
+      (tester) async {
+        final store = MemoryCloudVisionStore(
+          storedKey: _fakeKey,
+          enabledFlag: false,
+          keyringSlow: true,
+        );
+        await _openSettings(tester, store: store, size: size);
+
+        expect(find.text(CloudVisionLabels.apiKeySavedHint), findsOneWidget);
+        expect(find.text(CloudVisionLabels.apiKeyHint), findsNothing);
+        expect(_switch(tester).value, isFalse);
+        expect(
+          tester
+              .widget<TextButton>(find.byKey(CloudVisionKeys.removeKey))
+              .onPressed,
+          isNotNull,
+        );
+        expect(find.text(_fakeKey), findsNothing);
+      },
+    );
   }
 }
 
