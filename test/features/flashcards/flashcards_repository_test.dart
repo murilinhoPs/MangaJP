@@ -581,20 +581,23 @@ void main() {
     },
   );
 
-  test('second suspendByUser is a no-op on state, SRS, logs, and the card', () async {
-    final env = await _openRepo();
-    addTearDown(env.db.close);
-    await _seedWord(env.db, id: 'eat', state: WordState.learning);
-    await _seedCard(env.db, wordId: 'eat', srs: _progressedSrs);
-    await env.cards.suspendByUser('eat');
-    final afterFirst = await _studySnapshot(env.db);
+  test(
+    'second suspendByUser is a no-op on state, SRS, logs, and the card',
+    () async {
+      final env = await _openRepo();
+      addTearDown(env.db.close);
+      await _seedWord(env.db, id: 'eat', state: WordState.learning);
+      await _seedCard(env.db, wordId: 'eat', srs: _progressedSrs);
+      await env.cards.suspendByUser('eat');
+      final afterFirst = await _studySnapshot(env.db);
 
-    await env.cards.suspendByUser('eat');
-    await env.cards.suspendByUser('eat');
+      await env.cards.suspendByUser('eat');
+      await env.cards.suspendByUser('eat');
 
-    expect(await _studySnapshot(env.db), afterFirst);
-    expect(afterFirst.suspendReason, SuspendReason.user.dbValue);
-  });
+      expect(await _studySnapshot(env.db), afterFirst);
+      expect(afterFirst.suspendReason, SuspendReason.user.dbValue);
+    },
+  );
 
   test('suspendByUser without a card is a no-op', () async {
     final env = await _openRepo();
@@ -651,7 +654,7 @@ void main() {
     },
   );
 
-  test('reactivate from known sets learning without resetting SRS', () async {
+  test('reactivate from known is a no-op', () async {
     final env = await _openRepo();
     addTearDown(env.db.close);
     await _seedWord(env.db, id: 'eat', state: WordState.known);
@@ -666,52 +669,74 @@ void main() {
 
     expect(
       (await env.db.select(env.db.userWordStates).get()).single.state,
-      WordState.learning.name,
+      WordState.known.name,
     );
     expect(
       (await env.db.select(env.db.userCards).get()).single.suspendReason,
-      isNull,
+      WordState.known.name,
     );
     expect(await _srsSnapshot(env.db), seeded.srs);
     expect(await env.db.select(env.db.userCards).get(), hasLength(1));
     expect(await env.db.select(env.db.userCardSrs).get(), hasLength(1));
   });
 
-  test('user-suspended due card leaves the queue; reactivate restores SRS', () async {
-    final now = DateTime.utc(2026, 10, 5, 12);
+  test('suspendByUser on known is a no-op', () async {
     final env = await _openRepo();
     addTearDown(env.db.close);
-    await _seedWord(env.db, id: 'eat', state: WordState.learning);
+    await _seedWord(env.db, id: 'eat', state: WordState.known);
     final seeded = await _seedCard(
       env.db,
       wordId: 'eat',
-      srs: (
-        easeFactor: 2.36,
-        intervalDays: 14.0,
-        repetitions: 3,
-        dueAt: now.subtract(const Duration(hours: 1)),
-        phase: 'review',
-        engineId: kSm2JrEngineId,
-      ),
+      srs: _progressedSrs,
+      suspendReason: WordState.known.name,
     );
-    final review = ReviewRepository(env.db, clock: () => now);
+    final before = await _studySnapshot(env.db);
 
-    expect(await review.dueQueue(), hasLength(1));
     await env.cards.suspendByUser('eat');
-    expect(await review.dueQueue(), isEmpty);
-    expect(await _srsSnapshot(env.db), seeded.srs);
 
-    await env.cards.reactivate('eat');
-    final queue = await review.dueQueue();
-    expect(queue, hasLength(1));
-    expect(queue.single.cardId, seeded.cardId);
-    expect(queue.single.srs.easeFactor, seeded.srs.easeFactor);
-    expect(queue.single.srs.intervalDays, seeded.srs.intervalDays);
-    expect(queue.single.srs.repetitions, seeded.srs.repetitions);
-    expect(queue.single.srs.dueAt, seeded.srs.dueAt);
-    expect(queue.single.srs.phase.name, seeded.srs.phase);
+    expect(await _studySnapshot(env.db), before);
+    expect(before.suspendReason, WordState.known.name);
     expect(await _srsSnapshot(env.db), seeded.srs);
   });
+
+  test(
+    'user-suspended due card leaves the queue; reactivate restores SRS',
+    () async {
+      final now = DateTime.utc(2026, 10, 5, 12);
+      final env = await _openRepo();
+      addTearDown(env.db.close);
+      await _seedWord(env.db, id: 'eat', state: WordState.learning);
+      final seeded = await _seedCard(
+        env.db,
+        wordId: 'eat',
+        srs: (
+          easeFactor: 2.36,
+          intervalDays: 14.0,
+          repetitions: 3,
+          dueAt: now.subtract(const Duration(hours: 1)),
+          phase: 'review',
+          engineId: kSm2JrEngineId,
+        ),
+      );
+      final review = ReviewRepository(env.db, clock: () => now);
+
+      expect(await review.dueQueue(), hasLength(1));
+      await env.cards.suspendByUser('eat');
+      expect(await review.dueQueue(), isEmpty);
+      expect(await _srsSnapshot(env.db), seeded.srs);
+
+      await env.cards.reactivate('eat');
+      final queue = await review.dueQueue();
+      expect(queue, hasLength(1));
+      expect(queue.single.cardId, seeded.cardId);
+      expect(queue.single.srs.easeFactor, seeded.srs.easeFactor);
+      expect(queue.single.srs.intervalDays, seeded.srs.intervalDays);
+      expect(queue.single.srs.repetitions, seeded.srs.repetitions);
+      expect(queue.single.srs.dueAt, seeded.srs.dueAt);
+      expect(queue.single.srs.phase.name, seeded.srs.phase);
+      expect(await _srsSnapshot(env.db), seeded.srs);
+    },
+  );
 
   test('listDeck keeps user-suspended cards and lists newest first', () async {
     final env = await _openRepo();
