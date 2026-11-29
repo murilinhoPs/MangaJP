@@ -1,6 +1,7 @@
   pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 0ac8a30c45ef20d4f446aac5d5ee33591bbe833df2abf8b6390a90149d4bfa42  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/caderno2.png
   pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 9ac246d51792644ee806247d1a22a04619a845ab6708ff6fa233301dd2844f2c  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/deck2.png
   pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 fa935158f84556532caca7a49a0b17138dcf1983fc43c57ccd4e40c2361e998f  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/dialog2.png
+  pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 e209aa2942eb9d2a2dc039c8ab03b56c8a56f56d3800d1c29df6ad6ea92b9bd9  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/export2.png
   pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 7dde095b30cc951a8e6b746438e4cdedc6e0035f02770048490c6617fb77df9a  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/falha.png
   pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 176e4f9f0f80c5d15f751b9696f9de2d3029603369e795aef1d034437d9d64fe  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/fallback.png
   pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 94491fc28d9859417f2f325a56f9ee404a90c1dcd2464b9c3d54addca22163fd  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/home2.png
@@ -11,6 +12,8 @@
   pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 ffd97fa081096bed58d4bfd5447577aa50bdf889f80786e319ff851fcdea837a  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/overlay.png
   pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 ae31c375d6b24dfe317f6596b88369cad3a3680c7a1fb228ef40a6c0192231c9  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/privacy.png
   pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 e9cf7caa5ded454a363a2faeeaeeb3b5749ba0e6e4c4038057b32d80313afcb3  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/reativado2.png
+  pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 55ab1a802ccb0e77c7f0b57c579c8fc0a371478a365b447617f6ec7dab557529  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/restore-confirm2.png
+  pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 a91abaa2e3783cfe70b5b118cd6199b0a50733a7df242af10d03b5ce009c70b6  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/restore-ok2.png
   pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 c957c735119c750378c0eac5beea5e6da2ed9fd1a33b5b5534d86779260c423f  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/review2.png
   pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 4197f6ba4f7496cc584b25672d2d000de5dbcf36c136956f3d466a392d3333b1  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/sem-keyring.png
   pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 80809d1e3189c594a38132b0ee8d7863f3f536515330383dc9833bfac8007e74  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/settings2.png
