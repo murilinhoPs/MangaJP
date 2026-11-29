@@ -1,0 +1,4 @@
+  pixelWidth: 1206   pixelHeight: 2622   profile: sRGB IEC61966-2.1 a8c14f2c93a08074f99a1c18d5bd800f2d9f0a92b37852a5bd49efbb986bd670  docs/pr-assets/pr-137/caa34bf5c224206a6552cea668c40881fe844bf9/ios-1-sheet-abre-em-watashi.png
+  pixelWidth: 1206   pixelHeight: 2622   profile: sRGB IEC61966-2.1 8c5b1b9188b3e6024350f10bb77a4341ef0b25e798e65d39657898fa8b2e37e5  docs/pr-assets/pr-137/caa34bf5c224206a6552cea668c40881fe844bf9/ios-2-toque-em-mei-abre-namae.png
+  pixelWidth: 1206   pixelHeight: 2622   profile: sRGB IEC61966-2.1 692e0f0ced8bab96375ba6597926296a540ae5ac082abb5f208e4861e8b5a270  docs/pr-assets/pr-137/caa34bf5c224206a6552cea668c40881fe844bf9/ios-3-ficha-kanji-mei.png
+  pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 2f4265c6838f6a92aad2b8ecc615cea211c6782e462fe688f386915dfba669c5  docs/pr-assets/pr-137/caa34bf5c224206a6552cea668c40881fe844bf9/mac-drawer-toque-em-mei.png

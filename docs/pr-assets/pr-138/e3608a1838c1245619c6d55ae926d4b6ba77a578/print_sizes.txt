@@ -1,0 +1,6 @@
+  pixelWidth: 1206   pixelHeight: 2622   profile: sRGB IEC61966-2.1 4485487866644944966c8128d58f367ba8857b591d1f6ff2a3e802ea05b2b2a7  docs/pr-assets/pr-138/e3608a1838c1245619c6d55ae926d4b6ba77a578/ios-1-chips-com-particulas.png
+  pixelWidth: 1206   pixelHeight: 2622   profile: sRGB IEC61966-2.1 5d3783ee9a37eff4236fd475360fc2a3686baa9c66072b8eb81f336531853e79  docs/pr-assets/pr-138/e3608a1838c1245619c6d55ae926d4b6ba77a578/ios-2-chip-namae.png
+  pixelWidth: 1206   pixelHeight: 2622   profile: sRGB IEC61966-2.1 9af5cf35fe84b8b5034eeaacafef8f3709037feca2b908010516002cc0ec9fc1  docs/pr-assets/pr-138/e3608a1838c1245619c6d55ae926d4b6ba77a578/ios-3-balao2-chips.png
+  pixelWidth: 1206   pixelHeight: 2622   profile: sRGB IEC61966-2.1 9267c9e1583482d086bcbd58a22d64c2e8791411957ee0100f2af680b94e4b61  docs/pr-assets/pr-138/e3608a1838c1245619c6d55ae926d4b6ba77a578/ios-4-pagina-reaberta-sem-imagem.png
+  pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 a54e5ea1b7b3dcd99f6d7e60edd82e83e14ee23578d2dc62578a40b1633cc6bb  docs/pr-assets/pr-138/e3608a1838c1245619c6d55ae926d4b6ba77a578/mac-1-drawer-chips-ni.png
+  pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 0f2f575f782f78bbb1ced8414b93e2f9e14a4f937d9de05f618c17632e8694f0  docs/pr-assets/pr-138/e3608a1838c1245619c6d55ae926d4b6ba77a578/mac-2-chip-kamareta.png
