@@ -74,14 +74,67 @@ class DictionaryLookup {
     return missAt(text, tapIndex: tapIndex)?.surface;
   }
 
-  /// Whether every JMdict sense of [seq] is a particle (`prt`).
-  bool isParticle(int seq) {
-    final pos = _jmdict.posForSeq(seq);
-    return pos.isNotEmpty && pos.every((tag) => tag == 'prt');
-  }
+  static const _grammarParticles = <String>{
+    'は',
+    'が',
+    'を',
+    'に',
+    'へ',
+    'で',
+    'と',
+    'の',
+    'も',
+    'や',
+    'か',
+    'ね',
+    'よ',
+    'な',
+    'わ',
+    'ぞ',
+    'ぜ',
+    'さ',
+    'かな',
+    'っけ',
+    'って',
+    'には',
+    'では',
+    'へは',
+    'とは',
+    'にも',
+    'でも',
+    'とも',
+    'への',
+    'での',
+    'との',
+    'からの',
+    'までの',
+    'から',
+    'まで',
+    'より',
+    'だけ',
+    'しか',
+    'ばかり',
+    'ば',
+    'たら',
+    'なら',
+    'ても',
+    'けど',
+    'けれど',
+    'けれども',
+    'のに',
+    'ので',
+    'し',
+    'て',
+    'つつ',
+    'ながら',
+  };
+
+  /// Whether [surface] is a closed-list grammatical particle.
+  static bool isGrammarParticle(String surface) =>
+      _grammarParticles.contains(stripVariationSelectors(surface));
 
   /// Complete terms in [text], walking left-to-right with longest-cover lookup
-  /// and excluding JMdict particles (`prt`) and non-Japanese punctuation.
+  /// and excluding grammatical particles and non-Japanese punctuation.
   List<PhraseTerm> phraseTerms(String text, WordStateIndex states) {
     if (text.isEmpty) {
       return const [];
@@ -93,11 +146,7 @@ class DictionaryLookup {
       if (hit != null && hit.end > i && hit.start <= i) {
         final start = math.max(hit.start, i);
         final surface = text.substring(start, hit.end);
-        final skipAsParticle =
-            isParticle(hit.selected.seq) ||
-            (_isKanaOnly(surface) &&
-                hit.entries.any((entry) => isParticle(entry.seq)));
-        if (!skipAsParticle) {
+        if (!isGrammarParticle(surface)) {
           terms.add(
             PhraseTerm(
               surface: surface,
@@ -118,14 +167,16 @@ class DictionaryLookup {
       }
       final miss = missAt(text, tapIndex: i);
       if (miss != null && miss.start == i) {
-        terms.add(
-          PhraseTerm(
-            surface: miss.surface,
-            start: miss.start,
-            end: miss.end,
-            state: states.ofLemma(miss.surface),
-          ),
-        );
+        if (!isGrammarParticle(miss.surface)) {
+          terms.add(
+            PhraseTerm(
+              surface: miss.surface,
+              start: miss.start,
+              end: miss.end,
+              state: states.ofLemma(miss.surface),
+            ),
+          );
+        }
         i = miss.end;
         continue;
       }
@@ -145,14 +196,16 @@ class DictionaryLookup {
     while (i < to) {
       final miss = missAt(text, tapIndex: i);
       if (miss != null && miss.start == i && miss.end <= to) {
-        terms.add(
-          PhraseTerm(
-            surface: miss.surface,
-            start: miss.start,
-            end: miss.end,
-            state: states.ofLemma(miss.surface),
-          ),
-        );
+        if (!isGrammarParticle(miss.surface)) {
+          terms.add(
+            PhraseTerm(
+              surface: miss.surface,
+              start: miss.start,
+              end: miss.end,
+              state: states.ofLemma(miss.surface),
+            ),
+          );
+        }
         i = miss.end;
         continue;
       }
@@ -301,24 +354,6 @@ bool _isJapaneseAt(String text, int offset) {
   }
   final end = graphemeEnd(text, offset);
   return _isJapaneseCodePoint(text.substring(offset, end).runes.first);
-}
-
-bool _isKanaOnly(String text) {
-  final stripped = stripVariationSelectors(text);
-  if (stripped.isEmpty) {
-    return false;
-  }
-  for (final unit in stripped.runes) {
-    final isHiragana = unit >= 0x3040 && unit <= 0x309F;
-    final isKatakana =
-        (unit >= 0x30A0 && unit <= 0x30FF) ||
-        (unit >= 0x31F0 && unit <= 0x31FF) ||
-        (unit >= 0xFF66 && unit <= 0xFF9F);
-    if (!isHiragana && !isKatakana) {
-      return false;
-    }
-  }
-  return true;
 }
 
 bool _isJapaneseCodePoint(int unit) {
