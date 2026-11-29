@@ -24,6 +24,7 @@ class _CloudVisionSettingsSectionState
   final _draft = TextEditingController();
   bool _didShotDialog = false;
   bool _didShotError = false;
+  bool _didShotSaved = false;
   bool _testing = false;
 
   @override
@@ -180,6 +181,14 @@ class _CloudVisionSettingsSectionState
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
           _snack(const CloudVisionInvalidApiKey().fallbackMessage);
+        }
+      });
+    }
+    if (kCloudVisionShotSavedBanner && !_didShotSaved) {
+      _didShotSaved = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _snack(CloudVisionLabels.keySaved);
         }
       });
     }

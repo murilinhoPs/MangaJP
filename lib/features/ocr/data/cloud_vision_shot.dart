@@ -28,6 +28,7 @@ MemoryCloudVisionStore? cloudVisionShotStore({bool release = kReleaseMode}) {
     ),
     'nokeyring' => MemoryCloudVisionStore(keyringAvailable: false),
     'locked' => MemoryCloudVisionStore(keyringLocked: true),
+    'saved' => MemoryCloudVisionStore(storedKey: kCloudVisionShotFakeKey),
     'slow' => MemoryCloudVisionStore(
       storedKey: kCloudVisionShotFakeKey,
       enabledFlag: true,
@@ -53,6 +54,9 @@ bool get kCloudVisionShotPrivacyDialog =>
 
 bool get kCloudVisionShotErrorBanner =>
     !kReleaseMode && kCloudVisionShot == 'error';
+
+bool get kCloudVisionShotSavedBanner =>
+    !kReleaseMode && kCloudVisionShot == 'saved';
 
 bool get kCloudVisionShotFallbackNotice =>
     !kReleaseMode && kCloudVisionShot == 'fallback';
