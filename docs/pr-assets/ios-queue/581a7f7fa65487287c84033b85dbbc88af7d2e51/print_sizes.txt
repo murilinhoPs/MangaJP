@@ -1,0 +1,3 @@
+  pixelWidth: 1206   pixelHeight: 2622 aaf716d94dfc2def7d6611f9692a9dd03333fccf03be9b2b74a3ebb31c0336b5  docs/pr-assets/ios-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/ios-ajustes.png
+  pixelWidth: 1206   pixelHeight: 2622 e744176c8499368c70843a30036b5cecad4779756f79e9bfef3010f22e501163  docs/pr-assets/ios-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/ios-caderno.png
+  pixelWidth: 1206   pixelHeight: 2622 878f380525a6b5d019d364e297c30e638e1610e52ffb6754d64c78524fa0dab5  docs/pr-assets/ios-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/ios-home.png
