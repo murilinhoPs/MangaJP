@@ -1,0 +1,3 @@
+  pixelWidth: 1206   pixelHeight: 2622   profile: sRGB IEC61966-2.1 1a289e8e572ea4a627326c5cffd9cc446e9272055861d2aa825f0e1e328a0aae  docs/pr-assets/pr-138/b979e7cfde12a519cc5d6ab321030dcba8d2989b/ios-1-watashi-namae-ok.png
+  pixelWidth: 1206   pixelHeight: 2622   profile: sRGB IEC61966-2.1 068528b297da5d63d042ebb523e3d36328d693b866d2cc03ee8cdac70680f9e5  docs/pr-assets/pr-138/b979e7cfde12a519cc5d6ab321030dcba8d2989b/ios-2-koto-sumiu.png
+  pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 a54e5ea1b7b3dcd99f6d7e60edd82e83e14ee23578d2dc62578a40b1633cc6bb  docs/pr-assets/pr-138/b979e7cfde12a519cc5d6ab321030dcba8d2989b/mac-1-ni-ainda-aparece.png
