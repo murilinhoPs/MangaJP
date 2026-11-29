@@ -1,6 +1,6 @@
 # Captura
 
-Rota: `/capture`. Não é tab. Specs ligadas: [recorte](recorte.md), [ocr](ocr.md), [galeria](galeria.md).
+Rota: `/capture`. Não é tab. Specs ligadas: [recorte](recorte.md), [ocr](ocr.md), [galeria](galeria.md). Share sem permissão de URI: squash [`473bcc2`](https://github.com/murilinhoPs/MangaJP/commit/473bcc2) do [#130](https://github.com/murilinhoPs/MangaJP/pull/130) (head `e0f1ad5`).
 
 ## Objetivo
 
@@ -8,7 +8,8 @@ Entrar no pipeline com uma imagem e chegar em texto OCR com ≤ 2 taps in-app (O
 
 ## Comportamento
 
-- **F2 / AC-share:** share de screenshot no Android abre `/capture` com a imagem, **sem** passar pela Home. Share de `content://` **sem** permissão de URI (`SecurityException` / provider revogado no plugin nativo) **não** derruba o app: o JSON nativo traz `"error": "uri_permission_denied"` e a Captura mostra «Não foi possível abrir a imagem compartilhada. Sem permissão para acessar o arquivo.» e permanece viva (galeria segue disponível). Devolver só a URI em `path` faria o Dart cair em `PathNotFoundException` e esconder a copy.
+- **F2 / AC-share:** share de screenshot no Android abre `/capture` com a imagem, **sem** passar pela Home.
+- Share de `content://` **sem** permissão de URI **não** derruba o app. O plugin nativo (`packages/receive_sharing_intent`) pega `SecurityException` / `FileNotFoundException` / `IOException` na Activity e devolve JSON com `"error": "uri_permission_denied"` (`SEND` e cada URI de `SEND_MULTIPLE`). O Dart mapeia esse campo **antes** de ler bytes (`ImageSourceService._firstImage`). A Captura mostra «Não foi possível abrir a imagem compartilhada. Sem permissão para acessar o arquivo.» (`CaptureLabels.sharePermissionDenied`), permanece viva, **Escolher da galeria** segue disponível. `content://` sem o campo `error` + `readPath` padrão (`XFile.readAsBytes` → `PathNotFoundException`) cai na **mesma** copy (`isSharePermissionError`). Devolver só a URI em `path` (sem `error`) escondia a copy. Shot: `--dart-define=MANGAJP_SHARE_DENIED=true`. Follow-up [#130](https://github.com/murilinhoPs/MangaJP/pull/130) / [#126](https://github.com/murilinhoPs/MangaJP/issues/126).
 - **F1:** seleção via galeria (`image_picker`) — ver [galeria](galeria.md).
 - Crop obrigatório (≥1 retângulo) antes do OCR — [recorte](recorte.md).
 - 1 tap **Confirmar crop(s)** dispara OCR automático. Drag/pinch **não** contam como tap. O share sheet do sistema não conta.
@@ -22,7 +23,7 @@ Entrar no pipeline com uma imagem e chegar em texto OCR com ≤ 2 taps in-app (O
 
 ## Critérios de aceite
 
-- **AC-share:** share de screenshot abre `/capture` com a imagem (sem Home).
+- **AC-share:** share de screenshot abre `/capture` com a imagem (sem Home). Share `content://` sem grant: o processo permanece vivo; a Captura mostra «Não foi possível abrir a imagem compartilhada. Sem permissão para acessar o arquivo.»; galeria segue disponível. Prints do [#130](https://github.com/murilinhoPs/MangaJP/pull/130): `capture-share-denied`, `share-uri-denied` (AVD sem grant), `share-ok` (MediaStore).
 - **AC-taps:** share → confirm crop → texto OCR ≤ 2 taps in-app (drag/pinch não contam).
 - **AC-crop:** ≥1 crop antes do OCR — detalhe em [recorte](recorte.md).
 - **AC-dedupe:** mesma imagem (mesmo sha dos bytes recebidos) reabre a página existente + aviso; novos crops permitidos — [recorte](recorte.md).

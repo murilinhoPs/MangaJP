@@ -1,6 +1,6 @@
 # Backup JSON (F25)
 
-Rota: `/settings` (Ajustes › Backup). Sem rota nova. Issue: [#99](https://github.com/murilinhoPs/MangaJP/issues/99). Squash [`1990912`](https://github.com/murilinhoPs/MangaJP/commit/1990912) do [#118](https://github.com/murilinhoPs/MangaJP/pull/118) (head `13cdb49`). Specs ligadas: [settings](settings.md), [caderno](caderno.md), [kanji](kanji.md), [flashcards](flashcards.md). Plano: [`m2.md`](../milestones/m2.md) M2.7. Q6 e Q7 fechadas no default implementado.
+Rota: `/settings` (Ajustes › Backup). Sem rota nova. Issue: [#99](https://github.com/murilinhoPs/MangaJP/issues/99). Squash [`1990912`](https://github.com/murilinhoPs/MangaJP/commit/1990912) do [#118](https://github.com/murilinhoPs/MangaJP/pull/118) (head `13cdb49`). Follow-up da escrita parcial no desktop: squash [`473bcc2`](https://github.com/murilinhoPs/MangaJP/commit/473bcc2) do [#130](https://github.com/murilinhoPs/MangaJP/pull/130) (head `e0f1ad5`). Specs ligadas: [settings](settings.md), [caderno](caderno.md), [kanji](kanji.md), [flashcards](flashcards.md). Plano: [`m2.md`](../milestones/m2.md) M2.7. Q6 e Q7 fechadas no default implementado.
 
 ## Objetivo
 
@@ -84,7 +84,7 @@ Schema **mais antigo** que o app (ex. 8 no app 10) **é aceito**. Enums válidos
 | Situação | Copy |
 | --- | --- |
 | Export ok | «Backup exportado.» |
-| Falha de export (incluindo escrita parcial / `FileSystemException` no desktop) | «Falha ao exportar.» |
+| Falha de export (incluindo escrita incompleta / `FileSystemException` no desktop) | «Falha ao exportar.» |
 | Restore ok | «Backup restaurado.» |
 | Restore ok com kanji pulado | «Backup restaurado. 1 kanji ignorado (literal inválido).» / «Backup restaurado. N kanji ignorados (literal inválido).» |
 | Falha no meio da transação (já revertida) | «Falha ao restaurar. Nada foi gravado.» |
@@ -93,8 +93,12 @@ Snackbar flutuante; margem inferior = `ShellLayout.commandBarPaddingOf` + 8 (sob
 
 ### Plataformas
 
-- **Android e iOS:** `file_picker` persiste os bytes no canal da plataforma (SAF no Android). Sem rewrite `dart:io` no path — um rewrite depois do save ok lançava `FileSystemException` e mostrava «Falha ao exportar.» com o JSON já gravado.
-- **Desktop:** sucesso **só** depois de o JSON no disco bater (tamanho + `jsonDecode` + bytes). Linux / Windows: `saveFile` **sem** `bytes` (o picker 10.3.10 com `bytes:` grava direto no destino e destruiria o backup antigo); depois sidecar único `.<pid>.<µs>.tmp`, flush, validação, rename. macOS sandbox (`files.user-selected.read-write`): o painel só autoriza o arquivo escolhido, não a pasta — um sidecar `.tmp` dá EPERM. O picker grava os bytes no path; se tamanho/`jsonDecode` já batem, não reescreve; se estiver errado, reescreve **no próprio path**. Falha não conta como sucesso. Android SAF inalterado.
+- **Android e iOS:** `file_picker` persiste os bytes no canal da plataforma (SAF no Android). Sem rewrite `dart:io` no path — um rewrite depois do save ok lançava `FileSystemException` e mostrava «Falha ao exportar.» com o JSON já gravado. O SAF **não** muda no [#130](https://github.com/murilinhoPs/MangaJP/pull/130).
+- **Desktop:** `persistPickedDesktopBackup` só devolve sucesso depois de `desktopBackupMatches` (tamanho + `jsonDecode` + bytes iguais ao JSON exportado). Qualquer falha sobe `FileSystemException` / `FormatException`; a UI mostra «Falha ao exportar.» e **não** «Backup exportado.».
+- **Linux / Windows** (`DesktopBackupWriteMode.atomicSidecar`): `saveFile` **sem** `bytes` — o picker 10.3.10 com `bytes:` grava direto no destino e destruiria o backup antigo. Depois `writeDesktopBackupAtomically`: sidecar único `.<pid>.<µs>.tmp` ao lado do dest, flush, checagem de tamanho + `jsonDecode`, `rename` para o path escolhido. Se a escrita do sidecar falha (incluindo escrita curta), o `.tmp` é apagado e o **destino anterior permanece intacto**.
+- **macOS** (`DesktopBackupWriteMode.inPlace`): sandbox `files.user-selected.read-write` — o painel só autoriza o arquivo escolhido, não a pasta; um sidecar `.tmp` dá EPERM. `desktopPickerBytes` envia os bytes ao picker. Se tamanho/`jsonDecode` já batem, `writeDesktopBackupInPlace` **não** reescreve; se o path estiver errado, reescreve **no próprio arquivo**. Falha não conta como sucesso e não cria sidecar.
+
+Shot da falha: `--dart-define=MANGAJP_BACKUP_SHOT=exportfailed` (print `ajustes-export-failed` no [#130](https://github.com/murilinhoPs/MangaJP/pull/130)).
 
 ### Q6 / Q7
 
@@ -105,7 +109,7 @@ Fechadas no default implementado (Murilo não decidiu antes do [#118](https://gi
 
 ## Critérios de aceite
 
-- **AC-backup-export:** exportar produz um JSON com `format_version` (2) e `schema_version` (10) e contém Caderno + SRS (`words` / `word_states` / `cards` / `card_srs` / `review_logs`) + `saved_kanji` (vazio se não houver kanji) + `crop_words` (vazio se não houver vínculo).
+- **AC-backup-export:** exportar produz um JSON com `format_version` (2) e `schema_version` (10) e contém Caderno + SRS (`words` / `word_states` / `cards` / `card_srs` / `review_logs`) + `saved_kanji` (vazio se não houver kanji) + `crop_words` (vazio se não houver vínculo). No desktop, sucesso **só** depois de o JSON no disco bater (`desktopBackupMatches`). Linux/Windows: sidecar + rename; falha de escrita **não** conta como sucesso e **preserva** o backup antigo no dest. macOS: in-place no path do picker; falha não conta como sucesso. (Follow-up [#130](https://github.com/murilinhoPs/MangaJP/pull/130).)
 - **AC-backup-roundtrip:** restaurar um backup da versão corrente devolve as mesmas palavras, cards/SRS, kanji salvos e `crop_words` cujo crop ainda existe. Restore **substitui** (Q7).
 - **AC-backup-crop-words:** crop inexistente é pulado; o resto restaura. `format_version` 1 sem `crop_words` restaura palavras e nenhum link.
 - **AC-backup-old-schema:** restaurar um backup de schema anterior (ex. schema 8, sem `saved_kanji`) conclui; Caderno + SRS voltam; a aba Kanji fica vazia, sem erro.
