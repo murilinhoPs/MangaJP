@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:manga_jp/app.dart';
@@ -171,6 +172,42 @@ void main() {
       expect((paint.painter! as OcrBoxPainter).selected, isTrue);
       expect((paint.painter! as OcrBoxPainter).borderWidth, 2);
     });
+
+    testWidgets(
+      'tap character in phrase header re-runs lookup from that index at $label',
+      (tester) async {
+        await _openPage(
+          tester,
+          size: size,
+          jmdictPath: jmdictPath,
+          imagePath: _imagePath,
+          cropId: 'tap-phrase',
+        );
+
+        await tester.tap(find.byKey(PageOverlayKeys.box('tap-phrase')));
+        await tester.pumpAndSettle();
+        expect(
+          tester.widget<Text>(find.byKey(LookupSheetKeys.lemma)).data,
+          '猫',
+        );
+
+        final phraseFinder = find.byKey(LookupSheetKeys.phrase);
+        final paragraph = tester.renderObject<RenderParagraph>(phraseFinder);
+        final targetIndex = '猫を食べた。'.indexOf('食');
+        final boxes = paragraph.getBoxesForSelection(
+          TextSelection(baseOffset: targetIndex, extentOffset: targetIndex + 1),
+        );
+        expect(boxes, isNotEmpty);
+        final center = paragraph.localToGlobal(boxes.first.toRect().center);
+        await tester.tapAt(center);
+        await tester.pumpAndSettle();
+
+        expect(
+          tester.widget<Text>(find.byKey(LookupSheetKeys.lemma)).data,
+          '食べる',
+        );
+      },
+    );
 
     testWidgets(
       'tap box 1 then box 2 switches lookup without crash at $label',

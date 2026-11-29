@@ -344,6 +344,12 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
                                             originPageId: widget.pageId,
                                             onAction: _applyLookup,
                                             onCustomAction: _applyCustomLookup,
+                                            onSentenceTap: (session, index) =>
+                                                _lookup(
+                                                  session.crop,
+                                                  index,
+                                                  fromBox: session.sentence,
+                                                ),
                                           ),
                                         ],
                                       )
@@ -360,6 +366,11 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
                                     originPageId: widget.pageId,
                                     onAction: _applyLookup,
                                     onCustomAction: _applyCustomLookup,
+                                    onSentenceTap: (session, index) => _lookup(
+                                      session.crop,
+                                      index,
+                                      fromBox: session.sentence,
+                                    ),
                                   ).sessionChild(context),
                                 ),
                             ],
@@ -612,6 +623,10 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
               literal: literal,
               originPageId: widget.pageId,
             ),
+            onSentenceTap: (index) {
+              Navigator.of(context).pop();
+              _lookup(crop, index, fromBox: fromBox);
+            },
             onAction: (action, entry) => _applyLookup(session, action, entry),
           );
           if (mounted && identical(_session, session)) {
@@ -664,6 +679,10 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
             literal: literal,
             originPageId: widget.pageId,
           ),
+          onSentenceTap: (index) {
+            Navigator.of(context).pop();
+            _lookup(crop, index, fromBox: fromBox);
+          },
           onAction: (action, note) => _applyCustomLookup(session, action, note),
         );
         if (mounted && identical(_session, session)) {
@@ -1200,6 +1219,7 @@ class _LookupDrawer extends StatelessWidget {
     required this.originPageId,
     required this.onAction,
     required this.onCustomAction,
+    this.onSentenceTap,
   });
 
   final bool loading;
@@ -1218,6 +1238,7 @@ class _LookupDrawer extends StatelessWidget {
     String userNote,
   )
   onCustomAction;
+  final void Function(_LookupSession session, int index)? onSentenceTap;
 
   Widget sessionChild(BuildContext context) {
     return _body(context, context.tokens);
@@ -1289,6 +1310,9 @@ class _LookupDrawer extends StatelessWidget {
           literal: literal,
           originPageId: originPageId,
         ),
+        onSentenceTap: onSentenceTap == null
+            ? null
+            : (index) => onSentenceTap!(session, index),
         onCustomAction: (action, note) => onCustomAction(session, action, note),
       );
     }
@@ -1300,6 +1324,9 @@ class _LookupDrawer extends StatelessWidget {
       wordState: session.wordState,
       onKanjiTap: (literal) =>
           showKanjiSheet(context, literal: literal, originPageId: originPageId),
+      onSentenceTap: onSentenceTap == null
+          ? null
+          : (index) => onSentenceTap!(session, index),
       onAction: (action, entry) => onAction(session, action, entry),
     );
   }
