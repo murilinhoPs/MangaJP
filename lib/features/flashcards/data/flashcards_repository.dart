@@ -137,6 +137,7 @@ class FlashcardsRepository {
   /// F23: set `suspend_reason=user`. Does not change `word_states`, SRS, or logs.
   ///
   /// Missing word or missing card → no-op. Already `user` → no-op.
+  /// Known / ignored (reason or word_states) → no-op.
   Future<void> suspendByUser(String wordId) {
     return _db.transaction(() async {
       final word = await _db.wordsDao.wordById(wordId);
@@ -150,6 +151,15 @@ class FlashcardsRepository {
       if (card.suspendReason == SuspendReason.user.dbValue) {
         return;
       }
+      if (card.suspendReason == SuspendReason.known.dbValue ||
+          card.suspendReason == SuspendReason.ignored.dbValue) {
+        return;
+      }
+      final stateRow = await _db.wordsDao.stateFor(wordId);
+      final current = WordState.fromDb(stateRow?.state ?? '');
+      if (current == WordState.known || current == WordState.ignored) {
+        return;
+      }
       await _db.cardsDao.updateSuspendReason(
         card.id,
         SuspendReason.user.dbValue,
@@ -157,10 +167,11 @@ class FlashcardsRepository {
     });
   }
 
-  /// F23: clear `suspend_reason` and set `word_states=learning`. SRS stays.
+  /// F23: clear `suspend_reason=user` and set `word_states=learning`. SRS stays.
   ///
-  /// Missing word or missing card → no-op. Already unsuspended and learning
-  /// → no-op. Does not delete `cards`, `card_srs`, or `review_logs`.
+  /// Missing word or missing card → no-op. Reason other than `user` (including
+  /// known / ignored / already clear) → no-op. Does not delete `cards`,
+  /// `card_srs`, or `review_logs`.
   Future<void> reactivate(String wordId) {
     return _db.transaction(() async {
       final word = await _db.wordsDao.wordById(wordId);
@@ -172,14 +183,12 @@ class FlashcardsRepository {
         return;
       }
 
-      final stateRow = await _db.wordsDao.stateFor(wordId);
-      final current = WordState.fromDb(stateRow?.state ?? '');
-      final alreadyLearning = stateRow != null && current == WordState.learning;
-      final alreadyClear = card.suspendReason == null;
-      if (alreadyLearning && alreadyClear) {
+      if (card.suspendReason != SuspendReason.user.dbValue) {
         return;
       }
 
+      final stateRow = await _db.wordsDao.stateFor(wordId);
+      final current = WordState.fromDb(stateRow?.state ?? '');
       final now = DateTime.now().toUtc();
       if (stateRow == null) {
         await _db.wordsDao.insertState(
@@ -197,9 +206,7 @@ class FlashcardsRepository {
         );
       }
 
-      if (card.suspendReason != null) {
-        await _db.cardsDao.updateSuspendReason(card.id, null);
-      }
+      await _db.cardsDao.updateSuspendReason(card.id, null);
     });
   }
 

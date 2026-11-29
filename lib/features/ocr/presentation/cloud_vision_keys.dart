@@ -10,6 +10,7 @@ abstract final class CloudVisionKeys {
   static const keyringWarning = Key('settings-ocr-keyring-warning');
   static const keyringLockedWarning = Key('settings-ocr-keyring-locked');
   static const keyringSlowWarning = Key('settings-ocr-keyring-slow');
+  static const retryKeyring = Key('settings-ocr-keyring-retry');
   static const privacyDialog = Key('settings-ocr-privacy-dialog');
   static const privacyAccept = Key('settings-ocr-privacy-accept');
   static const privacyDecline = Key('settings-ocr-privacy-decline');

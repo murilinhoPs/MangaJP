@@ -24,6 +24,7 @@ class _CloudVisionSettingsSectionState
   final _draft = TextEditingController();
   bool _didShotDialog = false;
   bool _didShotError = false;
+  bool _didShotSaved = false;
   bool _testing = false;
 
   @override
@@ -89,6 +90,11 @@ class _CloudVisionSettingsSectionState
                     key: CloudVisionKeys.keyringSlowWarning,
                     style: AppTypeScale.ui13.copyWith(color: tokens.danger),
                   ),
+                  TextButton(
+                    key: CloudVisionKeys.retryKeyring,
+                    onPressed: _retryKeyring,
+                    child: const Text(CloudVisionLabels.retryKeyring),
+                  ),
                 ],
                 if (state.keyringLocked) ...[
                   const SizedBox(height: 8),
@@ -96,6 +102,11 @@ class _CloudVisionSettingsSectionState
                     CloudVisionLabels.keyringLocked,
                     key: CloudVisionKeys.keyringLockedWarning,
                     style: AppTypeScale.ui13.copyWith(color: tokens.danger),
+                  ),
+                  TextButton(
+                    key: CloudVisionKeys.retryKeyring,
+                    onPressed: _retryKeyring,
+                    child: const Text(CloudVisionLabels.retryKeyring),
                   ),
                 ],
                 if (!state.keyringAvailable) ...[
@@ -173,6 +184,18 @@ class _CloudVisionSettingsSectionState
         }
       });
     }
+    if (kCloudVisionShotSavedBanner && !_didShotSaved) {
+      _didShotSaved = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _snack(CloudVisionLabels.keySaved);
+        }
+      });
+    }
+  }
+
+  Future<void> _retryKeyring() {
+    return ref.read(cloudVisionSettingsProvider.notifier).reload();
   }
 
   Future<void> _onToggle(CloudVisionSettingsState state, bool value) async {
@@ -236,6 +259,9 @@ class _CloudVisionSettingsSectionState
     try {
       await ref.read(cloudVisionSettingsProvider.notifier).saveKey(trimmed);
       _draft.clear();
+      if (mounted) {
+        _snack(CloudVisionLabels.keySaved);
+      }
     } on KeyringSlowException {
       if (mounted) {
         _snack(CloudVisionLabels.keyringSlow);

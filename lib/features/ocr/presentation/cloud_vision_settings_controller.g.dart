@@ -21,7 +21,7 @@ final class CloudVisionSettingsProvider
         argument: null,
         retry: null,
         name: r'cloudVisionSettingsProvider',
-        isAutoDispose: false,
+        isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -35,7 +35,7 @@ final class CloudVisionSettingsProvider
 }
 
 String _$cloudVisionSettingsHash() =>
-    r'4118c7cf91d69cb397a4085100f44d2e46d3b6e1';
+    r'73e39f1a99d285bf7780d0a8b7e0cb4468eec5fe';
 
 abstract class _$CloudVisionSettings
     extends $AsyncNotifier<CloudVisionSettingsState> {

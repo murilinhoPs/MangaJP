@@ -25,7 +25,16 @@ class CardStudySnapshot {
 bool isEligibleForReview(String? suspendReason) => suspendReason == null;
 
 /// F23 suspend: `suspend_reason = user`. SRS and [wordState] stay.
+/// Known / ignored cards are a no-op (UI already hides the button).
 CardStudySnapshot applyUserSuspend(CardStudySnapshot current) {
+  if (current.wordState == WordState.known ||
+      current.wordState == WordState.ignored) {
+    return current;
+  }
+  if (current.suspendReason == SuspendReason.known.dbValue ||
+      current.suspendReason == SuspendReason.ignored.dbValue) {
+    return current;
+  }
   return CardStudySnapshot(
     suspendReason: SuspendReason.user.dbValue,
     wordState: current.wordState,
@@ -33,8 +42,12 @@ CardStudySnapshot applyUserSuspend(CardStudySnapshot current) {
   );
 }
 
-/// F23 reactivate: `suspend_reason = null`, `word_states = learning`. SRS stays.
+/// F23 reactivate: only `suspend_reason = user`. Known / ignored stay.
+/// `suspend_reason = null`, `word_states = learning`. SRS stays.
 CardStudySnapshot applyReactivate(CardStudySnapshot current) {
+  if (current.suspendReason != SuspendReason.user.dbValue) {
+    return current;
+  }
   return CardStudySnapshot(
     suspendReason: null,
     wordState: WordState.learning,

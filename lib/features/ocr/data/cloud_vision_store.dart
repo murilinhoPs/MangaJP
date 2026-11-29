@@ -7,7 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Probe of Keychain / Keystore / libsecret.
 ///
-/// [slow] is a 400 ms plugin timeout: the key is not treated as missing.
+/// [slow] is a hang: the plugin never returned within [pluginTimeout] plus
+/// [interactiveTimeout]. The key is not treated as missing.
 /// [locked] is a cancelled / failed GNOME unlock: catchable, retryable.
 /// [unavailable] is an error or a missing plugin (nothing is saved in plaintext).
 enum KeyringAvailability { available, slow, locked, unavailable }
@@ -47,9 +48,8 @@ bool isKeyringLockedError(Object error) {
     return true;
   }
   if (error is PlatformException) {
-    final blob =
-        '${error.code} ${error.message ?? ''} ${error.details ?? ''}'
-            .toLowerCase();
+    final blob = '${error.code} ${error.message ?? ''} ${error.details ?? ''}'
+        .toLowerCase();
     return blob.contains('keyringlocked') ||
         blob.contains('failed to unlock the keyring');
   }
@@ -69,6 +69,12 @@ abstract class CloudVisionStore {
   Future<void> setEnabled(bool value);
   Future<bool> get privacyAccepted;
   Future<void> setPrivacyAccepted(bool value);
+
+  /// Whether a key was saved. Boolean only — never the key itself.
+  ///
+  /// Used when the plugin is [KeyringAvailability.slow] or `.locked` and the
+  /// toggle is off: a slow read must not blank «Chave salva».
+  Future<bool> get hasKeyHint;
 }
 
 /// In-memory store for tests and `--dart-define=MANGAJP_CLOUD_VISION_SHOT=…`.
@@ -89,9 +95,11 @@ class MemoryCloudVisionStore implements CloudVisionStore {
   String? storedKey;
   bool enabledFlag;
   bool privacyAcceptedFlag;
+  int availabilityProbes = 0;
 
   @override
   Future<KeyringAvailability> get keyringAvailability async {
+    availabilityProbes++;
     if (!keyringAvailable) {
       return KeyringAvailability.unavailable;
     }
@@ -159,6 +167,10 @@ class MemoryCloudVisionStore implements CloudVisionStore {
   Future<void> setPrivacyAccepted(bool value) async {
     privacyAcceptedFlag = value;
   }
+
+  @override
+  Future<bool> get hasKeyHint async =>
+      storedKey != null && storedKey!.isNotEmpty;
 }
 
 /// Keychain / Keystore / libsecret for the key; SharedPreferences for flags.
@@ -169,7 +181,12 @@ class FlutterCloudVisionStore implements CloudVisionStore {
     Future<String?> Function()? readPlugin,
     Future<void> Function(String value)? writePlugin,
     Future<void> Function()? deletePlugin,
-  }) : _prefs = prefs ?? SharedPreferences.getInstance {
+    Duration? pluginTimeout,
+    Duration? interactiveTimeout,
+  }) : _prefs = prefs ?? SharedPreferences.getInstance,
+       _pluginTimeout = pluginTimeout ?? FlutterCloudVisionStore.pluginTimeout,
+       _interactiveTimeout =
+           interactiveTimeout ?? FlutterCloudVisionStore.interactiveTimeout {
     final plugin = storage ?? const FlutterSecureStorage();
     _readPlugin = readPlugin ?? () => plugin.read(key: apiKeyStorageKey);
     _writePlugin =
@@ -181,9 +198,17 @@ class FlutterCloudVisionStore implements CloudVisionStore {
   static const apiKeyStorageKey = 'cloud_vision_api_key';
   static const enabledPref = 'ocr.cloud_vision.enabled';
   static const privacyPref = 'ocr.cloud_vision.privacy_accepted';
+  static const hasKeyPref = 'ocr.cloud_vision.has_key';
   static const pluginTimeout = Duration(milliseconds: 400);
 
+  /// Extra wait after [pluginTimeout] so a GNOME Cancel (~12 s) or a slow
+  /// Keystore read is not classified as a hang. `Duration.zero` = hang at
+  /// [pluginTimeout] (tests).
+  static const interactiveTimeout = Duration(seconds: 45);
+
   final Future<SharedPreferences> Function() _prefs;
+  final Duration _pluginTimeout;
+  final Duration _interactiveTimeout;
   late final Future<String?> Function() _readPlugin;
   late final Future<void> Function(String value) _writePlugin;
   late final Future<void> Function() _deletePlugin;
@@ -191,18 +216,33 @@ class FlutterCloudVisionStore implements CloudVisionStore {
   Future<_GuardOutcome<T>> _guard<T>(Future<T> Function() run) async {
     final future = run();
     try {
-      return _GuardOutcome.ok(await future.timeout(pluginTimeout));
+      return _GuardOutcome.ok(await future.timeout(_pluginTimeout));
     } on TimeoutException {
-      // The plugin may still complete later. Ignore so a late throw is not
-      // an unhandled async error.
-      future.ignore();
-      return const _GuardOutcome.timeout();
-    } catch (error) {
-      if (isKeyringLockedError(error)) {
-        return const _GuardOutcome.locked();
+      // Interactive keyring prompt (GNOME) can sit open well past 400 ms.
+      // Keep waiting for Cancel / unlock / a late success instead of racing
+      // it. A future that never completes still becomes a hang.
+      if (_interactiveTimeout <= Duration.zero) {
+        future.ignore();
+        return const _GuardOutcome.timeout();
       }
-      return const _GuardOutcome.failed();
+      try {
+        return _GuardOutcome.ok(await future.timeout(_interactiveTimeout));
+      } on TimeoutException {
+        future.ignore();
+        return const _GuardOutcome.timeout();
+      } catch (error) {
+        return _mapGuardError(error);
+      }
+    } catch (error) {
+      return _mapGuardError(error);
     }
+  }
+
+  _GuardOutcome<T> _mapGuardError<T>(Object error) {
+    if (isKeyringLockedError(error)) {
+      return _GuardOutcome<T>.locked();
+    }
+    return _GuardOutcome<T>.failed();
   }
 
   Future<_GuardOutcome<String?>> _readRaw() {
@@ -248,8 +288,10 @@ class FlutterCloudVisionStore implements CloudVisionStore {
     }
     final value = result.value;
     if (value == null || value.isEmpty) {
+      await _setHasKeyHint(false);
       return null;
     }
+    await _setHasKeyHint(true);
     return value;
   }
 
@@ -271,6 +313,7 @@ class FlutterCloudVisionStore implements CloudVisionStore {
     if (ok.failed || ok.value != true) {
       throw const KeyringUnavailableException();
     }
+    await _setHasKeyHint(true);
   }
 
   @override
@@ -291,6 +334,7 @@ class FlutterCloudVisionStore implements CloudVisionStore {
     if (ok.failed || ok.value != true) {
       throw const KeyringUnavailableException();
     }
+    await _setHasKeyHint(false);
   }
 
   @override
@@ -315,6 +359,17 @@ class FlutterCloudVisionStore implements CloudVisionStore {
   Future<void> setPrivacyAccepted(bool value) async {
     final prefs = await _guard(_prefs);
     await prefs.value?.setBool(privacyPref, value);
+  }
+
+  @override
+  Future<bool> get hasKeyHint async {
+    final prefs = await _guard(_prefs);
+    return prefs.value?.getBool(hasKeyPref) ?? false;
+  }
+
+  Future<void> _setHasKeyHint(bool value) async {
+    final prefs = await _guard(_prefs);
+    await prefs.value?.setBool(hasKeyPref, value);
   }
 }
 

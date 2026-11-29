@@ -68,16 +68,28 @@ void main() {
     expect(identical(next.srs, srs) || next.srs == srs, isTrue);
   });
 
-  test('reactivate from known sets learning and does not reset SRS', () {
+  test('reactivate from known is a no-op', () {
     final known = CardStudySnapshot(
       suspendReason: WordState.known.name,
       wordState: WordState.known,
       srs: srs,
     );
     final next = applyReactivate(known);
-    expect(next.suspendReason, isNull);
-    expect(next.wordState, WordState.learning);
+    expect(next.suspendReason, WordState.known.name);
+    expect(next.wordState, WordState.known);
     expect(next.srs, srs);
-    expect(next.isInReviewQueue, isTrue);
+    expect(next.isInReviewQueue, isFalse);
+  });
+
+  test('suspendByUser on known is a no-op', () {
+    final known = CardStudySnapshot(
+      suspendReason: WordState.known.name,
+      wordState: WordState.known,
+      srs: srs,
+    );
+    final next = applyUserSuspend(known);
+    expect(next.suspendReason, WordState.known.name);
+    expect(next.wordState, WordState.known);
+    expect(next.srs, srs);
   });
 }
