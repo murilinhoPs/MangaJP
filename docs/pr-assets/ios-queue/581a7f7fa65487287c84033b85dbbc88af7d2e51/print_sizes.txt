@@ -5,3 +5,6 @@
   pixelWidth: 1206   pixelHeight: 2622 25db4e5a425e82221c435bde9a7075c778f91a9f94e8290d6f10b910d5607d1b  docs/pr-assets/ios-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/ios-deck-suspenso.png
   pixelWidth: 1206   pixelHeight: 2622 878f380525a6b5d019d364e297c30e638e1610e52ffb6754d64c78524fa0dab5  docs/pr-assets/ios-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/ios-home.png
   pixelWidth: 1206   pixelHeight: 2622 5dd1bccb9c7d757cb4d1ed822bbdc09f7d9a7868e0725decd95198cf0f7ed68d  docs/pr-assets/ios-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/ios-leitor.png
+  pixelWidth: 1206   pixelHeight: 2622 056cbd3128bf3dd509d948fcaa7614fd80918a0024c765546cbc153fbf537b01  docs/pr-assets/ios-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/ios-overlay-antiga.png
+  pixelWidth: 1206   pixelHeight: 2622 032e3e866964991944174e0781ba1ac805dc8ffdf73191a1ae7a5cff588e786f  docs/pr-assets/ios-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/ios-overlay-off.png
+  pixelWidth: 1206   pixelHeight: 2622 83eaecd10b1584101c8cd78927c27290b1eaac99b3f7b1862fb7143b917d4f23  docs/pr-assets/ios-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/ios-overlay-on.png
