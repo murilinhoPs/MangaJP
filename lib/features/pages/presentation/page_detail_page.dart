@@ -16,6 +16,7 @@ import '../../ocr/presentation/ocr_engine_chip.dart';
 import '../../dictionary/data/jmdict_provider.dart';
 import '../../dictionary/domain/dict_entry.dart';
 import '../../dictionary/domain/lookup_result.dart';
+import '../../dictionary/domain/phrase_term.dart';
 import '../../dictionary/presentation/kanji_sheet.dart';
 import '../../dictionary/presentation/lookup_sheet.dart';
 import '../../capture/presentation/crop_overlay.dart';
@@ -69,6 +70,7 @@ class _LookupSession {
     required this.wordState,
     this.sentence,
     this.result,
+    this.terms = const [],
   });
 
   final PageCrop crop;
@@ -78,6 +80,7 @@ class _LookupSession {
   final WordState wordState;
   final String? sentence;
   final LookupResult? result;
+  final List<PhraseTerm> terms;
 
   String get lookupSentence => sentence ?? crop.ocrText;
 
@@ -350,6 +353,12 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
                                                   index,
                                                   fromBox: session.sentence,
                                                 ),
+                                            onTermTap: (session, term) =>
+                                                _lookup(
+                                                  session.crop,
+                                                  term.start,
+                                                  fromBox: session.sentence,
+                                                ),
                                           ),
                                         ],
                                       )
@@ -369,6 +378,11 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
                                     onSentenceTap: (session, index) => _lookup(
                                       session.crop,
                                       index,
+                                      fromBox: session.sentence,
+                                    ),
+                                    onTermTap: (session, term) => _lookup(
+                                      session.crop,
+                                      term.start,
                                       fromBox: session.sentence,
                                     ),
                                   ).sessionChild(context),
@@ -592,6 +606,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
       if (!mounted) {
         return;
       }
+      final terms = lookup.phraseTerms(text, states);
       final result = lookup.findAt(text, tapIndex: tapIndex);
       if (result != null) {
         final session = _LookupSession(
@@ -602,6 +617,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
           wordState: states.ofSeq(result.selected.seq),
           sentence: text,
           result: result,
+          terms: terms,
         );
         setState(() {
           _lookupLoading = false;
@@ -618,6 +634,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
             result: result,
             sentence: text,
             wordState: session.wordState,
+            terms: terms,
             onKanjiTap: (literal) => showKanjiSheet(
               context,
               literal: literal,
@@ -626,6 +643,10 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
             onSentenceTap: (index) {
               Navigator.of(context).pop();
               _lookup(crop, index, fromBox: fromBox);
+            },
+            onTermTap: (term) {
+              Navigator.of(context).pop();
+              _lookup(crop, term.start, fromBox: fromBox);
             },
             onAction: (action, entry) => _applyLookup(session, action, entry),
           );
@@ -660,6 +681,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
         end: miss.end,
         wordState: states.ofLemma(miss.surface),
         sentence: text,
+        terms: terms,
       );
       setState(() {
         _lookupLoading = false;
@@ -674,6 +696,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
           highlightStart: miss.start,
           highlightEnd: miss.end,
           wordState: session.wordState,
+          terms: terms,
           onKanjiTap: (literal) => showKanjiSheet(
             context,
             literal: literal,
@@ -682,6 +705,10 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
           onSentenceTap: (index) {
             Navigator.of(context).pop();
             _lookup(crop, index, fromBox: fromBox);
+          },
+          onTermTap: (term) {
+            Navigator.of(context).pop();
+            _lookup(crop, term.start, fromBox: fromBox);
           },
           onAction: (action, note) => _applyCustomLookup(session, action, note),
         );
@@ -795,6 +822,19 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
         wordState: shown,
         sentence: session.sentence,
         result: session.result,
+        terms: [
+          for (final term in session.terms)
+            if (term.start == session.start && term.end == session.end)
+              PhraseTerm(
+                surface: term.surface,
+                start: term.start,
+                end: term.end,
+                seq: term.seq,
+                state: shown,
+              )
+            else
+              term,
+        ],
       );
     });
   }
@@ -1220,6 +1260,7 @@ class _LookupDrawer extends StatelessWidget {
     required this.onAction,
     required this.onCustomAction,
     this.onSentenceTap,
+    this.onTermTap,
   });
 
   final bool loading;
@@ -1239,6 +1280,7 @@ class _LookupDrawer extends StatelessWidget {
   )
   onCustomAction;
   final void Function(_LookupSession session, int index)? onSentenceTap;
+  final void Function(_LookupSession session, PhraseTerm term)? onTermTap;
 
   Widget sessionChild(BuildContext context) {
     return _body(context, context.tokens);
@@ -1305,6 +1347,7 @@ class _LookupDrawer extends StatelessWidget {
         highlightStart: session.start,
         highlightEnd: session.end,
         wordState: session.wordState,
+        terms: session.terms,
         onKanjiTap: (literal) => showKanjiSheet(
           context,
           literal: literal,
@@ -1313,6 +1356,9 @@ class _LookupDrawer extends StatelessWidget {
         onSentenceTap: onSentenceTap == null
             ? null
             : (index) => onSentenceTap!(session, index),
+        onTermTap: onTermTap == null
+            ? null
+            : (term) => onTermTap!(session, term),
         onCustomAction: (action, note) => onCustomAction(session, action, note),
       );
     }
@@ -1322,11 +1368,15 @@ class _LookupDrawer extends StatelessWidget {
       highlightStart: session.start,
       highlightEnd: session.end,
       wordState: session.wordState,
+      terms: session.terms,
       onKanjiTap: (literal) =>
           showKanjiSheet(context, literal: literal, originPageId: originPageId),
       onSentenceTap: onSentenceTap == null
           ? null
           : (index) => onSentenceTap!(session, index),
+      onTermTap: onTermTap == null
+          ? null
+          : (term) => onTermTap!(session, term),
       onAction: (action, entry) => onAction(session, action, entry),
     );
   }

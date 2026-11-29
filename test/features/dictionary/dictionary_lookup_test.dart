@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:manga_jp/features/dictionary/data/dictionary_lookup.dart';
 import 'package:manga_jp/features/dictionary/data/jmdict_service.dart';
+import 'package:manga_jp/features/words/domain/word_state_index.dart';
+import 'package:sqlite3/sqlite3.dart';
 
 import 'bake_jmdict_fixture.dart';
 
@@ -218,5 +220,31 @@ void main() {
     expect(lookup.missAt(trailing, tapIndex: endStart)?.surface, trailing);
     expect(lookup.missAt(trailing, tapIndex: endStart + 1)?.surface, trailing);
     expect(lookup.findAt(kanji), isNull);
+  });
+
+  test('phraseTerms lists complete words and excludes JMdict particles', () {
+    final copyPath = '${tmp.path}${Platform.pathSeparator}jmdict_prt.sqlite';
+    File(dbPath).copySync(copyPath);
+    final writable = sqlite3.open(copyPath);
+    try {
+      writable.execute(
+        'INSERT INTO entries (seq, data_json) VALUES (2029010, \'{"kanji":[],"kana":[{"text":"を"}],"senses":[{"gloss":["indicates direct object"]}]}\')',
+      );
+      writable.execute(
+        "INSERT INTO forms (text, seq, is_kana, priority) VALUES ('を', 2029010, 1, 50)",
+      );
+      writable.execute(
+        "INSERT INTO sense_pos (seq, pos) VALUES (2029010, 'prt')",
+      );
+    } finally {
+      writable.close();
+    }
+
+    final prtService = JmdictService()..openFile(copyPath);
+    addTearDown(prtService.close);
+    final prtLookup = DictionaryLookup(prtService);
+
+    final terms = prtLookup.phraseTerms('猫を食べた。', WordStateIndex.empty);
+    expect(terms.map((t) => t.surface).toList(), ['猫', '食べた']);
   });
 }

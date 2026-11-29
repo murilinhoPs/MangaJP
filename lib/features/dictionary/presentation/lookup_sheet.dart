@@ -12,6 +12,7 @@ import '../../pages/presentation/ocr_char_index.dart';
 import '../../words/domain/word_state.dart';
 import '../domain/dict_entry.dart';
 import '../domain/lookup_result.dart';
+import '../domain/phrase_term.dart';
 
 /// Keys for the lookup sheet (gloss + state actions; custom note when JMdict misses).
 abstract final class LookupSheetKeys {
@@ -32,8 +33,11 @@ abstract final class LookupSheetKeys {
   static const lemma = Key('lookup-lemma');
   static const handle = Key('lookup-handle');
   static const close = Key('lookup-close');
+  static const terms = Key('lookup-terms');
 
   static Key option(int seq) => Key('lookup-option-$seq');
+
+  static Key term(int index) => Key('lookup-term-$index');
 
   static Key kanji(String literal, [int index = 0]) =>
       Key('lookup-kanji-$literal-$index');
@@ -64,6 +68,8 @@ Future<void> showLookupSheet(
   onAction,
   ValueChanged<String>? onKanjiTap,
   ValueChanged<int>? onSentenceTap,
+  List<PhraseTerm> terms = const [],
+  ValueChanged<PhraseTerm>? onTermTap,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -88,6 +94,8 @@ Future<void> showLookupSheet(
         onAction: onAction,
         onKanjiTap: onKanjiTap,
         onSentenceTap: onSentenceTap,
+        terms: terms,
+        onTermTap: onTermTap,
       ),
     ),
   );
@@ -103,6 +111,8 @@ Future<void> showCustomLookupSheet(
   required Future<void> Function(LookupAction action, String userNote) onAction,
   ValueChanged<String>? onKanjiTap,
   ValueChanged<int>? onSentenceTap,
+  List<PhraseTerm> terms = const [],
+  ValueChanged<PhraseTerm>? onTermTap,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -127,6 +137,8 @@ Future<void> showCustomLookupSheet(
         onCustomAction: onAction,
         onKanjiTap: onKanjiTap,
         onSentenceTap: onSentenceTap,
+        terms: terms,
+        onTermTap: onTermTap,
       ),
     ),
   );
@@ -147,6 +159,8 @@ class LookupSheet extends StatefulWidget {
     this.popOnAction = false,
     this.onKanjiTap,
     this.onSentenceTap,
+    this.terms = const [],
+    this.onTermTap,
   }) : result = result,
        surface = result.surface,
        onCustomAction = null;
@@ -162,6 +176,8 @@ class LookupSheet extends StatefulWidget {
     this.popOnAction = false,
     this.onKanjiTap,
     this.onSentenceTap,
+    this.terms = const [],
+    this.onTermTap,
   }) : result = null,
        onAction = null;
 
@@ -174,6 +190,8 @@ class LookupSheet extends StatefulWidget {
   final bool popOnAction;
   final ValueChanged<String>? onKanjiTap;
   final ValueChanged<int>? onSentenceTap;
+  final List<PhraseTerm> terms;
+  final ValueChanged<PhraseTerm>? onTermTap;
   final Future<void> Function(LookupAction action, DictEntry selected)?
   onAction;
   final Future<void> Function(LookupAction action, String userNote)?
@@ -338,6 +356,15 @@ class _LookupSheetState extends State<LookupSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (widget.terms.isNotEmpty) ...[
+                        _PhraseTermsStrip(
+                          terms: widget.terms,
+                          highlightStart: widget.highlightStart,
+                          highlightEnd: widget.highlightEnd,
+                          onTermTap: widget.onTermTap,
+                        ),
+                        const SizedBox(height: 12),
+                      ],
                       if (result == null)
                         _LemmaHeader(
                           lemma: widget.surface,
@@ -443,6 +470,89 @@ class _LookupPassthroughAction extends CallbackAction<_LookupIntent> {
 
   @override
   bool consumesKey(_LookupIntent intent) => !ShellShortcuts.isTyping;
+}
+
+class _PhraseTermsStrip extends StatelessWidget {
+  const _PhraseTermsStrip({
+    required this.terms,
+    required this.highlightStart,
+    required this.highlightEnd,
+    this.onTermTap,
+  });
+
+  final List<PhraseTerm> terms;
+  final int highlightStart;
+  final int highlightEnd;
+  final ValueChanged<PhraseTerm>? onTermTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    return Wrap(
+      key: LookupSheetKeys.terms,
+      spacing: 6,
+      runSpacing: 6,
+      children: [
+        for (var i = 0; i < terms.length; i++)
+          _TermChip(
+            key: LookupSheetKeys.term(i),
+            term: terms[i],
+            selected:
+                terms[i].start < highlightEnd && terms[i].end > highlightStart,
+            tokens: tokens,
+            onTap: onTermTap == null ? null : () => onTermTap!(terms[i]),
+          ),
+      ],
+    );
+  }
+}
+
+class _TermChip extends StatelessWidget {
+  const _TermChip({
+    super.key,
+    required this.term,
+    required this.selected,
+    required this.tokens,
+    this.onTap,
+  });
+
+  final PhraseTerm term;
+  final bool selected;
+  final MangaJpTokens tokens;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final fill = selected
+        ? Color.alphaBlend(tokens.overlayPalavraNaFrase, tokens.surfaceRaised)
+        : tokens.surfaceRaised;
+    final border = selected ? tokens.coral : tokens.border;
+    final ink = term.state == WordState.unknown
+        ? tokens.text
+        : tokens.wordState(term.state.name);
+    return Material(
+      color: fill,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.dockAcaoBusca),
+        side: BorderSide(color: border, width: selected ? 1.5 : 1),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppRadius.dockAcaoBusca),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          child: Text(
+            term.surface,
+            style: AppTypeScale.ui14.copyWith(
+              fontFamily: AppFonts.jp,
+              color: ink,
+              fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _PhraseHeader extends StatefulWidget {

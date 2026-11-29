@@ -210,6 +210,49 @@ void main() {
     );
 
     testWidgets(
+      'phrase terms strip shows complete words and switches lookup at $label',
+      (tester) async {
+        await _openPage(
+          tester,
+          size: size,
+          jmdictPath: jmdictPath,
+          imagePath: _imagePath,
+          cropId: 'terms-box',
+        );
+
+        await tester.tap(find.byKey(PageOverlayKeys.box('terms-box')));
+        await tester.pumpAndSettle();
+
+        expect(find.byKey(LookupSheetKeys.terms), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byKey(LookupSheetKeys.terms),
+            matching: find.text('猫'),
+          ),
+          findsOneWidget,
+        );
+        final eaten = find.descendant(
+          of: find.byKey(LookupSheetKeys.terms),
+          matching: find.text('食べた'),
+        );
+        expect(eaten, findsOneWidget);
+        expect(
+          tester.widget<Text>(find.byKey(LookupSheetKeys.lemma)).data,
+          '猫',
+        );
+
+        await tester.tap(eaten);
+        await tester.pumpAndSettle();
+
+        expect(
+          tester.widget<Text>(find.byKey(LookupSheetKeys.lemma)).data,
+          '食べる',
+        );
+        expect(find.byKey(LookupSheetKeys.terms), findsOneWidget);
+      },
+    );
+
+    testWidgets(
       'tap box 1 then box 2 switches lookup without crash at $label',
       (tester) async {
         await _openPage(
