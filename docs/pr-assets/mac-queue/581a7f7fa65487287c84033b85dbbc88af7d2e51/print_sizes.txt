@@ -1,0 +1,4 @@
+  pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 fe3032bb98d13008f9e86b2d9ec366ce4e5a1c0c0fcd0299b607d3a44ca0cd97  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/overlay-off.png
+  pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 1da31f939955e9c23bdf9d228a5ca3acb121373dda4eabedaa0161f5232bb4ed  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/overlay-old.png
+  pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 ffd97fa081096bed58d4bfd5447577aa50bdf889f80786e319ff851fcdea837a  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/overlay.png
+  pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 808eb403ea5e414699277749517e3804fea34a9b1d8e6d2020a95ef3fcd97b83  docs/pr-assets/mac-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/slow.png
