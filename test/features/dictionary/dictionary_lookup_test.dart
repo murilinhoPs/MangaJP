@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:manga_jp/features/dictionary/data/dictionary_lookup.dart';
 import 'package:manga_jp/features/dictionary/data/jmdict_service.dart';
+import 'package:manga_jp/features/words/domain/word_state_index.dart';
+import 'package:sqlite3/sqlite3.dart';
 
 import 'bake_jmdict_fixture.dart';
 
@@ -219,4 +221,159 @@ void main() {
     expect(lookup.missAt(trailing, tapIndex: endStart + 1)?.surface, trailing);
     expect(lookup.findAt(kanji), isNull);
   });
+
+  test('phraseTerms lists complete words and excludes JMdict particles', () {
+    final copyPath = '${tmp.path}${Platform.pathSeparator}jmdict_prt.sqlite';
+    File(dbPath).copySync(copyPath);
+    final writable = sqlite3.open(copyPath);
+    try {
+      writable.execute(
+        'INSERT INTO entries (seq, data_json) VALUES (2029010, \'{"kanji":[],"kana":[{"text":"を"}],"senses":[{"gloss":["indicates direct object"]}]}\')',
+      );
+      writable.execute(
+        "INSERT INTO forms (text, seq, is_kana, priority) VALUES ('を', 2029010, 1, 50)",
+      );
+      writable.execute(
+        "INSERT INTO sense_pos (seq, pos) VALUES (2029010, 'prt')",
+      );
+    } finally {
+      writable.close();
+    }
+
+    final prtService = JmdictService()..openFile(copyPath);
+    addTearDown(prtService.close);
+    final prtLookup = DictionaryLookup(prtService);
+
+    final terms = prtLookup.phraseTerms('猫を食べた。', WordStateIndex.empty);
+    expect(terms.map((t) => t.surface).toList(), ['猫', '食べた']);
+  });
+
+  test(
+    'phraseTerms excludes closed-list particles (に/で/と/も/か/の/は) and keeps kana nouns (こと/もの/よう)',
+    () {
+      final copyPath =
+          '${tmp.path}${Platform.pathSeparator}jmdict_closed_prt.sqlite';
+      File(dbPath).copySync(copyPath);
+      final writable = sqlite3.open(copyPath);
+      try {
+        void addEntry(
+          int seq,
+          String lemma,
+          String kana,
+          List<String> posList,
+          int priority, {
+          bool includeKanjiForm = true,
+        }) {
+          final kanjiJson = includeKanjiForm && lemma != kana
+              ? '[{"text":"$lemma"}]'
+              : '[]';
+          writable.execute(
+            'INSERT INTO entries (seq, data_json) VALUES ($seq, \'{"kanji":$kanjiJson,"kana":[{"text":"$kana"}],"senses":[{"gloss":["test"]}]}\')',
+          );
+          if (includeKanjiForm && lemma != kana) {
+            writable.execute(
+              "INSERT INTO forms (text, seq, is_kana, priority) VALUES ('$lemma', $seq, 0, $priority)",
+            );
+          }
+          writable.execute(
+            "INSERT INTO forms (text, seq, is_kana, priority) VALUES ('$kana', $seq, 1, $priority)",
+          );
+          for (final pos in posList) {
+            writable.execute(
+              "INSERT INTO sense_pos (seq, pos) VALUES ($seq, '$pos')",
+            );
+          }
+        }
+
+        addEntry(9100001, '私', 'わたし', ['pn'], 90);
+        addEntry(9100002, '名前', 'なまえ', ['n'], 90);
+        addEntry(9100003, '狐', 'きつね', ['n'], 90);
+        addEntry(9100004, '噛む', 'かむ', ['v5m'], 90);
+        // Substantivos em kana com entrada prt no JMdict:
+        addEntry(9100005, '事', 'こと', ['n'], 90);
+        addEntry(9100006, 'こと', 'こと', ['prt'], 40, includeKanjiForm: false);
+        addEntry(9100007, '物', 'もの', ['n'], 90);
+        addEntry(9100008, 'もの', 'もの', ['prt'], 40, includeKanjiForm: false);
+        addEntry(9100009, '様', 'よう', ['n'], 90);
+        addEntry(9100040, 'よう', 'よう', ['prt'], 40, includeKanjiForm: false);
+
+        // Partículas com homônimos e classes mistas (conj,prt):
+        addEntry(9100010, '野', 'の', ['n'], 90);
+        addEntry(9100011, 'の', 'の', ['prt'], 80, includeKanjiForm: false);
+        addEntry(9100020, '歯', 'は', ['n'], 90);
+        addEntry(9100021, 'は', 'は', ['prt'], 80, includeKanjiForm: false);
+        addEntry(9100030, '荷', 'に', ['n'], 90);
+        addEntry(9100031, 'に', 'に', ['conj', 'prt'], 80, includeKanjiForm: false);
+        addEntry(9100032, 'で', 'で', ['conj', 'prt'], 80, includeKanjiForm: false);
+        addEntry(9100033, 'と', 'と', ['conj', 'prt'], 80, includeKanjiForm: false);
+        addEntry(9100034, 'も', 'も', ['conj', 'prt'], 80, includeKanjiForm: false);
+        addEntry(9100035, 'か', 'か', ['conj', 'prt'], 80, includeKanjiForm: false);
+        addEntry(9100036, 'って', 'って', ['prt'], 80, includeKanjiForm: false);
+        addEntry(9100037, 'んだ', 'んだ', ['exp'], 80, includeKanjiForm: false);
+      } finally {
+        writable.close();
+      }
+
+      final closedService = JmdictService()..openFile(copyPath);
+      addTearDown(closedService.close);
+      final closedLookup = DictionaryLookup(closedService);
+
+      expect(
+        closedLookup
+            .phraseTerms('私の名前は', WordStateIndex.empty)
+            .map((t) => t.surface)
+            .toList(),
+        ['私', '名前'],
+      );
+      expect(
+        closedLookup
+            .phraseTerms('狐に噛まれたんだ', WordStateIndex.empty)
+            .map((t) => t.surface)
+            .toList(),
+        ['狐', '噛まれた', 'んだ'],
+      );
+      expect(
+        closedLookup
+            .phraseTerms('猫で食べた', WordStateIndex.empty)
+            .map((t) => t.surface)
+            .toList(),
+        ['猫', '食べた'],
+      );
+      expect(
+        closedLookup
+            .phraseTerms('猫と食べた', WordStateIndex.empty)
+            .map((t) => t.surface)
+            .toList(),
+        ['猫', '食べた'],
+      );
+      expect(
+        closedLookup
+            .phraseTerms('猫も食べたか', WordStateIndex.empty)
+            .map((t) => t.surface)
+            .toList(),
+        ['猫', '食べた'],
+      );
+      final kotoyukiTerms = closedLookup
+          .phraseTerms('ぼ、ぼくは、ことゆきっていいます！', WordStateIndex.empty)
+          .map((t) => t.surface)
+          .toList();
+      expect(kotoyukiTerms, contains('こと'));
+      expect(kotoyukiTerms, isNot(contains('は')));
+      expect(kotoyukiTerms, isNot(contains('って')));
+      expect(
+        closedLookup
+            .phraseTerms('もの よう', WordStateIndex.empty)
+            .map((t) => t.surface)
+            .toList(),
+        ['もの', 'よう'],
+      );
+      expect(
+        closedLookup
+            .phraseTerms('歯', WordStateIndex.empty)
+            .map((t) => t.surface)
+            .toList(),
+        ['歯'],
+      );
+    },
+  );
 }

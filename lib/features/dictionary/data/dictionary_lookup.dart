@@ -2,8 +2,10 @@ import 'dart:math' as math;
 
 import '../../../core/deinflect/deinflector.dart';
 import '../../../core/utils/graphemes.dart';
+import '../../words/domain/word_state_index.dart';
 import '../domain/dict_entry.dart';
 import '../domain/lookup_result.dart';
+import '../domain/phrase_term.dart';
 import 'jmdict_service.dart';
 
 /// Deinflect + local JMdict `forms` / `sense_pos` / `data_json` (M1.3).
@@ -70,6 +72,145 @@ class DictionaryLookup {
   /// Contiguous kana/kanji run covering [tapIndex], used when JMdict misses.
   String? missSurface(String text, {int tapIndex = 0}) {
     return missAt(text, tapIndex: tapIndex)?.surface;
+  }
+
+  static const _grammarParticles = <String>{
+    'は',
+    'が',
+    'を',
+    'に',
+    'へ',
+    'で',
+    'と',
+    'の',
+    'も',
+    'や',
+    'か',
+    'ね',
+    'よ',
+    'な',
+    'わ',
+    'ぞ',
+    'ぜ',
+    'さ',
+    'かな',
+    'っけ',
+    'って',
+    'には',
+    'では',
+    'へは',
+    'とは',
+    'にも',
+    'でも',
+    'とも',
+    'への',
+    'での',
+    'との',
+    'からの',
+    'までの',
+    'から',
+    'まで',
+    'より',
+    'だけ',
+    'しか',
+    'ばかり',
+    'ば',
+    'たら',
+    'なら',
+    'ても',
+    'けど',
+    'けれど',
+    'けれども',
+    'のに',
+    'ので',
+    'し',
+    'て',
+    'つつ',
+    'ながら',
+  };
+
+  /// Whether [surface] is a closed-list grammatical particle.
+  static bool isGrammarParticle(String surface) =>
+      _grammarParticles.contains(stripVariationSelectors(surface));
+
+  /// Complete terms in [text], walking left-to-right with longest-cover lookup
+  /// and excluding grammatical particles and non-Japanese punctuation.
+  List<PhraseTerm> phraseTerms(String text, WordStateIndex states) {
+    if (text.isEmpty) {
+      return const [];
+    }
+    final terms = <PhraseTerm>[];
+    var i = 0;
+    while (i < text.length) {
+      final hit = findAt(text, tapIndex: i);
+      if (hit != null && hit.end > i && hit.start <= i) {
+        final start = math.max(hit.start, i);
+        final surface = text.substring(start, hit.end);
+        if (!isGrammarParticle(surface)) {
+          terms.add(
+            PhraseTerm(
+              surface: surface,
+              start: start,
+              end: hit.end,
+              seq: hit.selected.seq,
+              state: states.ofSeq(hit.selected.seq),
+            ),
+          );
+        }
+        i = hit.end;
+        continue;
+      }
+      if (hit != null && hit.start > i) {
+        _emitMissTermsUntil(terms, text, states, i, hit.start);
+        i = hit.start;
+        continue;
+      }
+      final miss = missAt(text, tapIndex: i);
+      if (miss != null && miss.start == i) {
+        if (!isGrammarParticle(miss.surface)) {
+          terms.add(
+            PhraseTerm(
+              surface: miss.surface,
+              start: miss.start,
+              end: miss.end,
+              state: states.ofLemma(miss.surface),
+            ),
+          );
+        }
+        i = miss.end;
+        continue;
+      }
+      i = graphemeEnd(text, i);
+    }
+    return terms;
+  }
+
+  void _emitMissTermsUntil(
+    List<PhraseTerm> terms,
+    String text,
+    WordStateIndex states,
+    int from,
+    int to,
+  ) {
+    var i = from;
+    while (i < to) {
+      final miss = missAt(text, tapIndex: i);
+      if (miss != null && miss.start == i && miss.end <= to) {
+        if (!isGrammarParticle(miss.surface)) {
+          terms.add(
+            PhraseTerm(
+              surface: miss.surface,
+              start: miss.start,
+              end: miss.end,
+              state: states.ofLemma(miss.surface),
+            ),
+          );
+        }
+        i = miss.end;
+        continue;
+      }
+      i = graphemeEnd(text, i);
+    }
   }
 
   /// Same run as [missSurface], with UTF-16 offsets into [text].
