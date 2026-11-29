@@ -1,3 +1,7 @@
   pixelWidth: 1206   pixelHeight: 2622 aaf716d94dfc2def7d6611f9692a9dd03333fccf03be9b2b74a3ebb31c0336b5  docs/pr-assets/ios-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/ios-ajustes.png
   pixelWidth: 1206   pixelHeight: 2622 e744176c8499368c70843a30036b5cecad4779756f79e9bfef3010f22e501163  docs/pr-assets/ios-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/ios-caderno.png
+  pixelWidth: 1206   pixelHeight: 2622 5cff75d44bb3ea1528883027cb03a7b42d744fa22b7a91658e9b7c99db8d53ab  docs/pr-assets/ios-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/ios-deck-dialogo.png
+  pixelWidth: 1206   pixelHeight: 2622 097b42add7e1cffc71ad899f6c1d6e35487f11c9313b86295f3898f300f4f2f4  docs/pr-assets/ios-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/ios-deck-reativado.png
+  pixelWidth: 1206   pixelHeight: 2622 25db4e5a425e82221c435bde9a7075c778f91a9f94e8290d6f10b910d5607d1b  docs/pr-assets/ios-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/ios-deck-suspenso.png
   pixelWidth: 1206   pixelHeight: 2622 878f380525a6b5d019d364e297c30e638e1610e52ffb6754d64c78524fa0dab5  docs/pr-assets/ios-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/ios-home.png
+  pixelWidth: 1206   pixelHeight: 2622 5dd1bccb9c7d757cb4d1ed822bbdc09f7d9a7868e0725decd95198cf0f7ed68d  docs/pr-assets/ios-queue/581a7f7fa65487287c84033b85dbbc88af7d2e51/ios-leitor.png
