@@ -1,0 +1,4 @@
+  pixelWidth: 1206   pixelHeight: 2622   profile: sRGB IEC61966-2.1 1ce8549a43915c84b3f9da5638c8a79c14ad8da7565039b52e0e4fa46571e768  docs/pr-assets/pr-138/84f73665fd2b8a02f0ede48d344dcda2c3dbab31/ios-1-watashi-namae.png
+  pixelWidth: 1206   pixelHeight: 2622   profile: sRGB IEC61966-2.1 9076c8bb77620d2e2b39cd60453ca6752c41f38f02346254599a500071f429ec  docs/pr-assets/pr-138/84f73665fd2b8a02f0ede48d344dcda2c3dbab31/ios-2-boku-com-koto.png
+  pixelWidth: 1206   pixelHeight: 2622   profile: sRGB IEC61966-2.1 267b4155178b3c249cfa17ada4b9e97739a881afd70641e47ef048c478bf6c11  docs/pr-assets/pr-138/84f73665fd2b8a02f0ede48d344dcda2c3dbab31/ios-3-chip-koto.png
+  pixelWidth: 1280   pixelHeight: 800   profile: sRGB IEC61966-2.1 9ab9c25a38a32173eb2ee7ec0c3933497a36ed04ea074d40068be021ff834c5b  docs/pr-assets/pr-138/84f73665fd2b8a02f0ede48d344dcda2c3dbab31/mac-1-kitsune-sem-ni.png
