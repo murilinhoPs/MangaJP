@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/shell/kbd_chip.dart';
@@ -7,6 +8,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/graphemes.dart';
 import '../../../core/utils/kanji.dart';
 import '../../pages/domain/page_labels.dart';
+import '../../pages/presentation/ocr_char_index.dart';
 import '../../words/domain/word_state.dart';
 import '../domain/dict_entry.dart';
 import '../domain/lookup_result.dart';
@@ -61,6 +63,7 @@ Future<void> showLookupSheet(
   required Future<void> Function(LookupAction action, DictEntry selected)
   onAction,
   ValueChanged<String>? onKanjiTap,
+  ValueChanged<int>? onSentenceTap,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -84,6 +87,7 @@ Future<void> showLookupSheet(
         popOnAction: true,
         onAction: onAction,
         onKanjiTap: onKanjiTap,
+        onSentenceTap: onSentenceTap,
       ),
     ),
   );
@@ -98,6 +102,7 @@ Future<void> showCustomLookupSheet(
   required WordState wordState,
   required Future<void> Function(LookupAction action, String userNote) onAction,
   ValueChanged<String>? onKanjiTap,
+  ValueChanged<int>? onSentenceTap,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -121,6 +126,7 @@ Future<void> showCustomLookupSheet(
         popOnAction: true,
         onCustomAction: onAction,
         onKanjiTap: onKanjiTap,
+        onSentenceTap: onSentenceTap,
       ),
     ),
   );
@@ -140,6 +146,7 @@ class LookupSheet extends StatefulWidget {
     required this.onAction,
     this.popOnAction = false,
     this.onKanjiTap,
+    this.onSentenceTap,
   }) : result = result,
        surface = result.surface,
        onCustomAction = null;
@@ -154,6 +161,7 @@ class LookupSheet extends StatefulWidget {
     required this.onCustomAction,
     this.popOnAction = false,
     this.onKanjiTap,
+    this.onSentenceTap,
   }) : result = null,
        onAction = null;
 
@@ -165,6 +173,7 @@ class LookupSheet extends StatefulWidget {
   final WordState wordState;
   final bool popOnAction;
   final ValueChanged<String>? onKanjiTap;
+  final ValueChanged<int>? onSentenceTap;
   final Future<void> Function(LookupAction action, DictEntry selected)?
   onAction;
   final Future<void> Function(LookupAction action, String userNote)?
@@ -315,6 +324,7 @@ class _LookupSheetState extends State<LookupSheet> {
                   start: widget.highlightStart,
                   end: widget.highlightEnd,
                   wide: wide,
+                  onTapCharacter: widget.onSentenceTap,
                 ),
               ),
               Expanded(
@@ -435,44 +445,93 @@ class _LookupPassthroughAction extends CallbackAction<_LookupIntent> {
   bool consumesKey(_LookupIntent intent) => !ShellShortcuts.isTyping;
 }
 
-class _PhraseHeader extends StatelessWidget {
+class _PhraseHeader extends StatefulWidget {
   const _PhraseHeader({
     required this.sentence,
     required this.start,
     required this.end,
     required this.wide,
+    this.onTapCharacter,
   });
 
   final String sentence;
   final int start;
   final int end;
   final bool wide;
+  final ValueChanged<int>? onTapCharacter;
+
+  @override
+  State<_PhraseHeader> createState() => _PhraseHeaderState();
+}
+
+class _PhraseHeaderState extends State<_PhraseHeader> {
+  void _onTapDown(TapDownDetails details) {
+    final onTap = widget.onTapCharacter;
+    if (onTap == null || widget.sentence.isEmpty) {
+      return;
+    }
+    final paragraph = _paragraph();
+    if (paragraph == null) {
+      return;
+    }
+    final local = paragraph.globalToLocal(details.globalPosition);
+    final index = charIndexAt(paragraph, local);
+    if (index == null) {
+      return;
+    }
+    onTap(index);
+  }
+
+  RenderParagraph? _paragraph() {
+    RenderParagraph? found;
+    void walk(RenderObject node) {
+      if (found != null) {
+        return;
+      }
+      if (node is RenderParagraph) {
+        found = node;
+        return;
+      }
+      node.visitChildren(walk);
+    }
+
+    final root = context.findRenderObject();
+    if (root != null) {
+      walk(root);
+    }
+    return found;
+  }
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final style = wide
+    final style = widget.wide
         ? AppTypeScale.fraseLeitorDesktopJp
         : AppTypeScale.balaoPaginaMobileJp;
-    final lo = start.clamp(0, sentence.length);
-    final hi = end.clamp(lo, sentence.length);
-    return Text.rich(
+    final lo = widget.start.clamp(0, widget.sentence.length);
+    final hi = widget.end.clamp(lo, widget.sentence.length);
+    final text = Text.rich(
       TextSpan(
         style: style,
         children: [
-          if (lo > 0) TextSpan(text: sentence.substring(0, lo)),
+          if (lo > 0) TextSpan(text: widget.sentence.substring(0, lo)),
           if (hi > lo)
             TextSpan(
-              text: sentence.substring(lo, hi),
+              text: widget.sentence.substring(lo, hi),
               style: style.copyWith(
                 backgroundColor: tokens.overlayPalavraNaFrase,
               ),
             ),
-          if (hi < sentence.length) TextSpan(text: sentence.substring(hi)),
+          if (hi < widget.sentence.length)
+            TextSpan(text: widget.sentence.substring(hi)),
         ],
       ),
       key: LookupSheetKeys.phrase,
     );
+    if (widget.onTapCharacter == null) {
+      return text;
+    }
+    return GestureDetector(onTapDown: _onTapDown, child: text);
   }
 }
 
