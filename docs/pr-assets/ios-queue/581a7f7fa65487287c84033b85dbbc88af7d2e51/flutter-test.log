@@ -1,0 +1,1024 @@
+00:00 +0: loading /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v8_test.dart
+00:00 +0: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: (setUpAll)
+00:00 +0: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v8_test.dart: (setUpAll)
+00:00 +0: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+00:00 +1: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+00:00 +2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+00:00 +3: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+00:00 +4: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+00:00 +5: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+00:00 +6: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+00:00 +7: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+00:00 +8: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+Shell: MangaJP: Linux app-support copy failed; using legacy directory /var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-PkxJFT/dev.murilinhops.manga_jp (new folder has no user mangajp.sqlite, so the next launch retries). Error: PathAccessException: Cannot copy file to '/var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-PkxJFT/dev.murilinhops.mangajp.migrating/poison.bin', path = '/var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-PkxJFT/dev.murilinhops.manga_jp/poison.bin' (OS Error: Permission denied, errno = 13)
+Shell: MangaJP: Linux app-support copy failed; using legacy directory /var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-PkxJFT/dev.murilinhops.manga_jp (new folder has no user mangajp.sqlite, so the next launch retries). Error: PathAccessException: Cannot copy file to '/var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-PkxJFT/dev.murilinhops.mangajp.migrating/poison.bin', path = '/var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-PkxJFT/dev.murilinhops.manga_jp/poison.bin' (OS Error: Permission denied, errno = 13)
+00:00 +9: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+Shell: MangaJP: Linux app-support copy failed; using legacy directory /var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-sQLoeb/dev.murilinhops.manga_jp (new folder has no user mangajp.sqlite, so the next launch retries). Error: PathAccessException: Cannot copy file to '/var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-sQLoeb/dev.murilinhops.mangajp.migrating/poison.bin', path = '/var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-sQLoeb/dev.murilinhops.manga_jp/poison.bin' (OS Error: Permission denied, errno = 13)
+00:00 +10: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+00:00 +11: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+00:00 +11 ~1: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+Shell: MangaJP: HOME and XDG_DATA_HOME unset; using passwd home /var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-VdSxx6/passwd-home for the data directory.
+00:00 +12 ~1: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+00:00 +12 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+Shell: MangaJP: Linux app-support cannot resolve a data directory. Not creating an empty database in temp. Error: Bad state: MangaJP: cannot resolve Linux data directory: HOME and XDG_DATA_HOME are unset and getpwuid(getuid())->pw_dir failed. Not opening a database in temp.
+00:00 +13 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+Shell: MangaJP: Linux app-support copy failed; using legacy directory /var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-ZIqXZd/dev.murilinhops.manga_jp (new folder has no user mangajp.sqlite, so the next launch retries). Error: PathAccessException: Cannot copy file to '/var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-ZIqXZd/dev.murilinhops.mangajp/pages/photo.bin', path = '/var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-ZIqXZd/dev.murilinhops.mangajp.migrating/pages/photo.bin' (OS Error: Permission denied, errno = 13)
+00:00 +14 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: schema dump v9 upgrades to v10 and adds image_path + ocr_blocks_json
+00:00 +15 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v8_test.dart: schema dump v7 upgrades to v8
+00:00 +16 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v8_test.dart: schema dump v7 upgrades to v8
+Shell: MangaJP: Linux app-support found empty mangajp.sqlite in /var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-5Avq0P/dev.murilinhops.mangajp while /var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-5Avq0P/dev.murilinhops.manga_jp has user data; migrating.
+00:00 +17 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v8_test.dart: schema dump v7 upgrades to v8
+00:00 +18 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: v9 rows survive v10 with image_path and ocr_blocks_json null
+00:00 +19 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v10_test.dart: v9 rows survive v10 with image_path and ocr_blocks_json null
+00:00 +20 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v9_test.dart: v8 data survives v9; deleting the origin page keeps the kanji and nulls origin_page_id with foreign_keys ON
+00:00 +21 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v8_test.dart: v7 IVS-duplicate custom words merge into one row with card, SRS and notes
+00:00 +22 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v8_test.dart: v7 IVS-duplicate custom words merge into one row with card, SRS and notes
+Shell: MangaJP: Linux app-support found empty mangajp.sqlite in /var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-1ibduY/dev.murilinhops.mangajp while /var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-1ibduY/dev.murilinhops.manga_jp has user data; migrating.
+00:00 +23 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v8_test.dart: v7 IVS-duplicate custom words merge into one row with card, SRS and notes
+Shell: MangaJP: Linux app-support found empty mangajp.sqlite in /var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-kBsZwn/dev.murilinhops.mangajp while /var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-kBsZwn/dev.murilinhops.manga_jp has user data; migrating.
+00:00 +24 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v8_test.dart: v7 IVS-duplicate custom words merge into one row with card, SRS and notes
+00:00 +25 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/linux_app_support_migration_test.dart: newDir WAL-only data with unreadable shm is not overwritten
+00:00 +26 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/linux_app_support_migration_test.dart: newDir WAL-only data with unreadable shm is not overwritten
+00:00 +27 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v8_test.dart: only the loser has a card: word_id is rewritten to the survivor
+00:00 +28 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/linux_app_support_migration_test.dart: WAL fold failure returns failed and leaves legacy sqlite intact
+Shell: MangaJP: Linux app-support copy failed; using legacy directory /var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-IgjdyZ/dev.murilinhops.manga_jp (new folder has no user mangajp.sqlite, so the next launch retries). Error: Exception: MangaJP: could not fold WAL/SHM into mangajp.sqlite; keeping the legacy directory.
+Shell: MangaJP: Linux app-support copy failed; using legacy directory /var/folders/3h/bq7z998x74vbktmt1wwvcw_m0000gn/T/linux-app-support-IgjdyZ/dev.murilinhops.manga_jp (new folder has no user mangajp.sqlite, so the next launch retries). Error: Exception: MangaJP: could not fold WAL/SHM into mangajp.sqlite; keeping the legacy directory.
+00:00 +29 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v8_test.dart: equal reps: most recent review_logs.rated_at is the survivor
+00:00 +30 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/migration_v8_test.dart: (tearDownAll)
+00:05 +30 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/app_meta_test.dart: onCreate seeds app_meta hello once
+00:05 +31 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/app_meta_test.dart: app_meta roundtrip
+00:05 +32 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/app_meta_test.dart: onCreate creates pages and crops tables
+00:05 +33 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/app_meta_test.dart: linuxDatabaseDirectory resolves to a real directory
+00:05 +34 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/linux_data_directory_error_app_test.dart: error screen is readable on a narrow 390×844 layout
+00:06 +35 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/linux_data_directory_error_app_test.dart: error screen is readable on a narrow 390×844 layout
+00:06 +36 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/linux_data_directory_error_app_test.dart: error screen is readable on a wide 1280×800 layout
+00:06 +37 ~2: /private/tmp/mangajp-qa54-main-135/test/core/database/linux_data_directory_error_app_test.dart: bootstrap shows the error screen when HOME and getpwuid fail
+00:06 +37 ~3: /private/tmp/mangajp-qa54-main-135/test/core/srs/srs_engine_test.dart: Sm2JrEngine advertises engine_id sm2-jr@1
+00:06 +38 ~3: /private/tmp/mangajp-qa54-main-135/test/core/srs/srs_engine_test.dart: schedule maps first good onto review / learned
+00:06 +39 ~3: /private/tmp/mangajp-qa54-main-135/test/core/srs/srs_engine_test.dart: failed→learning when previous phase is new/learning
+00:06 +40 ~3: /private/tmp/mangajp-qa54-main-135/test/core/srs/srs_engine_test.dart: failed→relearning when previous phase is review (learned)
+00:06 +41 ~3: /private/tmp/mangajp-qa54-main-135/test/core/srs/srs_engine_test.dart: learned/mastered→review
+00:06 +42 ~3: /private/tmp/mangajp-qa54-main-135/test/core/srs/srs_engine_test.dart: ratingFor is 1–4 and qualityFor is 0/3/4/5
+00:06 +43 ~3: /private/tmp/mangajp-qa54-main-135/test/core/srs/srs_engine_test.dart: preview schedules all four ratings from qualityFor
+00:06 +44 ~3: /private/tmp/mangajp-qa54-main-135/test/core/srs/srs_engine_test.dart: preview of a new card matches goldens (Good = 1)
+00:06 +45 ~3: /private/tmp/mangajp-qa54-main-135/test/core/srs/srs_engine_test.dart: preview of interval 6 EF 2.5 matches goldens (Again = 0, Easy = 16)
+00:06 +46 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: (setUpAll)
+00:06 +47 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: (setUpAll)
+00:06 +48 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: (setUpAll)
+00:06 +49 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: (setUpAll)
+00:06 +50 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: (setUpAll)
+00:06 +51 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: (setUpAll)
+00:06 +52 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: (setUpAll)
+00:06 +53 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: (setUpAll)
+00:06 +54 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: (setUpAll)
+00:06 +55 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: (setUpAll)
+00:07 +55 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: mobile shows 4 nav cards with labels and Início active
+00:07 +56 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: mobile shows 4 nav cards with labels and Início active
+00:07 +57 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: mobile shows 4 nav cards with labels and Início active
+00:07 +58 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: mobile shows 4 nav cards with labels and Início active
+00:07 +59 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: mobile shows 4 nav cards with labels and Início active
+00:07 +60 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: mobile shows 4 nav cards with labels and Início active
+00:07 +61 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: mobile shows 4 nav cards with labels and Início active
+00:07 +62 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: mobile shows 4 nav cards with labels and Início active
+00:07 +63 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +64 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +65 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +66 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +67 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +68 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +69 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +70 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +71 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +72 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +73 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +74 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +75 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +76 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +77 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +77 ~3: /private/tmp/mangajp-qa54-main-135/test/core/deinflect/deinflector_test.dart: lemma hit rate ≥50 vectors, expected lemma among candidates, hit rate ≥80%
+deinflect lemma hit rate: 100.0% (72/72)
+00:08 +78 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +79 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (narrow 390x844)
+00:08 +80 ~3: /private/tmp/mangajp-qa54-main-135/test/core/theme/app_theme_test.dart: Japanese text style actually requests Noto Sans JP
+00:08 +81 ~3: /private/tmp/mangajp-qa54-main-135/test/core/theme/app_theme_test.dart: Japanese text style actually requests Noto Sans JP
+00:08 +82 ~3: /private/tmp/mangajp-qa54-main-135/test/core/theme/app_theme_test.dart: Japanese text style actually requests Noto Sans JP
+00:08 +83 ~3: /private/tmp/mangajp-qa54-main-135/test/core/theme/app_theme_test.dart: Japanese text style actually requests Noto Sans JP
+00:08 +84 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Página lookup panel is not clipped by commandBarClearance (narrow 390x844)
+00:09 +85 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Página lookup panel is not clipped by commandBarClearance (narrow 390x844)
+00:09 +86 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Página lookup panel is not clipped by commandBarClearance (narrow 390x844)
+00:09 +87 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Página lookup panel is not clipped by commandBarClearance (narrow 390x844)
+00:09 +88 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Página lookup panel is not clipped by commandBarClearance (narrow 390x844)
+00:09 +89 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Página lookup panel is not clipped by commandBarClearance (narrow 390x844)
+00:09 +90 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: Captura hides nav cards and shows the dock
+00:09 +91 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: withCommandBarPadding does not add device safe area (narrow 390x844)
+00:09 +92 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: withCommandBarPadding does not add device safe area (narrow 390x844)
+00:09 +93 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: withCommandBarPadding does not add device safe area (narrow 390x844)
+00:09 +94 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: withCommandBarPadding does not add device safe area (narrow 390x844)
+00:09 +95 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: withCommandBarPadding does not add device safe area (narrow 390x844)
+00:09 +96 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: withCommandBarPadding does not add device safe area (narrow 390x844)
+00:09 +97 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: desktop Revisar mint badge is hidden at 0
+00:09 +98 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Review card is not clipped by commandBarClearance (narrow 390x844)
+00:09 +99 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: desktop Revisar mint badge shows para revisar
+00:09 +100 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Home panel is not clipped by commandBarClearance (wide 1280x800)
+00:09 +101 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: rail Leitor is disabled when there are no pages
+00:09 +102 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Captura panel is not clipped by commandBarClearance (wide 1280x800)
+00:10 +103 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: rail Leitor opens the most recent page
+00:10 +104 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Página lookup panel is not clipped by commandBarClearance (wide 1280x800)
+00:10 +105 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Página lookup panel is not clipped by commandBarClearance (wide 1280x800)
+00:10 +106 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: desktop Caderno is active in the rail
+00:10 +107 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: withCommandBarPadding does not add device safe area (wide 1280x800)
+00:10 +108 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: palette with no pages does not show Abrir página recente
+00:10 +109 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: palette with no pages does not show Abrir página recente
+00:10 +110 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: palette with no pages does not show Abrir página recente
+00:10 +111 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: palette with no pages does not show Abrir página recente
+00:10 +112 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: palette with no pages does not show Abrir página recente
+00:10 +113 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: (setUpAll)
+00:10 +114 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: (setUpAll)
+00:10 +114 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/command_bar_clearance_test.dart: Review card is not clipped by commandBarClearance (wide 1280x800)
+00:10 +115 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: Ctrl+K opens the palette and an item navigates
+00:10 +116 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: Ctrl+K opens the palette and an item navigates
+00:10 +117 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: Ctrl+K opens the palette and an item navigates
+00:10 +118 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: Ctrl+K opens the palette and an item navigates
+00:10 +119 ~3: /private/tmp/mangajp-qa54-main-135/test/core/shell/app_chrome_test.dart: Ctrl+K opens the palette and an item navigates
+00:10 +120 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: recent capture opens Leitor; AppBar back pops to Home (390x844)
+00:11 +121 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: recent capture opens Leitor; AppBar back pops to Home (390x844)
+00:11 +122 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: recent capture opens Leitor; AppBar back pops to Home (390x844)
+00:11 +123 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: recent capture opens Leitor; AppBar back pops to Home (390x844)
+00:11 +124 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: recent capture opens Leitor; AppBar back pops to Home (390x844)
+00:11 +125 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: recent capture opens Leitor; AppBar back pops to Home (390x844)
+00:11 +126 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: recent capture opens Leitor; AppBar back pops to Home (390x844)
+00:11 +127 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: recent capture opens Leitor; AppBar back pops to Home (390x844)
+00:11 +128 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: recent capture opens Leitor; AppBar back pops to Home (390x844)
+00:11 +129 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: recent capture opens Leitor; AppBar back pops to Home (390x844)
+00:12 +130 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: empty Revisar block stays visible and opens /review
+00:12 +131 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: fixture image → crop screen → 1 rect → non-empty PNG bytes
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=129
+00:12 +132 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: fixture image → crop screen → 1 rect → non-empty PNG bytes
+00:12 +133 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: fixture image → crop screen → 1 rect → non-empty PNG bytes
+00:12 +134 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: fixture image → crop screen → 1 rect → non-empty PNG bytes
+00:12 +135 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: fixture image → crop screen → 1 rect → non-empty PNG bytes
+00:12 +136 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: fixture image → crop screen → 1 rect → non-empty PNG bytes
+00:12 +137 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: fixture image → crop screen → 1 rect → non-empty PNG bytes
+00:12 +138 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: fixture image → crop screen → 1 rect → non-empty PNG bytes
+00:12 +139 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: novos hoje counts introduced neu and resets at 04:00
+00:12 +140 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: novos hoje counts introduced neu and resets at 04:00
+00:12 +141 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: novos hoje counts introduced neu and resets at 04:00
+00:12 +142 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: novos hoje counts introduced neu and resets at 04:00
+00:12 +143 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: novos hoje counts introduced neu and resets at 04:00
+00:12 +144 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: novos hoje counts introduced neu and resets at 04:00
+00:13 +145 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: novos hoje counts introduced neu and resets at 04:00
+00:13 +146 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: word detail AppBar back pops to Caderno (390x844)
+00:13 +147 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: word detail AppBar back pops to Caderno (390x844)
+00:13 +148 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share intent extra opens /capture without bottom tabs
+00:13 +149 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share intent extra opens /capture without bottom tabs
+00:13 +150 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share intent extra opens /capture without bottom tabs
+00:13 +151 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share intent extra opens /capture without bottom tabs
+00:13 +152 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share intent extra opens /capture without bottom tabs
+00:13 +153 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share intent extra opens /capture without bottom tabs
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=129
+00:13 +154 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share intent extra opens /capture without bottom tabs
+00:13 +155 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share intent extra opens /capture without bottom tabs
+00:13 +156 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share intent extra opens /capture without bottom tabs
+00:13 +157 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: word detail iOS back swipe pops to Caderno (390x844)
+00:13 +158 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: word detail iOS back swipe pops to Caderno (390x844)
+00:13 +159 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: Capturas recentes shows 6 newest thumbs; tap opens /pages/:id
+00:13 +160 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: Home Galeria pick opens /capture crop; confirm goes to /pages/:id
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=129
+00:14 +161 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: Home Galeria pick opens /capture crop; confirm goes to /pages/:id
+00:14 +162 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: Revisar still opens /review when recent pages exist
+00:14 +163 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: word detail stays opaque mid iOS push and swipe (390x844)
+00:14 +164 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: word detail stays opaque mid iOS push and swipe (390x844)
+00:14 +165 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: returning to Home after a new page shows that thumb
+00:14 +165 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share extra → crop confirm → /pages/:id shows persisted ocr_text
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=129
+00:14 +166 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share extra → crop confirm → /pages/:id shows persisted ocr_text
+00:14 +167 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Capture stays opaque mid iOS push and swipe (390x844)
+00:14 +168 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Capture stays opaque mid iOS push and swipe (390x844)
+00:14 +169 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery import → crop confirm → /pages/:id shows persisted ocr_text
+00:14 +170 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery import → crop confirm → /pages/:id shows persisted ocr_text
+00:14 +171 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery import → crop confirm → /pages/:id shows persisted ocr_text
+M1.1 OCR fake: 千鶴屋？
+M0.8 crop PNG bytes.length=129
+00:14 +172 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery import → crop confirm → /pages/:id shows persisted ocr_text
+00:14 +173 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery import → crop confirm → /pages/:id shows persisted ocr_text
+00:14 +174 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery import → crop confirm → /pages/:id shows persisted ocr_text
+00:14 +175 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: Galeria pick opens /capture crop with the image
+00:14 +176 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review with 0 answers: app back leaves (390x844)
+00:14 +177 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery JPEG confirm shows overlay and stores PNG at 390x844
+00:14 +178 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery JPEG confirm shows overlay and stores PNG at 390x844
+00:14 +179 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery JPEG confirm shows overlay and stores PNG at 390x844
+00:14 +180 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery JPEG confirm shows overlay and stores PNG at 390x844
+00:14 +181 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery JPEG confirm shows overlay and stores PNG at 390x844
+00:14 +182 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery JPEG confirm shows overlay and stores PNG at 390x844
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=130
+00:14 +183 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery JPEG confirm shows overlay and stores PNG at 390x844
+00:14 +184 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review with 0 answers: system back leaves (390x844)
+00:15 +185 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: Páginas recentes list tap opens /pages/:id
+00:15 +185 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share JPEG confirm shows overlay and stores PNG at 390x844
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=130
+00:15 +186 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: Páginas recentes list tap opens /pages/:id
+00:15 +187 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: Páginas recentes list tap opens /pages/:id
+00:15 +187 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery WebP confirm shows overlay and stores PNG at 390x844
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=604
+00:15 +188 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: Páginas recentes list tap opens /pages/:id
+00:15 +188 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share WebP confirm shows overlay and stores PNG at 390x844
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=604
+00:15 +189 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: Páginas recentes list tap opens /pages/:id
+00:15 +190 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review with an answered card: app back confirms (390x844)
+00:15 +191 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery PNG confirm shows overlay and stores PNG at 390x844
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=129
+00:15 +192 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: Ajustes card opens /settings
+00:15 +192 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share PNG confirm shows overlay and stores PNG at 390x844
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=129
+00:15 +193 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: Ajustes card opens /settings
+00:15 +194 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review with an answered card: system back confirms (390x844)
+00:15 +195 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +196 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +197 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +198 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +199 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery JPEG confirm shows overlay and stores PNG at 1280x800
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=130
+00:16 +200 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +201 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +202 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +203 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review with an answered card: iOS back swipe confirms (390x844)
+00:16 +204 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review with an answered card: iOS back swipe confirms (390x844)
+00:16 +205 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review with an answered card: iOS back swipe confirms (390x844)
+00:16 +206 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review with an answered card: iOS back swipe confirms (390x844)
+00:16 +207 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: /pages list shows history instead of redirecting to /home
+00:16 +208 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: /pages list shows history instead of redirecting to /home
+00:16 +209 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: /pages list shows history instead of redirecting to /home
+00:16 +210 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: /pages list shows history instead of redirecting to /home
+00:16 +211 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +212 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +213 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +214 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +215 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +216 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +217 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share JPEG confirm shows overlay and stores PNG at 1280x800
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=130
+00:16 +218 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +219 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +220 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +221 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +222 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +223 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +224 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +225 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share JPEG confirm shows overlay and stores PNG at 1280x800
+00:16 +226 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review done: app back leaves without confirm (390x844)
+00:16 +227 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: desktop 1 opens recent page; focused field swallows 1-3/R/
+00:16 +227 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery WebP confirm shows overlay and stores PNG at 1280x800
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=604
+00:16 +228 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery WebP confirm shows overlay and stores PNG at 1280x800
+00:16 +229 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery WebP confirm shows overlay and stores PNG at 1280x800
+00:16 +230 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery WebP confirm shows overlay and stores PNG at 1280x800
+00:16 +231 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery WebP confirm shows overlay and stores PNG at 1280x800
+00:16 +232 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery WebP confirm shows overlay and stores PNG at 1280x800
+00:16 +233 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery WebP confirm shows overlay and stores PNG at 1280x800
+00:16 +234 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery WebP confirm shows overlay and stores PNG at 1280x800
+00:16 +235 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: rail badge matches para revisar from the same counts
+00:16 +236 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: rail badge matches para revisar from the same counts
+00:16 +237 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: rail badge matches para revisar from the same counts
+00:16 +238 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: rail badge matches para revisar from the same counts
+00:16 +239 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: rail badge matches para revisar from the same counts
+00:16 +240 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review done: iOS back swipe leaves (390x844)
+00:17 +240 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share WebP confirm shows overlay and stores PNG at 1280x800
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=604
+00:17 +241 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review done: iOS back swipe leaves (390x844)
+00:17 +242 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share WebP confirm shows overlay and stores PNG at 1280x800
+00:17 +243 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: Home due count matches Review remaining at 1280x800
+00:17 +244 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: recent capture opens Leitor; AppBar back pops to Home (1280x800)
+00:17 +244 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: gallery PNG confirm shows overlay and stores PNG at 1280x800
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=129
+00:17 +245 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: recent capture opens Leitor; AppBar back pops to Home (1280x800)
+00:17 +246 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 390x844
+00:17 +246 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: share PNG confirm shows overlay and stores PNG at 1280x800
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=129
+00:17 +247 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 390x844
+00:17 +248 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 390x844
+00:17 +249 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 390x844
+00:17 +250 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 390x844
+00:17 +251 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 390x844
+00:17 +252 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 390x844
+00:18 +253 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 390x844
+00:18 +254 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 390x844
+00:18 +255 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 390x844
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:manga_jp/core/database/app_database.g.dart:3710:36)
+#4      new AppDatabase (package:manga_jp/core/database/app_database.dart:45:44)
+#5      _openHome (file:///private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart:1348:14)
+#6      main.<anonymous closure> (file:///private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart:914:15)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#9      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:18 +256 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 390x844
+00:18 +257 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 390x844
+00:18 +258 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 390x844
+00:18 +259 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 390x844
+00:18 +260 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:19 +261 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:19 +262 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:19 +263 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:19 +264 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:19 +265 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:19 +266 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:19 +267 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:19 +268 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:19 +269 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:19 +270 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:19 +271 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:19 +272 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:19 +273 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:19 +274 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:20 +275 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:20 +276 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 390x844
+00:20 +276 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 1280x800
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:manga_jp/core/database/app_database.g.dart:3710:36)
+#4      new AppDatabase (package:manga_jp/core/database/app_database.dart:45:44)
+#5      _openHome (file:///private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart:1348:14)
+#6      main.<anonymous closure> (file:///private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart:914:15)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#9      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:20 +277 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 1280x800
+00:20 +278 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 1280x800
+00:20 +279 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 1280x800
+00:20 +280 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: live waiting matches on Biblioteca, Leitor, Review and done at 1280x800
+00:20 +281 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: Deck lists cards, suspends with confirm, and reactivates at 390x844
+00:20 +282 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: Deck lists cards, suspends with confirm, and reactivates at 390x844
+00:20 +283 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: Deck lists cards, suspends with confirm, and reactivates at 390x844
+00:20 +284 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: Deck lists cards, suspends with confirm, and reactivates at 390x844
+00:20 +285 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: Deck lists cards, suspends with confirm, and reactivates at 390x844
+00:20 +286 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: Deck lists cards, suspends with confirm, and reactivates at 390x844
+00:20 +287 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review with an answered card: iOS back swipe confirms (1280x800)
+00:20 +288 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review with an answered card: iOS back swipe confirms (1280x800)
+00:20 +289 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review with an answered card: iOS back swipe confirms (1280x800)
+00:20 +290 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: suspended Deck card stays out of /review until reactivated at 390x844
+00:20 +291 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: suspended Deck card stays out of /review until reactivated at 390x844
+00:20 +292 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: suspended Deck card stays out of /review until reactivated at 390x844
+00:21 +293 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: suspended Deck card stays out of /review until reactivated at 390x844
+00:21 +294 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review done: app back leaves without confirm (1280x800)
+00:21 +295 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review done: app back leaves without confirm (1280x800)
+00:21 +296 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: Home gallery highlight: order, tile, link, G at 1280x800
+00:21 +296 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: OCR retry does not duplicate already saved crops
+M1.1 OCR fake: よぉ、相棒
+OCR local failed: Exception: ocr failed on call 2
+#0      _FlakyOcrEngine.recognize (file:///private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart:956:7)
+#1      OcrRepository.recognizeCrop (package:manga_jp/features/ocr/data/ocr_repository.dart:104:50)
+<asynchronous suspension>
+#2      _CapturePageState._confirm (package:manga_jp/features/capture/presentation/capture_page.dart:314:25)
+<asynchronous suspension>
+
+M1.1 OCR failed: OCR indisponível: manga-ocr não respondeu.
+00:21 +297 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 1280x800
+00:21 +297 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: OCR retry does not duplicate already saved crops
+M1.1 OCR fake: よぉ、相棒
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=105
+00:21 +298 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: empty /deck shows Nenhum card at 1280x800
+00:21 +299 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review done: system back leaves without confirm (1280x800)
+00:21 +299 ~3: /private/tmp/mangajp-qa54-main-135/test/features/capture/capture_page_test.dart: confirm persists every crop in RTL order
+M1.1 OCR fake: よぉ、相棒
+M1.1 OCR fake: よぉ、相棒
+M1.1 OCR fake: よぉ、相棒
+M0.8 crop PNG bytes.length=105
+00:21 +300 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review done: system back leaves without confirm (1280x800)
+00:21 +301 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review done: system back leaves without confirm (1280x800)
+00:21 +302 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: Deck lists cards, suspends with confirm, and reactivates at 1280x800
+00:21 +303 ~3: /private/tmp/mangajp-qa54-main-135/test/features/home/home_page_test.dart: Galeria tile pick opens /capture crop at 1280x800
+00:21 +304 ~3: /private/tmp/mangajp-qa54-main-135/test/core/router/back_navigation_test.dart: Review done: iOS back swipe leaves (1280x800)
+00:21 +305 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: suspended Deck card stays out of /review until reactivated at 1280x800
+00:21 +306 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: suspended Deck card stays out of /review until reactivated at 1280x800
+00:21 +307 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/deck_page_test.dart: mobile nav card Deck opens /deck
+00:22 +308 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: onCreate has cards and card_srs
+00:22 +309 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: learn with no card sets learning and inserts golden initial SRS
+00:22 +310 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: learn when a card exists does not duplicate or reset SRS
+00:22 +311 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: learn from known returns to learning without resetting SRS
+00:22 +312 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: learn from ignored returns to learning without resetting SRS
+00:22 +313 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: known with a card sets state and suspend_reason without touching SRS
+00:22 +314 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: ignored with a card sets state and suspend_reason without touching SRS
+00:22 +315 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: known without a card only changes state and does not create a card
+00:22 +316 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: ignored without a card only changes state and does not create a card
+00:22 +317 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: switching known to ignored updates suspend_reason and keeps SRS
+00:22 +318 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: second known tap is a no-op on state, suspend_reason, card, and SRS
+00:22 +319 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: second ignored tap is a no-op on state, suspend_reason, card, and SRS
+00:22 +320 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: deleteCard with a card removes card and SRS and returns to saved
+00:22 +321 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: deleteCard from known removes card, SRS, suspend_reason and returns to saved
+00:22 +322 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: deleteCard without a card does not delete the word or create a card
+00:22 +323 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: deleteCard on a missing word is a no-op
+00:22 +324 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: deleteCard leaves a second word card and SRS untouched
+00:22 +325 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: deleteCard drops review_logs for that card only
+00:22 +326 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: suspendByUser sets user and keeps SRS, logs, word_states, and the card
+00:22 +327 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: second suspendByUser is a no-op on state, SRS, logs, and the card
+00:22 +328 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: suspendByUser without a card is a no-op
+00:22 +329 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: reactivate clears user suspend, sets learning, and keeps SRS and logs
+00:22 +330 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: reactivate from known is a no-op
+00:22 +331 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: suspendByUser on known is a no-op
+00:22 +332 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: user-suspended due card leaves the queue; reactivate restores SRS
+00:22 +333 ~3: /private/tmp/mangajp-qa54-main-135/test/features/flashcards/flashcards_repository_test.dart: listDeck keeps user-suspended cards and lists newest first
+00:22 +334 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_store_test.dart: plugin timeout of 400 ms is slow, not unavailable
+00:23 +335 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_store_test.dart: slow read throws KeyringSlowException, not missing key
+00:23 +336 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_store_test.dart: slow delete throws KeyringSlowException after 400 ms
+00:23 +337 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_store_test.dart: late plugin success after 400 ms is available, not slow
+00:23 +338 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_store_test.dart: late KeyringLocked after 400 ms is locked, not timeout
+00:23 +339 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_store_test.dart: real hang still times out after interactive wait
+00:23 +340 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_store_test.dart: slow write throws KeyringSlowException after 400 ms
+00:23 +341 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_store_test.dart: write that finishes after 400 ms succeeds
+00:23 +342 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_store_test.dart: read that finishes just under 400 ms is available
+00:23 +343 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_store_test.dart: KeyringLocked PlatformException is locked, not a crash or missing key
+00:23 +344 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_store_test.dart: C-string unlock message from the old plugin is locked
+00:23 +345 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_store_test.dart: hasKeyHint is a boolean flag, never the key
+00:23 +346 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_store_test.dart: plugin error is unavailable, not slow
+00:23 +347 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_store_test.dart: MemoryCloudVisionStore keeps slow distinct from unavailable
+00:23 +348 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/ocr_engine_test.dart: default OcrEngine is the manga-ocr local sidecar
+00:23 +349 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/manga_ocr_engine_test.dart: MangaOcrEngine POSTs crop PNG to the sidecar and parses text
+00:23 +350 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/manga_ocr_engine_test.dart: MangaOcrEngine errors when the sidecar is down
+manga-ocr sidecar is not reachable at http://127.0.0.1:59029: ClientException with SocketException: Connection refused (OS Error: Connection refused, errno = 61), address = 127.0.0.1, port = 59030, uri=http://127.0.0.1:59029/ocr
+00:23 +351 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/manga_ocr_engine_test.dart: MangaOcrEngine HTTP error is typed, not the sidecar body
+manga-ocr sidecar HTTP 500: traceback: boom
+00:23 +352 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/ocr_repository_fallback_test.dart: toggle off never calls Cloud Vision (NF6)
+00:23 +353 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/ocr_repository_fallback_test.dart: 401 falls back to manga-ocr and keeps the key
+00:23 +354 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/ocr_repository_fallback_test.dart: 400 API_KEY_INVALID falls back like 401 and keeps the key
+00:23 +355 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/ocr_repository_fallback_test.dart: success uses Cloud Vision engineId
+00:23 +356 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/ocr_repository_fallback_test.dart: 401 plus local sidecar down is OcrBothUnavailable
+OCR fallback failed after CloudVisionInvalidApiKey: OCR indisponível: manga-ocr não respondeu.
+#0      FakeOcrEngine.recognize (file:///private/tmp/mangajp-qa54-main-135/test/features/ocr/fake_ocr_engine.dart:27:7)
+#1      OcrRepository.recognizeCrop (package:manga_jp/features/ocr/data/ocr_repository.dart:90:40)
+<asynchronous suspension>
+#2      main.<anonymous closure> (file:///private/tmp/mangajp-qa54-main-135/test/features/ocr/ocr_repository_fallback_test.dart:132:7)
+<asynchronous suspension>
+#3      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#4      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#5      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+
+00:23 +357 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/ocr_repository_fallback_test.dart: slow keyring is not a missing-key fallback
+00:23 +358 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/ocr_repository_fallback_test.dart: local sidecar down without Cloud Vision is MangaOcrUnavailable
+00:23 +359 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +360 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +361 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +362 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +363 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +364 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +365 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +366 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +367 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +368 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +369 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +370 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +371 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +372 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +373 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +374 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +375 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+00:24 +376 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 390x844
+M1.1 OCR manga_ocr: よぉ、相棒
+M0.8 crop PNG bytes.length=129
+00:25 +377 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: toggle without key stays off at 390x844
+00:25 +377 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 plus sidecar down shows dual-fail copy at 390x844
+OCR fallback failed after CloudVisionInvalidApiKey: OCR indisponível: manga-ocr não respondeu.
+#0      FakeOcrEngine.recognize (file:///private/tmp/mangajp-qa54-main-135/test/features/ocr/fake_ocr_engine.dart:27:7)
+#1      OcrRepository.recognizeCrop (package:manga_jp/features/ocr/data/ocr_repository.dart:90:40)
+<asynchronous suspension>
+#2      _CapturePageState._confirm (package:manga_jp/features/capture/presentation/capture_page.dart:314:25)
+<asynchronous suspension>
+
+M1.1 OCR failed: OCR indisponível: Cloud Vision e manga-ocr falharam.
+00:25 +378 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: toggle without key stays off at 390x844
+00:25 +378 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: sidecar down without Vision shows local copy at 390x844
+M1.1 OCR failed: OCR indisponível: manga-ocr não respondeu.
+00:25 +379 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: toggle without key stays off at 390x844
+00:25 +379 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: slow keyring on a crop is not missing-key copy at 390x844
+M1.1 OCR failed: Armazenamento seguro demorou para responder. A chave não foi apagada — tente de novo.
+00:25 +380 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: toggle without key stays off at 390x844
+00:25 +380 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 on a crop falls back and shows a notice at 1280x800
+M1.1 OCR manga_ocr: よぉ、相棒
+M0.8 crop PNG bytes.length=129
+00:26 +381 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: toggle without key stays off at 390x844
+00:26 +382 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: tapping 食 on the word ficha opens KANJIDIC2 sheet at 390x844
+00:26 +382 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 401 plus sidecar down shows dual-fail copy at 1280x800
+OCR fallback failed after CloudVisionInvalidApiKey: OCR indisponível: manga-ocr não respondeu.
+#0      FakeOcrEngine.recognize (file:///private/tmp/mangajp-qa54-main-135/test/features/ocr/fake_ocr_engine.dart:27:7)
+#1      OcrRepository.recognizeCrop (package:manga_jp/features/ocr/data/ocr_repository.dart:90:40)
+<asynchronous suspension>
+#2      _CapturePageState._confirm (package:manga_jp/features/capture/presentation/capture_page.dart:314:25)
+<asynchronous suspension>
+
+M1.1 OCR failed: OCR indisponível: Cloud Vision e manga-ocr falharam.
+00:26 +383 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: tapping 食 on the word ficha opens KANJIDIC2 sheet at 390x844
+00:26 +384 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: tapping 食 on the word ficha opens KANJIDIC2 sheet at 390x844
+00:26 +384 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: sidecar down without Vision shows local copy at 1280x800
+M1.1 OCR failed: OCR indisponível: manga-ocr não respondeu.
+00:26 +385 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: tapping 食 on the word ficha opens KANJIDIC2 sheet at 390x844
+00:26 +385 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: slow keyring on a crop is not missing-key copy at 1280x800
+M1.1 OCR failed: Armazenamento seguro demorou para responder. A chave não foi apagada — tente de novo.
+00:26 +386 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: tapping 食 on the word ficha opens KANJIDIC2 sheet at 390x844
+00:26 +387 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: tapping 食 on the word ficha opens KANJIDIC2 sheet at 390x844
+00:26 +388 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: tapping 食 on the word ficha opens KANJIDIC2 sheet at 390x844
+00:26 +389 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: tapping 食 on the word ficha opens KANJIDIC2 sheet at 390x844
+00:26 +390 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: tapping 食 on the word ficha opens KANJIDIC2 sheet at 390x844
+00:26 +390 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_capture_fallback_test.dart: 400 API_KEY_INVALID on a crop falls back like 401
+M1.1 OCR manga_ocr: よぉ、相棒
+M0.8 crop PNG bytes.length=129
+00:26 +390 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: tapping 食 on the word ficha opens KANJIDIC2 sheet at 390x844
+00:26 +391 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: masked saved key, Testar chave, Remover chave at 390x844
+00:26 +392 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: masked saved key, Testar chave, Remover chave at 390x844
+00:26 +393 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: masked saved key, Testar chave, Remover chave at 390x844
+00:26 +394 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: masked saved key, Testar chave, Remover chave at 390x844
+00:26 +395 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: masked saved key, Testar chave, Remover chave at 390x844
+00:26 +396 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: masked saved key, Testar chave, Remover chave at 390x844
+00:26 +397 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: masked saved key, Testar chave, Remover chave at 390x844
+00:26 +398 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: masked saved key, Testar chave, Remover chave at 390x844
+00:26 +399 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: masked saved key, Testar chave, Remover chave at 390x844
+00:26 +400 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: masked saved key, Testar chave, Remover chave at 390x844
+00:26 +401 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: masked saved key, Testar chave, Remover chave at 390x844
+00:26 +402 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: ficha opens without KANJIDIC2 rows and Salvar kanji still works at 390x844
+00:27 +403 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: ficha opens without KANJIDIC2 rows and Salvar kanji still works at 390x844
+00:27 +404 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: Testar chave 400 API_KEY_INVALID keeps the key at 390x844
+00:27 +405 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: meanings stay reachable above pinned Salvar kanji at 390x844
+00:27 +406 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: keyring locked keeps the field and shows retry copy at 390x844
+00:27 +407 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: page bar does not receive taps while kanji ficha is open at 390x844
+00:27 +408 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: page bar does not receive taps while kanji ficha is open at 390x844
+00:27 +409 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: keyring slow keeps the toggle and shows its own copy at 390x844
+00:27 +410 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: keyring slow keeps the toggle and shows its own copy at 390x844
+00:27 +411 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: keyring slow keeps the toggle and shows its own copy at 390x844
+00:27 +412 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: keyring slow keeps the toggle and shows its own copy at 390x844
+00:27 +413 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: keyring slow keeps the toggle and shows its own copy at 390x844
+00:27 +414 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: S saves the kanji and Esc closes the ficha at 390x844
+00:27 +415 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: S saves the kanji and Esc closes the ficha at 390x844
+00:27 +416 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: S saves the kanji and Esc closes the ficha at 390x844
+00:27 +417 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: S saves the kanji and Esc closes the ficha at 390x844
+00:27 +418 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: S saves the kanji and Esc closes the ficha at 390x844
+00:27 +419 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: S saves the kanji and Esc closes the ficha at 390x844
+00:28 +420 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: Remover chave when keyring is slow keeps the key at 390x844
+00:28 +421 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: 生 with many readings stays reachable above pinned Salvar kanji at 390x844
+00:28 +422 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: saving the key shows Chave salva at 390x844
+00:28 +423 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: tapping 食 on the word ficha opens KANJIDIC2 sheet at 1280x800
+00:28 +424 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: tapping 食 on the word ficha opens KANJIDIC2 sheet at 1280x800
+00:28 +425 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: tapping 食 on the word ficha opens KANJIDIC2 sheet at 1280x800
+00:28 +426 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: tapping 食 on the word ficha opens KANJIDIC2 sheet at 1280x800
+00:28 +427 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: tapping 食 on the word ficha opens KANJIDIC2 sheet at 1280x800
+00:28 +428 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: tapping 食 on the word ficha opens KANJIDIC2 sheet at 1280x800
+00:28 +429 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: reopening Ajustes after locked re-probes the keyring at 390x844
+00:28 +430 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: ficha opens without KANJIDIC2 rows and Salvar kanji still works at 1280x800
+00:28 +431 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: ficha opens without KANJIDIC2 rows and Salvar kanji still works at 1280x800
+00:28 +432 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: hasKey with toggle off and slow keyring keeps Chave salva at 390x844
+00:28 +433 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: meanings stay reachable above pinned Salvar kanji at 1280x800
+00:28 +434 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: meanings stay reachable above pinned Salvar kanji at 1280x800
+00:28 +435 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: privacy refuse keeps toggle off and key at 1280x800
+00:29 +436 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: page bar does not receive taps while kanji ficha is open at 1280x800
+00:29 +437 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: privacy accept turns toggle on at 1280x800
+00:29 +438 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: S saves the kanji and Esc closes the ficha at 1280x800
+00:29 +439 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: masked saved key, Testar chave, Remover chave at 1280x800
+00:29 +440 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: 生 with many readings stays reachable above pinned Salvar kanji at 1280x800
+00:29 +441 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: 生 with many readings stays reachable above pinned Salvar kanji at 1280x800
+00:29 +442 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: 生 with many readings stays reachable above pinned Salvar kanji at 1280x800
+00:29 +443 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: 生 with many readings stays reachable above pinned Salvar kanji at 1280x800
+00:29 +444 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: 生 with many readings stays reachable above pinned Salvar kanji at 1280x800
+00:29 +445 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: 生 with many readings stays reachable above pinned Salvar kanji at 1280x800
+00:29 +446 ~3: /private/tmp/mangajp-qa54-main-135/test/features/dictionary/kanji_sheet_test.dart: 生 with many readings stays reachable above pinned Salvar kanji at 1280x800
+00:29 +447 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: Testar chave 400 API_KEY_INVALID keeps the key at 1280x800
+00:29 +448 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: Testar chave 400 API_KEY_INVALID keeps the key at 1280x800
+00:29 +449 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: keyring locked keeps the field and shows retry copy at 1280x800
+00:30 +450 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_repository_test.dart: onCreate has review_logs and due_at on card_srs
+00:30 +451 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: (setUpAll)
+00:30 +452 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: (setUpAll)
+00:30 +453 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: (setUpAll)
+00:30 +454 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: (setUpAll)
+00:30 +454 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: keyring unavailable disables the field at 1280x800
+00:30 +455 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: keyring unavailable disables the field at 1280x800
+00:30 +456 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: keyring unavailable disables the field at 1280x800
+00:30 +457 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: keyring unavailable disables the field at 1280x800
+00:30 +458 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: gloss is loaded from JMdict by seq, not stored or hardcoded
+00:30 +459 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: gloss is loaded from JMdict by seq, not stored or hardcoded
+00:30 +460 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: gloss is loaded from JMdict by seq, not stored or hardcoded
+00:30 +461 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: gloss is loaded from JMdict by seq, not stored or hardcoded
+00:30 +462 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: gloss is loaded from JMdict by seq, not stored or hardcoded
+00:30 +463 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: gloss is loaded from JMdict by seq, not stored or hardcoded
+00:30 +464 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: gloss is loaded from JMdict by seq, not stored or hardcoded
+00:30 +465 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: gloss is loaded from JMdict by seq, not stored or hardcoded
+00:30 +466 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: gloss is loaded from JMdict by seq, not stored or hardcoded
+00:30 +467 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: gloss is loaded from JMdict by seq, not stored or hardcoded
+00:30 +468 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: gloss is loaded from JMdict by seq, not stored or hardcoded
+00:30 +469 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: gloss is loaded from JMdict by seq, not stored or hardcoded
+00:30 +470 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: gloss is loaded from JMdict by seq, not stored or hardcoded
+00:30 +471 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: gloss is loaded from JMdict by seq, not stored or hardcoded
+00:30 +472 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: gloss is loaded from JMdict by seq, not stored or hardcoded
+00:30 +473 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: Testar chave when keyring is slow shows slow copy at 1280x800
+00:30 +474 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: Testar chave when keyring is slow shows slow copy at 1280x800
+00:30 +475 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: Testar chave when keyring is slow shows slow copy at 1280x800
+00:30 +476 ~3: /private/tmp/mangajp-qa54-main-135/test/features/ocr/cloud_vision_settings_test.dart: Testar chave when keyring is slow shows slow copy at 1280x800
+00:30 +477 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: empty queue shows a message and does not throw
+00:30 +478 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: empty queue shows a message and does not throw
+00:30 +479 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: empty queue shows a message and does not throw
+00:30 +480 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: empty queue shows a message and does not throw
+00:30 +481 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: empty queue shows a message and does not throw
+00:30 +482 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: empty queue shows a message and does not throw
+00:30 +483 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: empty queue shows a message and does not throw
+00:31 +484 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: empty queue shows a message and does not throw
+00:31 +485 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: empty queue shows a message and does not throw
+00:31 +486 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_repository_test.dart: save, list newest first, duplicate normalized literal is a no-op
+00:31 +487 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: suspended card is skipped and the queue stays empty
+00:31 +488 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: suspended card is skipped and the queue stays empty
+00:31 +489 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: suspended card is skipped and the queue stays empty
+00:31 +490 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: suspended card is skipped and the queue stays empty
+00:31 +491 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: suspended card is skipped and the queue stays empty
+00:31 +492 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: suspended card is skipped and the queue stays empty
+00:31 +493 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: front is the lemma; Mostrar shows reading and fixture JMdict gloss
+00:31 +494 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 390x844
+00:32 +495 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 390x844
+00:32 +496 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 390x844
+00:32 +497 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 390x844
+00:32 +498 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 390x844
+00:32 +499 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 390x844
+00:32 +500 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 390x844
+00:32 +501 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 390x844
+00:32 +502 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 390x844
+00:32 +503 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 390x844
+00:32 +504 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 390x844
+00:32 +505 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 390x844
+00:32 +506 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 390x844
+00:33 +507 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 390x844
+00:33 +508 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 390x844
+00:33 +509 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: tap on the list opens /notebook/word/:id with lemma, reading, state, fixture gloss, and first crop sentence
+00:33 +510 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: tap on the list opens /notebook/word/:id with lemma, reading, state, fixture gloss, and first crop sentence
+00:33 +511 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: tap on the list opens /notebook/word/:id with lemma, reading, state, fixture gloss, and first crop sentence
+00:33 +512 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: tap on the list opens /notebook/word/:id with lemma, reading, state, fixture gloss, and first crop sentence
+00:33 +513 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: tap on the list opens /notebook/word/:id with lemma, reading, state, fixture gloss, and first crop sentence
+00:34 +514 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: tap on the list opens /notebook/word/:id with lemma, reading, state, fixture gloss, and first crop sentence
+00:34 +515 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: tap on the list opens /notebook/word/:id with lemma, reading, state, fixture gloss, and first crop sentence
+00:34 +516 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: tap on the list opens /notebook/word/:id with lemma, reading, state, fixture gloss, and first crop sentence
+00:34 +517 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_page_test.dart: /notebook lists word_states newest first by first_saved_at
+00:34 +518 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_page_test.dart: /notebook lists word_states newest first by first_saved_at
+00:34 +519 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_page_test.dart: /notebook lists word_states newest first by first_saved_at
+00:34 +520 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_page_test.dart: /notebook lists word_states newest first by first_saved_at
+00:34 +521 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_page_test.dart: /notebook lists word_states newest first by first_saved_at
+00:34 +522 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji detail shows fields, words, and Remover at 390x844
+00:34 +523 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji detail shows fields, words, and Remover at 390x844
+00:34 +524 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:34 +525 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:34 +526 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:34 +527 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:34 +528 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:35 +529 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:35 +530 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:35 +531 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:35 +532 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:35 +533 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:35 +534 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:35 +535 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:35 +536 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:35 +537 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:35 +538 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:35 +539 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:35 +540 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: page link goes to the first crop page
+00:35 +541 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Remover do Caderno deletes the kanji at 390x844
+00:35 +542 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Remover do Caderno deletes the kanji at 390x844
+00:35 +543 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Remover do Caderno deletes the kanji at 390x844
+00:35 +544 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Remover do Caderno deletes the kanji at 390x844
+00:35 +545 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: Aprender with no card sets learning and creates golden SRS
+00:35 +546 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: revealed back is kana+meaning, DS intervals, Bom-only fill at 1280x800
+00:35 +547 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_page_test.dart: Caderno list uses DS tokens and row cards at 390x844
+00:35 +548 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: removing a Caderno word drops it from the 食 row at 390x844
+00:35 +549 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: removing a Caderno word drops it from the 食 row at 390x844
+00:35 +550 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: removing a Caderno word drops it from the 食 row at 390x844
+00:36 +551 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: Good on the last snapshot card still due in DB keeps the session at 1280x800
+00:36 +552 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_page_test.dart: Caderno search shows results and a miss empty at 390x844
+00:36 +553 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: known word detail scrolls Remover do Caderno above the nav cards
+00:36 +554 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 1280x800
+00:36 +555 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji tab lists newest first with on/kun/meanings/strokes at 1280x800
+00:36 +556 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_page_test.dart: Esc in Caderno search clears then blurs without shell shortcuts at 390x844
+00:36 +557 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: Aprender from known returns to learning without resetting SRS
+00:36 +558 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: Aprender from known returns to learning without resetting SRS
+00:36 +559 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: done N>1 motif copy, one coral primary, Enter reloads at 1280x800
+00:36 +560 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_page_test.dart: Caderno list uses DS tokens and row cards at 1280x800
+00:36 +561 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: saved kanji without KANJIDIC2 shows sem dados do dicionário at 1280x800
+00:36 +562 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: saved kanji without KANJIDIC2 shows sem dados do dicionário at 1280x800
+00:36 +563 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: saved kanji without KANJIDIC2 shows sem dados do dicionário at 1280x800
+00:36 +564 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: saved kanji without KANJIDIC2 shows sem dados do dicionário at 1280x800
+00:36 +565 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_page_test.dart: Caderno empty state is not a search miss at 1280x800
+00:36 +566 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: Conhecido with a card sets known and suspend_reason without touching SRS
+00:37 +567 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: Conhecido with a card sets known and suspend_reason without touching SRS
+00:37 +568 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: Conhecido with a card sets known and suspend_reason without touching SRS
+00:37 +569 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: Conhecido with a card sets known and suspend_reason without touching SRS
+00:37 +570 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Kanji search matches reading and meaning at 1280x800
+00:37 +571 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: review shortcuts pass through when a TextField is focused
+00:37 +571 ~3: /private/tmp/mangajp-qa54-main-135/test/features/backup/backup_repository_test.dart: round-trip restores the same words, cards/SRS and kanji
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:manga_jp/core/database/app_database.g.dart:3710:36)
+#4      new AppDatabase (package:manga_jp/core/database/app_database.dart:45:44)
+#5      _open (file:///private/tmp/mangajp-qa54-main-135/test/features/backup/backup_repository_test.dart:328:14)
+#6      main.<anonymous closure> (file:///private/tmp/mangajp-qa54-main-135/test/features/backup/backup_repository_test.dart:38:25)
+<asynchronous suspension>
+#7      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#8      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#9      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:37 +572 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: review shortcuts pass through when a TextField is focused
+00:37 +572 ~3: /private/tmp/mangajp-qa54-main-135/test/features/backup/backup_repository_test.dart: round-trip keeps a crop_words link when the crop still exists
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:manga_jp/core/database/app_database.g.dart:3710:36)
+#4      new AppDatabase (package:manga_jp/core/database/app_database.dart:45:44)
+#5      _open (file:///private/tmp/mangajp-qa54-main-135/test/features/backup/backup_repository_test.dart:328:14)
+#6      main.<anonymous closure> (file:///private/tmp/mangajp-qa54-main-135/test/features/backup/backup_repository_test.dart:79:27)
+<asynchronous suspension>
+#7      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#8      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#9      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:37 +573 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: review shortcuts pass through when a TextField is focused
+00:37 +574 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: review shortcuts pass through when a TextField is focused
+00:37 +575 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: review shortcuts pass through when a TextField is focused
+00:37 +576 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: review shortcuts pass through when a TextField is focused
+00:37 +577 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: review shortcuts pass through when a TextField is focused
+00:37 +578 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: review shortcuts pass through when a TextField is focused
+00:37 +579 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: review shortcuts pass through when a TextField is focused
+00:37 +580 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: review shortcuts pass through when a TextField is focused
+00:37 +581 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: review shortcuts pass through when a TextField is focused
+00:37 +582 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: review shortcuts pass through when a TextField is focused
+00:37 +583 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: review shortcuts pass through when a TextField is focused
+00:37 +584 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: review shortcuts pass through when a TextField is focused
+00:37 +585 ~3: /private/tmp/mangajp-qa54-main-135/test/features/review/review_page_test.dart: review shortcuts pass through when a TextField is focused
+00:37 +586 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: Conhecido without a card only changes state
+00:37 +587 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: Remover do Caderno deletes the kanji at 1280x800
+00:38 +588 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: Ignorar without a card only changes state
+00:38 +589 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: removing a Caderno word drops it from the 食 row at 1280x800
+00:38 +590 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: removing a Caderno word drops it from the 食 row at 1280x800
+00:38 +591 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: second Conhecido tap is a no-op
+00:38 +592 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_kanji_page_test.dart: related word on the kanji detail opens the word page
+00:38 +593 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: second Ignorar tap is a no-op
+00:38 +594 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: second Ignorar tap is a no-op
+00:38 +595 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: second Ignorar tap is a no-op
+00:38 +596 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: second Ignorar tap is a no-op
+00:38 +597 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: second Ignorar tap is a no-op
+00:38 +598 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: second Ignorar tap is a no-op
+00:38 +599 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: second Ignorar tap is a no-op
+00:38 +600 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: second Ignorar tap is a no-op
+00:38 +601 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: second Ignorar tap is a no-op
+00:38 +602 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: known word stays on the Caderno list and detail
+00:38 +603 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: known word stays on the Caderno list and detail
+00:38 +604 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: known word stays on the Caderno list and detail
+00:38 +605 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: known word stays on the Caderno list and detail
+00:38 +606 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: known word stays on the Caderno list and detail
+00:39 +607 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: known word stays on the Caderno list and detail
+00:39 +608 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: known word stays on the Caderno list and detail
+00:39 +609 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: known word stays on the Caderno list and detail
+00:39 +610 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: known word stays on the Caderno list and detail
+00:39 +611 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: known word stays on the Caderno list and detail
+00:39 +612 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: known word stays on the Caderno list and detail
+00:39 +613 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: known word stays on the Caderno list and detail
+00:39 +614 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: known word stays on the Caderno list and detail
+00:39 +615 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: known word stays on the Caderno list and detail
+00:39 +616 ~3: /private/tmp/mangajp-qa54-main-135/test/features/backup/backup_settings_page_test.dart: export writes schema + empty saved_kanji at 390x844
+00:39 +617 ~3: /private/tmp/mangajp-qa54-main-135/test/features/backup/backup_settings_page_test.dart: export writes schema + empty saved_kanji at 390x844
+00:39 +618 ~3: /private/tmp/mangajp-qa54-main-135/test/features/backup/backup_settings_page_test.dart: export writes schema + empty saved_kanji at 390x844
+00:40 +619 ~3: /private/tmp/mangajp-qa54-main-135/test/features/backup/backup_settings_page_test.dart: export writes schema + empty saved_kanji at 390x844
+00:40 +620 ~3: /private/tmp/mangajp-qa54-main-135/test/features/backup/backup_settings_page_test.dart: export writes schema + empty saved_kanji at 390x844
+00:40 +621 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: (setUpAll)
+00:40 +621 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: cancelling Remover do Caderno without a card is a no-op
+00:40 +622 ~3: /private/tmp/mangajp-qa54-main-135/test/features/backup/backup_settings_page_test.dart: export error shows a snackbar at 390x844
+00:40 +623 ~3: /private/tmp/mangajp-qa54-main-135/test/features/backup/backup_settings_page_test.dart: export error shows a snackbar at 390x844
+00:40 +624 ~3: /private/tmp/mangajp-qa54-main-135/test/features/backup/backup_settings_page_test.dart: export error shows a snackbar at 390x844
+00:40 +625 ~3: /private/tmp/mangajp-qa54-main-135/test/features/backup/backup_settings_page_test.dart: export error shows a snackbar at 390x844
+00:40 +626 ~3: /private/tmp/mangajp-qa54-main-135/test/features/backup/backup_settings_page_test.dart: export error shows a snackbar at 390x844
+00:40 +627 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +628 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +629 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +630 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +631 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +632 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +633 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +634 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +635 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +636 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +637 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +638 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +639 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +640 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +641 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +642 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +643 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +644 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +645 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +646 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +647 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +648 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:41 +649 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:42 +650 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: /pages/:id shows ocr_text already persisted in Drift
+00:42 +651 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: after Remover do Caderno, saving the same lemma from lookup is a new word
+00:42 +652 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: after Remover do Caderno, saving the same lemma from lookup is a new word
+00:42 +653 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_engine_chip_page_test.dart: single engine chip is Cloud Vision at 390x844
+00:42 +654 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_engine_chip_page_test.dart: single engine chip is Cloud Vision at 390x844
+00:42 +655 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_engine_chip_page_test.dart: single engine chip is Cloud Vision at 390x844
+00:42 +656 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_engine_chip_page_test.dart: single engine chip is Cloud Vision at 390x844
+00:42 +657 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_engine_chip_page_test.dart: single engine chip is Cloud Vision at 390x844
+00:43 +658 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_engine_chip_page_test.dart: single engine chip is Cloud Vision at 390x844
+00:43 +659 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_engine_chip_page_test.dart: single engine chip is Cloud Vision at 390x844
+00:43 +660 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_engine_chip_page_test.dart: single engine chip is Cloud Vision at 390x844
+00:43 +661 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_engine_chip_page_test.dart: single engine chip is Cloud Vision at 390x844
+00:43 +662 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_engine_chip_page_test.dart: single engine chip is Cloud Vision at 390x844
+00:43 +663 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_engine_chip_page_test.dart: single engine chip is Cloud Vision at 390x844
+00:43 +664 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_engine_chip_page_test.dart: single engine chip is Cloud Vision at 390x844
+00:43 +665 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_engine_chip_page_test.dart: single engine chip is Cloud Vision at 390x844
+00:43 +666 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_engine_chip_page_test.dart: single engine chip is Cloud Vision at 390x844
+00:43 +667 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_engine_chip_page_test.dart: single engine chip is Cloud Vision at 390x844
+00:43 +668 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: overlay on draws boxes on the page image at 390x844
+00:43 +669 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: overlay on draws boxes on the page image at 390x844
+00:44 +670 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: overlay on draws boxes on the page image at 390x844
+00:44 +671 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: overlay on draws boxes on the page image at 390x844
+00:44 +672 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: overlay on draws boxes on the page image at 390x844
+00:44 +673 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: overlay on draws boxes on the page image at 390x844
+00:44 +674 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: overlay on draws boxes on the page image at 390x844
+00:44 +675 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: Apagar o card também dialog is danger filled and ghost cancel at 390x844
+00:44 +676 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: tap empty space after line 2 of wrapped OCR does not select
+00:44 +677 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: tap empty space after line 2 of wrapped OCR does not select
+00:44 +678 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: overlay off hides boxes and keeps the image at 390x844
+00:44 +679 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: overlay off hides boxes and keeps the image at 390x844
+00:44 +680 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: tap a character after missing empty space still opens lookup
+00:44 +681 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +682 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +683 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +684 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +685 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +686 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +687 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +688 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +689 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +690 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +691 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +692 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +693 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +694 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +695 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +696 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +697 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +698 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +699 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +700 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:45 +701 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:46 +702 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 390x844
+00:46 +703 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: overlay on draws boxes on the page image at 1280x800
+00:46 +704 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: overlay on draws boxes on the page image at 1280x800
+00:46 +705 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: two IVS kanji: tap on the second highlights only that cluster
+00:46 +706 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: empty /pages shows Nenhuma página and Galeria + at 390x844
+00:46 +707 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: empty /pages shows Nenhuma página and Galeria + at 390x844
+00:46 +708 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: empty /pages shows Nenhuma página and Galeria + at 390x844
+00:46 +709 ~3: /private/tmp/mangajp-qa54-main-135/test/features/notebook/notebook_word_page_test.dart: Apagar o card também dialog is danger filled and ghost cancel at 1280x800
+00:46 +710 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: toggle is hidden when the page has no image at 1280x800
+00:46 +711 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: toggle is hidden when the page has no image at 1280x800
+00:46 +712 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: toggle is hidden when the page has no image at 1280x800
+00:46 +713 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: toggle is hidden when the page has no image at 1280x800
+00:46 +714 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: tap conjugated OCR form shows lemma gloss from JMdict
+00:46 +715 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: empty /pages Galeria + save then back shows the new row at 390x844
+M1.1 OCR fake: 見せる
+M0.8 crop PNG bytes.length=129
+00:47 +716 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: empty /pages Galeria + save then back shows the new row at 390x844
+00:47 +717 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: empty /pages Galeria + save then back shows the new row at 390x844
+00:47 +718 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: tap box 1 then box 2 switches lookup without crash at 1280x800
+00:47 +719 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: Salvar again from the sheet does not duplicate rows
+00:47 +720 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages/:id then /pages then /home via back at 390x844
+00:47 +721 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages/:id then /pages then /home via back at 390x844
+00:47 +722 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: Salvar writes the chosen homograph seq, not the default
+00:47 +723 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: Tab then Enter with lookup open switches term on 1280x800
+00:47 +724 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: Tab then Enter with lookup open switches term on 1280x800
+00:47 +725 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: Tab then Enter with lookup open switches term on 1280x800
+00:47 +726 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: Tab then Enter with lookup open switches term on 1280x800
+00:47 +727 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: tapping a /pages row opens /pages/:id at 390x844
+00:47 +728 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: tapping a /pages row opens /pages/:id at 390x844
+00:47 +729 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: tapping a /pages row opens /pages/:id at 390x844
+00:47 +730 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: tapping a /pages row opens /pages/:id at 390x844
+00:47 +731 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: tapping a /pages row opens /pages/:id at 390x844
+00:47 +732 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: tapping a /pages row opens /pages/:id at 390x844
+00:47 +733 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: tapping a /pages row opens /pages/:id at 390x844
+00:47 +734 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: several JMdict hits: list options, default highest priority
+00:48 +735 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: B toggles overlay on 1280x800
+00:48 +736 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 1280x800
+00:48 +737 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: /pages lists every page with thumb, title and date at 1280x800
+00:48 +738 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: no JMdict hit opens custom sheet; Salvar needs a note
+00:48 +739 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: no JMdict hit opens custom sheet; Salvar needs a note
+00:48 +740 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: empty /pages shows Nenhuma página and Galeria + at 1280x800
+00:48 +741 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: empty /pages shows Nenhuma página and Galeria + at 1280x800
+00:48 +742 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: OCR tokens use state color; touched token is coral 25%
+00:48 +743 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: Tab marks the box selected for Semantics on 1280x800
+00:48 +744 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: empty /pages Galeria + save then back shows the new row at 1280x800
+00:48 +745 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: empty /pages Galeria + save then back shows the new row at 1280x800
+M1.1 OCR fake: 見せる
+M0.8 crop PNG bytes.length=129
+00:48 +746 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: empty /pages Galeria + save then back shows the new row at 1280x800
+00:48 +747 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/pages_list_page_test.dart: empty /pages Galeria + save then back shows the new row at 1280x800
+00:49 +748 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: wide image sits above the command bar
+00:49 +749 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: lookup shortcut A applies learning
+00:49 +750 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +751 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +752 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +753 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +754 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +755 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +756 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +757 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +758 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +759 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +760 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +761 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +762 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +763 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +764 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +765 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +766 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +767 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +768 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +769 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +770 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +771 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +772 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +773 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +774 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +775 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +776 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +777 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +778 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +779 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +780 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +781 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +782 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +783 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +784 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +785 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +786 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +787 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +788 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:49 +789 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:50 +790 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:50 +791 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:50 +792 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:50 +793 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:50 +794 ~3: /private/tmp/mangajp-qa54-main-135/test/widget_test.dart: Home shows MangaJP; Ajustes opens Settings with Drift hello
+00:50 +795 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: desktop command bar is meta · Editar · + (AppBar has back)
+00:50 +796 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: dock toggle and lower box stay hittable with lookup open at 390x844
+00:50 +797 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: desktop drawer marks Aprendendo active with coral ring and 14% ink
+00:50 +798 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: overlay sheet height subtracts viewInsets at 390x844
+00:50 +799 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: mobile lookup sheet marks Aprendendo active with coral ring and 14% ink
+00:50 +800 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/ocr_overlay_page_test.dart: reader.ocrOverlay persists across rebuilds
+00:50 +801 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: custom IVS and plain miss share one Caderno row at 390x844
+00:50 +802 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: custom IVS and plain miss share one Caderno row at 1280x800
+00:51 +803 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: page meta is 1 recorte singular at 390x844
+00:51 +804 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: page meta is 2 recortes plural at 390x844
+00:51 +805 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: page meta is 1 recorte singular at 1280x800
+00:51 +806 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: page meta is 2 recortes plural at 1280x800
+00:51 +807 ~3: /private/tmp/mangajp-qa54-main-135/test/features/pages/page_detail_page_test.dart: (tearDownAll)
+00:51 +807 ~3: All tests passed!

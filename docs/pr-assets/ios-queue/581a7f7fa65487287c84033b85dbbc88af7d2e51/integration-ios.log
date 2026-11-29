@@ -1,0 +1,11 @@
+00:00 +0: loading /private/tmp/mangajp-qa54-main-135/integration_test/app_test.dart
+The following plugins do not support Swift Package Manager for ios:
+  - flutter_secure_storage
+This will become an error in a future version of Flutter. Please contact the plugin maintainers to request Swift Package Manager adoption.
+Running Xcode build...                                          
+Xcode build done.                                           31.9s
+00:00 +0: real iOS edge swipe pops Leitor, word detail, and Review (confirm)
+00:36 +1: desktop rail opens Biblioteca, Caderno, Deck, Ajustes, Leitor, Revisar
+  needs desktop rail; logical width 402 < 900.0 uses mobile nav cards
+00:36 +1 ~1: (tearDownAll)
+00:36 +1 ~1: All tests passed!
