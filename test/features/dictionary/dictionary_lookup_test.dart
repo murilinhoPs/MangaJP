@@ -247,4 +247,80 @@ void main() {
     final terms = prtLookup.phraseTerms('猫を食べた。', WordStateIndex.empty);
     expect(terms.map((t) => t.surface).toList(), ['猫', '食べた']);
   });
+
+  test(
+    'phraseTerms excludes kana particles (の, は, に) even when a noun homonym has higher priority',
+    () {
+      final copyPath = '${tmp.path}${Platform.pathSeparator}jmdict_homonym_prt.sqlite';
+      File(dbPath).copySync(copyPath);
+      final writable = sqlite3.open(copyPath);
+      try {
+        void addEntry(
+          int seq,
+          String lemma,
+          String kana,
+          String pos,
+          int priority, {
+          bool includeKanjiForm = true,
+        }) {
+          final kanjiJson = includeKanjiForm && lemma != kana
+              ? '[{"text":"$lemma"}]'
+              : '[]';
+          writable.execute(
+            'INSERT INTO entries (seq, data_json) VALUES ($seq, \'{"kanji":$kanjiJson,"kana":[{"text":"$kana"}],"senses":[{"gloss":["test"]}]}\')',
+          );
+          if (includeKanjiForm && lemma != kana) {
+            writable.execute(
+              "INSERT INTO forms (text, seq, is_kana, priority) VALUES ('$lemma', $seq, 0, $priority)",
+            );
+          }
+          writable.execute(
+            "INSERT INTO forms (text, seq, is_kana, priority) VALUES ('$kana', $seq, 1, $priority)",
+          );
+          writable.execute(
+            "INSERT INTO sense_pos (seq, pos) VALUES ($seq, '$pos')",
+          );
+        }
+
+        addEntry(9100001, '私', 'わたし', 'pn', 90);
+        addEntry(9100002, '名前', 'なまえ', 'n', 90);
+        // Homônimos com prioridade maior que a partícula:
+        addEntry(9100010, '野', 'の', 'n', 90);
+        addEntry(9100011, 'の', 'の', 'prt', 80, includeKanjiForm: false);
+        addEntry(9100020, '歯', 'は', 'n', 90);
+        addEntry(9100021, 'は', 'は', 'prt', 80, includeKanjiForm: false);
+        addEntry(9100030, '荷', 'に', 'n', 90);
+        addEntry(9100031, 'に', 'に', 'prt', 80, includeKanjiForm: false);
+      } finally {
+        writable.close();
+      }
+
+      final homonymService = JmdictService()..openFile(copyPath);
+      addTearDown(homonymService.close);
+      final homonymLookup = DictionaryLookup(homonymService);
+
+      expect(
+        homonymLookup
+            .phraseTerms('私の名前は', WordStateIndex.empty)
+            .map((t) => t.surface)
+            .toList(),
+        ['私', '名前'],
+      );
+      expect(
+        homonymLookup
+            .phraseTerms('猫に食べた', WordStateIndex.empty)
+            .map((t) => t.surface)
+            .toList(),
+        ['猫', '食べた'],
+      );
+      // Kanji homonym 歯 is not kana-only, so it stays in the list.
+      expect(
+        homonymLookup
+            .phraseTerms('歯', WordStateIndex.empty)
+            .map((t) => t.surface)
+            .toList(),
+        ['歯'],
+      );
+    },
+  );
 }

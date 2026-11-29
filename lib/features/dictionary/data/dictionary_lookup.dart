@@ -92,10 +92,15 @@ class DictionaryLookup {
       final hit = findAt(text, tapIndex: i);
       if (hit != null && hit.end > i && hit.start <= i) {
         final start = math.max(hit.start, i);
-        if (!isParticle(hit.selected.seq)) {
+        final surface = text.substring(start, hit.end);
+        final skipAsParticle =
+            isParticle(hit.selected.seq) ||
+            (_isKanaOnly(surface) &&
+                hit.entries.any((entry) => isParticle(entry.seq)));
+        if (!skipAsParticle) {
           terms.add(
             PhraseTerm(
-              surface: text.substring(start, hit.end),
+              surface: surface,
               start: start,
               end: hit.end,
               seq: hit.selected.seq,
@@ -296,6 +301,24 @@ bool _isJapaneseAt(String text, int offset) {
   }
   final end = graphemeEnd(text, offset);
   return _isJapaneseCodePoint(text.substring(offset, end).runes.first);
+}
+
+bool _isKanaOnly(String text) {
+  final stripped = stripVariationSelectors(text);
+  if (stripped.isEmpty) {
+    return false;
+  }
+  for (final unit in stripped.runes) {
+    final isHiragana = unit >= 0x3040 && unit <= 0x309F;
+    final isKatakana =
+        (unit >= 0x30A0 && unit <= 0x30FF) ||
+        (unit >= 0x31F0 && unit <= 0x31FF) ||
+        (unit >= 0xFF66 && unit <= 0xFF9F);
+    if (!isHiragana && !isKatakana) {
+      return false;
+    }
+  }
+  return true;
 }
 
 bool _isJapaneseCodePoint(int unit) {
