@@ -21,7 +21,7 @@ abstract final class NotebookLabels {
   static const kanjiSearchHint = 'Kanji, leitura ou significado';
   static const kanjiEmpty = 'Nenhum kanji.';
   static const kanjiEmptyHint =
-      'Salve um kanji na ficha da palavra para vê-lo aqui.';
+      'Abra uma palavra no Caderno, toque em um kanji e salve-o aqui.';
   static const kanjiNoDict = 'sem dados do dicionário';
   static const kanjiNoResultsHint =
       'Tente outro kanji, leitura ou significado.';

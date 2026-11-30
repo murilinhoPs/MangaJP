@@ -5,11 +5,10 @@ import 'package:flutter/services.dart';
 import '../../../core/shell/kbd_chip.dart';
 import '../../../core/shell/shell_layout.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/utils/graphemes.dart';
-import '../../../core/utils/kanji.dart';
 import '../../pages/domain/page_labels.dart';
 import '../../pages/presentation/ocr_char_index.dart';
 import '../../words/domain/word_state.dart';
+import 'kanji_tappable_lemma.dart';
 import '../domain/dict_entry.dart';
 import '../domain/lookup_result.dart';
 import '../domain/phrase_term.dart';
@@ -658,7 +657,10 @@ class _LemmaHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _KanjiTappableLemma(
+        KanjiTappableLemma(
+          textKey: LookupSheetKeys.lemma,
+          kanjiKey: LookupSheetKeys.kanji,
+          maxLines: 2,
           lemma: lemma,
           style: AppTypeScale.lookupJp,
           onKanjiTap: onKanjiTap,
@@ -672,87 +674,6 @@ class _LemmaHeader extends StatelessWidget {
             ),
           ),
       ],
-    );
-  }
-}
-
-/// Lemma text with opaque hit targets on each CJK ideograph.
-class _KanjiTappableLemma extends StatelessWidget {
-  const _KanjiTappableLemma({
-    required this.lemma,
-    required this.style,
-    required this.onKanjiTap,
-  });
-
-  final String lemma;
-  final TextStyle style;
-  final ValueChanged<String>? onKanjiTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final tap = onKanjiTap;
-    if (tap == null) {
-      return Text(
-        lemma,
-        key: LookupSheetKeys.lemma,
-        style: style,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-      );
-    }
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final painter = TextPainter(
-          text: TextSpan(text: lemma, style: style),
-          textDirection: Directionality.of(context),
-          maxLines: 2,
-          ellipsis: '…',
-        )..layout(maxWidth: constraints.maxWidth);
-        final hits = <Widget>[];
-        var offset = 0;
-        var index = 0;
-        for (final grapheme in lemma.characters) {
-          final start = offset;
-          offset += grapheme.length;
-          final stripped = stripVariationSelectors(grapheme);
-          if (!isSingleCjkIdeograph(stripped)) {
-            continue;
-          }
-          final boxes = painter.getBoxesForSelection(
-            TextSelection(baseOffset: start, extentOffset: offset),
-          );
-          for (final box in boxes) {
-            final rect = box.toRect();
-            hits.add(
-              Positioned(
-                left: rect.left,
-                top: rect.top,
-                width: rect.width,
-                height: rect.height,
-                child: GestureDetector(
-                  key: LookupSheetKeys.kanji(stripped, index),
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => tap(stripped),
-                ),
-              ),
-            );
-          }
-          index += 1;
-        }
-        return Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Text(
-              lemma,
-              key: LookupSheetKeys.lemma,
-              style: style,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-            ...hits,
-          ],
-        );
-      },
     );
   }
 }

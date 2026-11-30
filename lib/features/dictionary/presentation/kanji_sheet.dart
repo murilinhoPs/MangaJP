@@ -128,6 +128,7 @@ class _KanjiSheetState extends ConsumerState<KanjiSheet> {
     final saved = ref.watch(kanjiIsSavedProvider(_literal));
     final entry = jmdict.asData?.value.kanjiByCharacter(_literal);
     final isSaved = saved.asData?.value ?? false;
+    final wide = ShellLayout.isWide(context);
 
     return Shortcuts(
       shortcuts: const {
@@ -150,30 +151,37 @@ class _KanjiSheetState extends ConsumerState<KanjiSheet> {
             // Root navigator covers the command bar, so this ficha does not
             // reserve [ShellLayout.commandBarPaddingOf].
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  child: _ScrollFade(
-                    child: _KanjiFields(
-                      literal: _literal,
-                      entry: entry,
-                      wide: ShellLayout.isWide(context),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: wide ? 480 : double.infinity,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: _ScrollFade(
+                        child: _KanjiFields(
+                          literal: _literal,
+                          entry: entry,
+                          wide: wide,
+                        ),
+                      ),
                     ),
-                  ),
+                    const SizedBox(height: 16),
+                    LookupActionButton(
+                      key: KanjiSheetKeys.save,
+                      label: NotebookLabels.salvarKanji,
+                      shortcut: wide ? 'S' : null,
+                      foreground: tokens.text,
+                      active: isSaved,
+                      activeFill: tokens.text.withValues(alpha: 0.14),
+                      enabled: !_saving,
+                      onPressed: _save,
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 16),
-                LookupActionButton(
-                  key: KanjiSheetKeys.save,
-                  label: NotebookLabels.salvarKanji,
-                  shortcut: ShellLayout.isWide(context) ? 'S' : null,
-                  foreground: tokens.text,
-                  active: isSaved,
-                  activeFill: tokens.text.withValues(alpha: 0.14),
-                  enabled: !_saving,
-                  onPressed: _save,
-                ),
-              ],
+              ),
             ),
           ),
         ),
@@ -203,7 +211,9 @@ class _KanjiFields extends StatelessWidget {
     final lookup = entry;
     final hasKanjidic = lookup?.hasKanjidic ?? false;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: wide
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.start,
       children: [
         Text(
           literal,
@@ -220,6 +230,7 @@ class _KanjiFields extends StatelessWidget {
             Text(
               lookup.onReadings.join(' · '),
               key: KanjiSheetKeys.on,
+              textAlign: wide ? TextAlign.center : TextAlign.start,
               style: AppTypeScale.ui14.copyWith(
                 fontFamily: AppFonts.jp,
                 color: tokens.text2,
@@ -233,6 +244,7 @@ class _KanjiFields extends StatelessWidget {
             Text(
               lookup.kunReadings.join(' · '),
               key: KanjiSheetKeys.kun,
+              textAlign: wide ? TextAlign.center : TextAlign.start,
               style: AppTypeScale.ui14.copyWith(
                 fontFamily: AppFonts.jp,
                 color: tokens.text2,
@@ -246,6 +258,7 @@ class _KanjiFields extends StatelessWidget {
             Text(
               lookup.meanings.join('; '),
               key: KanjiSheetKeys.meanings,
+              textAlign: wide ? TextAlign.center : TextAlign.start,
               style: AppTypeScale.definicao,
             ),
           ],
@@ -348,7 +361,10 @@ class _ScrollFadeState extends State<_ScrollFade> {
         child: Stack(
           clipBehavior: Clip.hardEdge,
           children: [
-            SingleChildScrollView(controller: _controller, child: widget.child),
+            SingleChildScrollView(
+              controller: _controller,
+              child: SizedBox(width: double.infinity, child: widget.child),
+            ),
             if (_moreBelow)
               Positioned(
                 left: 0,
