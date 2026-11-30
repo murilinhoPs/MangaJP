@@ -5,6 +5,8 @@ import '../../../core/router/routes.dart';
 import '../../../core/shell/shell_layout.dart';
 import '../../../core/shell/shell_nav.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../dictionary/presentation/kanji_sheet.dart';
+import '../../dictionary/presentation/kanji_tappable_lemma.dart';
 import '../../flashcards/data/flashcards_repository.dart';
 import '../../words/data/words_repository.dart';
 import '../../words/domain/word_state.dart';
@@ -17,6 +19,8 @@ abstract final class NotebookWordKeys {
   static const back = Key('notebook-word-back');
   static const lemma = Key('notebook-word-lemma');
   static const reading = Key('notebook-word-reading');
+  static Key kanji(String literal, int index) =>
+      Key('notebook-word-kanji-$literal-$index');
   static const state = Key('notebook-word-state');
   static const gloss = Key('notebook-word-gloss');
   static const note = Key('notebook-word-note');
@@ -174,10 +178,16 @@ class _NotebookWordBody extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                detail.lemma,
-                key: NotebookWordKeys.lemma,
+              KanjiTappableLemma(
+                lemma: detail.lemma,
+                textKey: NotebookWordKeys.lemma,
+                kanjiKey: NotebookWordKeys.kanji,
                 style: lemmaStyle,
+                onKanjiTap: (literal) => showKanjiSheet(
+                  context,
+                  literal: literal,
+                  originPageId: pageId,
+                ),
               ),
               const SizedBox(height: 4),
               Text(

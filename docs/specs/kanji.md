@@ -26,7 +26,7 @@ Tamanho (medido 2026-11-03 no arquivo do EDRDG, `http://ftp.edrdg.org/pub/Nihong
 
 JMdict_e.gz no mesmo host: 10 592 677 bytes. Detalhe do bake em [`tools/build_jmdict_sqlite/README.md`](../../tools/build_jmdict_sqlite/README.md).
 
-**F24** no lookup: tocar num kanji **na ficha da palavra** abre a **ficha do kanji**, com on/kun, significados e traços. Sem flashcard de kanji.
+**F24** no lookup ou no detalhe da palavra no Caderno: tocar num kanji **na ficha da palavra** abre a **ficha do kanji**, com on/kun, significados e traços. Sem flashcard de kanji.
 
 A ficha abre no navigator raiz (`useRootNavigator`), para o scrim cobrir a barra da página (Editar / título / +). **Salvar kanji** fica fixo embaixo; on, kun, significados e traços rolam acima. No wide a ficha usa 45% da altura (phone continua em 50%), para os significados caberem em contraste cheio acima do fade e os traços ficarem abaixo da dobra em 1280×800. Quando há mais conteúdo abaixo, uma sombra/fade na borda do scroll indica que dá para rolar.
 
@@ -66,7 +66,7 @@ Cada linha / o detalhe `/notebook/kanji/:char` mostra: kanji grande, leituras **
 
 Estados vazios no mesmo padrão das palavras, copy adaptado:
 
-- Lista sem kanji: «Nenhum kanji.» / «Salve um kanji na ficha da palavra para vê-lo aqui.»
+- Lista sem kanji: «Nenhum kanji.» / «Abra uma palavra no Caderno, toque em um kanji e salve-o aqui.»
 - Busca sem resultado: «Nenhum resultado.» / «Tente outro kanji, leitura ou significado.»
 
 **Remover do Caderno** no mesmo padrão das palavras: confirmação; apaga a row em `saved_kanji`. Sem card, então sem o ramo de confirmação dupla de card. Nada some sem essa ação.

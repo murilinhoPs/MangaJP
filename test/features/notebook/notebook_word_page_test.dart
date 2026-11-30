@@ -17,6 +17,7 @@ import 'package:manga_jp/features/notebook/presentation/notebook_labels.dart';
 import 'package:manga_jp/features/dictionary/data/jmdict_provider.dart';
 import 'package:manga_jp/features/dictionary/data/jmdict_service.dart';
 import 'package:manga_jp/features/dictionary/presentation/lookup_sheet.dart';
+import 'package:manga_jp/features/dictionary/presentation/kanji_sheet.dart';
 import 'package:manga_jp/features/flashcards/domain/flashcard.dart';
 import 'package:manga_jp/features/flashcards/presentation/deck_page.dart';
 import 'package:manga_jp/features/home/presentation/home_page.dart';
@@ -142,6 +143,30 @@ void main() {
       expect(states.single.updatedAt, env.stateUpdatedAt);
     },
   );
+
+  for (final size in [_phone, _desktop]) {
+    testWidgets('kanji no Caderno abre ficha e salva separadamente em $size', (
+      tester,
+    ) async {
+      final env = await _openNotebook(
+        tester,
+        jmdictPath: jmdictPath,
+        size: size,
+      );
+      await tester.tap(find.byKey(NotebookKeys.row(env.wordId)));
+      await tester.pumpAndSettle();
+      expect(find.byKey(NotebookWordKeys.kanji('べ', 1)), findsNothing);
+      await tester.tap(find.byKey(NotebookWordKeys.kanji('食', 0)));
+      await tester.pumpAndSettle();
+      expect(find.byKey(KanjiSheetKeys.sheet), findsOneWidget);
+      expect(tester.widget<Text>(find.byKey(KanjiSheetKeys.literal)).data, '食');
+      await tester.tap(find.byKey(KanjiSheetKeys.save));
+      await tester.pumpAndSettle();
+      final saved = await env.db.select(env.db.savedKanji).get();
+      expect(saved.map((row) => row.literal), ['食']);
+      expect(find.byType(NotebookWordPage), findsOneWidget);
+    });
+  }
 
   testWidgets(
     'custom word detail shows user_note read-only and no JMdict gloss',
