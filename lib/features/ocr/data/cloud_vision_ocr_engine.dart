@@ -18,6 +18,7 @@ import 'cloud_vision_store.dart';
 class CloudVisionOcrEngine implements OcrEngine {
   CloudVisionOcrEngine({
     required this.readApiKey,
+    this.readApiKeyForCapture,
     this.client,
     this.timeout = defaultTimeout,
     this.log,
@@ -99,6 +100,7 @@ class CloudVisionOcrEngine implements OcrEngine {
   ]);
 
   final Future<String?> Function() readApiKey;
+  final Future<String?> Function()? readApiKeyForCapture;
   final http.Client? client;
   final Duration timeout;
   final void Function(String message)? log;
@@ -106,16 +108,24 @@ class CloudVisionOcrEngine implements OcrEngine {
   @override
   String get engineId => OcrEngineIds.cloudVision;
 
-  /// Same request as [recognize] on [probePng]. Throws typed errors; ok = void.
+  /// Same request as [recognize] on [probePng], using [readApiKey] (full
+  /// interactive keyring timeout for Ajustes). Throws typed errors; ok = void.
   Future<void> testKey() async {
-    await recognize(probePng);
+    await _recognize(probePng, readKey: readApiKey);
   }
 
   @override
-  Future<OcrResult> recognize(Uint8List image) async {
+  Future<OcrResult> recognize(Uint8List image) {
+    return _recognize(image, readKey: readApiKeyForCapture ?? readApiKey);
+  }
+
+  Future<OcrResult> _recognize(
+    Uint8List image, {
+    required Future<String?> Function() readKey,
+  }) async {
     late final String apiKey;
     try {
-      apiKey = (await readApiKey())?.trim() ?? '';
+      apiKey = (await readKey())?.trim() ?? '';
     } on KeyringSlowException {
       throw const CloudVisionKeyringSlow();
     } on KeyringLockedException {

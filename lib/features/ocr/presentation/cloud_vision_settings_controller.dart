@@ -40,7 +40,18 @@ class CloudVisionSettings extends _$CloudVisionSettings {
   /// this (or opening Ajustes again) must not reuse a cached locked/slow.
   Future<void> reload() async {
     state = const AsyncLoading();
-    state = AsyncData(await _load());
+    await _refreshStateIfMounted();
+  }
+
+  Future<void> _refreshStateIfMounted() async {
+    if (!ref.mounted) {
+      return;
+    }
+    final next = await _load();
+    if (!ref.mounted) {
+      return;
+    }
+    state = AsyncData(next);
   }
 
   Future<CloudVisionSettingsState> _load() async {
@@ -122,16 +133,16 @@ class CloudVisionSettings extends _$CloudVisionSettings {
     try {
       await ref.read(cloudVisionStoreProvider).writeApiKey(trimmed);
     } on KeyringSlowException {
-      state = AsyncData(await _load());
+      await _refreshStateIfMounted();
       rethrow;
     } on KeyringLockedException {
-      state = AsyncData(await _load());
+      await _refreshStateIfMounted();
       rethrow;
     } on KeyringUnavailableException {
-      state = AsyncData(await _load());
+      await _refreshStateIfMounted();
       rethrow;
     }
-    state = AsyncData(await _load());
+    await _refreshStateIfMounted();
   }
 
   Future<void> removeKey() async {
@@ -139,22 +150,22 @@ class CloudVisionSettings extends _$CloudVisionSettings {
     try {
       await store.deleteApiKey();
     } on KeyringSlowException {
-      state = AsyncData(await _load());
+      await _refreshStateIfMounted();
       rethrow;
     } on KeyringLockedException {
-      state = AsyncData(await _load());
+      await _refreshStateIfMounted();
       rethrow;
     } on KeyringUnavailableException {
-      state = AsyncData(await _load());
+      await _refreshStateIfMounted();
       rethrow;
     }
     await store.setEnabled(false);
-    state = AsyncData(await _load());
+    await _refreshStateIfMounted();
   }
 
   Future<void> acceptPrivacy() async {
     await ref.read(cloudVisionStoreProvider).setPrivacyAccepted(true);
-    state = AsyncData(await _load());
+    await _refreshStateIfMounted();
   }
 
   /// Returns false when the toggle cannot turn on (no key / keyring).
@@ -171,8 +182,15 @@ class CloudVisionSettings extends _$CloudVisionSettings {
     } else {
       await ref.read(cloudVisionStoreProvider).setEnabled(false);
     }
-    state = AsyncData(await _load());
-    return state.value?.enabled ?? false;
+    if (!ref.mounted) {
+      return false;
+    }
+    final next = await _load();
+    if (!ref.mounted) {
+      return false;
+    }
+    state = AsyncData(next);
+    return next.enabled;
   }
 
   Future<CloudVisionException?> testKey() async {

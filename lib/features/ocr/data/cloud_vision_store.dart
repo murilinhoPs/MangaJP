@@ -62,7 +62,7 @@ bool isKeyringLockedError(Object error) {
 abstract class CloudVisionStore {
   Future<KeyringAvailability> get keyringAvailability;
   Future<bool> get isKeyringAvailable;
-  Future<String?> readApiKey();
+  Future<String?> readApiKey({Duration? interactiveTimeout});
   Future<void> writeApiKey(String value);
   Future<void> deleteApiKey();
   Future<bool> get isEnabled;
@@ -117,7 +117,7 @@ class MemoryCloudVisionStore implements CloudVisionStore {
       await keyringAvailability != KeyringAvailability.unavailable;
 
   @override
-  Future<String?> readApiKey() async {
+  Future<String?> readApiKey({Duration? interactiveTimeout}) async {
     if (keyringSlow) {
       throw const KeyringSlowException();
     }
@@ -206,6 +206,10 @@ class FlutterCloudVisionStore implements CloudVisionStore {
   /// [pluginTimeout] (tests).
   static const interactiveTimeout = Duration(seconds: 45);
 
+  /// Shorter wait after [pluginTimeout] when reading the key during OCR
+  /// capture, so a hung keyring falls back to `manga-ocr` quickly.
+  static const captureInteractiveTimeout = Duration(seconds: 3);
+
   final Future<SharedPreferences> Function() _prefs;
   final Duration _pluginTimeout;
   final Duration _interactiveTimeout;
@@ -213,7 +217,15 @@ class FlutterCloudVisionStore implements CloudVisionStore {
   late final Future<void> Function(String value) _writePlugin;
   late final Future<void> Function() _deletePlugin;
 
-  Future<_GuardOutcome<T>> _guard<T>(Future<T> Function() run) async {
+  Future<_GuardOutcome<T>> _guard<T>(
+    Future<T> Function() run, {
+    Duration? interactiveTimeout,
+  }) async {
+    final effectiveInteractive = interactiveTimeout == null
+        ? _interactiveTimeout
+        : (interactiveTimeout < _interactiveTimeout
+            ? interactiveTimeout
+            : _interactiveTimeout);
     final future = run();
     try {
       return _GuardOutcome.ok(await future.timeout(_pluginTimeout));
@@ -221,12 +233,12 @@ class FlutterCloudVisionStore implements CloudVisionStore {
       // Interactive keyring prompt (GNOME) can sit open well past 400 ms.
       // Keep waiting for Cancel / unlock / a late success instead of racing
       // it. A future that never completes still becomes a hang.
-      if (_interactiveTimeout <= Duration.zero) {
+      if (effectiveInteractive <= Duration.zero) {
         future.ignore();
         return const _GuardOutcome.timeout();
       }
       try {
-        return _GuardOutcome.ok(await future.timeout(_interactiveTimeout));
+        return _GuardOutcome.ok(await future.timeout(effectiveInteractive));
       } on TimeoutException {
         future.ignore();
         return const _GuardOutcome.timeout();
@@ -245,8 +257,8 @@ class FlutterCloudVisionStore implements CloudVisionStore {
     return _GuardOutcome<T>.failed();
   }
 
-  Future<_GuardOutcome<String?>> _readRaw() {
-    return _guard(_readPlugin);
+  Future<_GuardOutcome<String?>> _readRaw({Duration? interactiveTimeout}) {
+    return _guard(_readPlugin, interactiveTimeout: interactiveTimeout);
   }
 
   @override
@@ -272,11 +284,11 @@ class FlutterCloudVisionStore implements CloudVisionStore {
       await keyringAvailability != KeyringAvailability.unavailable;
 
   @override
-  Future<String?> readApiKey() async {
+  Future<String?> readApiKey({Duration? interactiveTimeout}) async {
     if (kIsWeb) {
       return null;
     }
-    final result = await _readRaw();
+    final result = await _readRaw(interactiveTimeout: interactiveTimeout);
     if (result.timedOut) {
       throw const KeyringSlowException();
     }

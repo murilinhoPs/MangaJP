@@ -51,6 +51,9 @@ CloudVisionOcrEngine cloudVisionOcrEngine(Ref ref) {
   final store = ref.watch(cloudVisionStoreProvider);
   return CloudVisionOcrEngine(
     readApiKey: store.readApiKey,
+    readApiKeyForCapture: () => store.readApiKey(
+      interactiveTimeout: FlutterCloudVisionStore.captureInteractiveTimeout,
+    ),
     client: cloudVisionShotHttpClient(),
   );
 }

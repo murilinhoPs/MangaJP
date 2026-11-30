@@ -2,11 +2,13 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:manga_jp/features/ocr/data/cloud_vision_ocr_engine.dart';
 import 'package:manga_jp/features/ocr/data/cloud_vision_response.dart';
 import 'package:manga_jp/features/ocr/data/cloud_vision_store.dart';
+import 'package:manga_jp/features/ocr/data/ocr_repository.dart';
 import 'package:manga_jp/features/ocr/domain/cloud_vision_exception.dart';
 import 'package:manga_jp/features/ocr/domain/cloud_vision_labels.dart';
 import 'package:manga_jp/features/ocr/domain/ocr_engine_ids.dart';
@@ -472,4 +474,46 @@ void main() {
       timeout: const Duration(milliseconds: 10),
     );
   });
+
+  test('cloudVisionOcrEngineProvider caps capture at 3s and keeps full timeout for testKey', () async {
+    final recordedTimeouts = <Duration?>[];
+    final store = _RecordingTimeoutStore(
+      onRead: (interactiveTimeout) {
+        recordedTimeouts.add(interactiveTimeout);
+        return 'no-key-needed-for-read-check';
+      },
+    );
+    final container = ProviderContainer(
+      overrides: [cloudVisionStoreProvider.overrideWithValue(store)],
+    );
+    addTearDown(container.dispose);
+
+    final wired = container.read(cloudVisionOcrEngineProvider);
+    final engine = CloudVisionOcrEngine(
+      readApiKey: wired.readApiKey,
+      readApiKeyForCapture: wired.readApiKeyForCapture,
+      client: ScriptedHttpClient(
+        (request) async => jsonHttpResponse(_jpVisionJson),
+      ),
+    );
+
+    await engine.testKey();
+    await engine.recognize(CloudVisionOcrEngine.probePng);
+
+    expect(recordedTimeouts, [
+      isNull,
+      FlutterCloudVisionStore.captureInteractiveTimeout,
+    ]);
+  });
+}
+
+class _RecordingTimeoutStore extends MemoryCloudVisionStore {
+  _RecordingTimeoutStore({required this.onRead});
+
+  final String? Function(Duration? interactiveTimeout) onRead;
+
+  @override
+  Future<String?> readApiKey({Duration? interactiveTimeout}) async {
+    return onRead(interactiveTimeout);
+  }
 }
