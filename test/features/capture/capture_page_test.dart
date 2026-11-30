@@ -23,6 +23,7 @@ import 'package:manga_jp/features/capture/presentation/crop_overlay.dart';
 import 'package:manga_jp/features/home/presentation/home_page.dart';
 import 'package:manga_jp/features/ocr/data/ocr_repository.dart';
 import 'package:manga_jp/features/ocr/domain/ocr_engine.dart';
+import 'package:manga_jp/features/pages/data/page_image_store.dart';
 import 'package:manga_jp/features/ocr/domain/ocr_result.dart';
 import 'package:manga_jp/features/pages/domain/image_magic.dart';
 import 'package:manga_jp/features/pages/presentation/page_detail_page.dart';
@@ -372,8 +373,11 @@ void main() {
           expect(find.byKey(PageDetailKeys.overlay), findsOneWidget);
           expect(find.byKey(PageDetailKeys.ocrText), findsNothing);
           final page = (await db.pagesDao.listPages()).single;
-          expect(page.imagePath, isNotNull);
-          final saved = File(page.imagePath!).readAsBytesSync();
+          expect(page.imagePath, 'pages/${page.id}.png');
+          final resolved = await const PageImageStore().resolvePageImagePath(
+            page.imagePath,
+          );
+          final saved = File(resolved!).readAsBytesSync();
           expect(detectImageMagic(saved), ImageMagic.png);
         },
       );
@@ -406,9 +410,12 @@ void main() {
           expect(find.byKey(PageDetailKeys.image), findsOneWidget);
           expect(find.byKey(PageDetailKeys.overlay), findsOneWidget);
           final page = (await db.pagesDao.listPages()).single;
-          expect(page.imagePath, isNotNull);
+          expect(page.imagePath, 'pages/${page.id}.png');
+          final resolved = await const PageImageStore().resolvePageImagePath(
+            page.imagePath,
+          );
           expect(
-            detectImageMagic(File(page.imagePath!).readAsBytesSync()),
+            detectImageMagic(File(resolved!).readAsBytesSync()),
             ImageMagic.png,
           );
         },

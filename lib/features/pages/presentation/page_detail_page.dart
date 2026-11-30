@@ -25,6 +25,7 @@ import '../../words/data/words_repository.dart';
 import '../../words/domain/word_state.dart';
 import '../../words/domain/word_state_index.dart';
 import '../data/ocr_overlay_shot.dart';
+import '../data/page_image_store.dart';
 import '../data/pages_repository.dart';
 import '../data/reader_overlay_store.dart';
 import '../domain/ocr_overlay_box.dart';
@@ -128,6 +129,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
   String? _selectedBoxId;
   String? _hoveredBoxId;
   String? _sizedImagePath;
+  String? _resolvedImagePath;
   Size? _imageSize;
   bool _imageResolved = true;
   int _imageLoadGen = 0;
@@ -160,7 +162,8 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
     final imagePath = page?.imagePath;
     _scheduleImageSize(imagePath);
     final imageSize = _imageSize;
-    final hasImage = imageSize != null;
+    final resolvedImagePath = _resolvedImagePath;
+    final hasImage = imageSize != null && resolvedImagePath != null;
     final waitingImage =
         imagePath != null && imagePath.isNotEmpty && !_imageResolved;
     _maybeApplyShot(boxes, hasImage);
@@ -185,7 +188,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
         }
         if (hasImage) {
           return _PageImageBody(
-            path: imagePath!,
+            path: resolvedImagePath,
             imageSize: imageSize,
             crops: list,
             boxes: boxes,
@@ -453,21 +456,29 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
     _sizedImagePath = imagePath;
     final gen = ++_imageLoadGen;
     if (imagePath == null || imagePath.isEmpty) {
+      _resolvedImagePath = null;
       _imageSize = null;
       _imageResolved = true;
       return;
     }
+    _resolvedImagePath = null;
     _imageSize = null;
     _imageResolved = false;
-    pageImagePixelSize(imagePath).then((size) {
-      if (!mounted || gen != _imageLoadGen) {
-        return;
-      }
-      setState(() {
-        _imageSize = size;
-        _imageResolved = true;
-      });
-    });
+    ref
+        .read(pageImageStoreProvider)
+        .resolvePageImagePath(imagePath)
+        .then((resolved) async {
+          final size =
+              resolved == null ? null : await pageImagePixelSize(resolved);
+          if (!mounted || gen != _imageLoadGen) {
+            return;
+          }
+          setState(() {
+            _resolvedImagePath = resolved;
+            _imageSize = size;
+            _imageResolved = true;
+          });
+        });
   }
 
   void _maybeApplyShot(List<OcrOverlayBox> boxes, bool hasImage) {
