@@ -11,12 +11,13 @@ Uma decisão por arquivo. ADR aceito é imutável: para reverter, ADR novo + sta
 | [ADR-0003](0003-ios-plataforma-secundaria.md) | iOS secundário na M2.1 | Q-N1 | Aceita | 2026-10-12 |
 | [ADR-0004](0004-nav-design-system.md) | Nav do Design System | Q-N8 | Aceita | 2026-10-08 |
 | [ADR-0005](0005-saida-revisao.md) | Saída da revisão | F17 | Aceita | 2026-10-14 |
+| [ADR-0006](0006-segmentador-mecab.md) | Segmentador = MeCab + IPADIC | #142 | Aceita | 2026-11-30 |
 
 Outras decisões fechadas no PRD (Q-B2 imagens, Q-N2 gloss EN, Q-N5 furigana, Q-N6 Deck×Caderno, Q-N7 tags) ainda não têm ADR — estão nas [specs](../README.md#specs).
 
 ## Template
 
-Copiar para `NNNN-titulo-curto.md`. Próximo número livre: **0006**.
+Copiar para `NNNN-titulo-curto.md`. Próximo número livre: **0007**.
 
 ```markdown
 # ADR-NNNN — Título

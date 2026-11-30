@@ -9,9 +9,9 @@ Do tap na forma da página até lemma + gloss, offline, com deinflexão e homóg
 ## Comportamento
 
 - Dict local `jmdict.sqlite` (read-only): `entries`, `forms`, `sense_pos`, `kanji`. Download once (NF4).
-- **F6:** tap no texto + longest-prefix em `forms.text`.
+- **F6:** tap no texto + longest-prefix em `forms.text` (a Etapa 1 da F34 troca isto por token quando entrar).
 - **F7:** se não houver match exato: deinflect (transforms Yomitan) filtrado por `sense_pos`. Se o filtro zerar tudo: mostra sem filtro + badge «sem filtro POS».
-- **F8 / AC-homógrafo:** se `entries.length > 1`, lista. Default = maior `priority` JMdict (ichi1/news1). Sem escolha explícita → índice 0. `word_id` do card = entrada confirmada (`jm:<seq>`). Se OCR/heurística tiver kana, preferir match de reading.
+- **F8 / AC-homógrafo:** se `entries.length > 1`, lista. Default até a Etapa 1 da F34 = maior `priority` JMdict (ichi1/news1); na Etapa 2 o ranking por contexto vem antes e `priority` desempata ([Segmentação](#segmentação-f34-should-142)). Sem escolha explícita → índice 0 da lista já ordenada. `word_id` do card = entrada confirmada (`jm:<seq>`). Se OCR/heurística tiver kana, preferir match de reading.
 - **F9:** sem entrada → «Criar entrada custom» → `custom:<uuid>`, `dict_form = surface`, gloss vazio. `user_note` **obrigatório** para criar card.
 - Gloss: **EN** (JMdict) + `user_note` PT manual. Sem LLM (Q-N2).
 - **F24 Should:** KANJIDIC2 no lookup (on/kun, significados, traços). Sem flashcard kanji. Tocar um kanji na ficha da palavra abre a ficha do kanji, com **Salvar kanji** (F45 / M2) — [kanji](kanji.md). F24 e F45 entram no mesmo PR da [#58](https://github.com/murilinhoPs/MangaJP/issues/58).
@@ -19,13 +19,40 @@ Do tap na forma da página até lemma + gloss, offline, com deinflexão e homóg
 - Sheet de ação: **Salvar / Aprendendo / Conhecido / Ignorar** — [caderno](caderno.md).
 - **Onde o lookup aparece** (F22 / [leitor](leitor.md)): desktop (≥ 900) = drawer 400 px. Mobile com imagem + overlay ligado = sheet **inline** (não modal) acima do TaskDock. Mobile sem imagem (páginas antigas / path órfão) = sheet **modal**. Trocar de termo com o sheet aberto: a seleção do homógrafo volta para a primeira entrada.
 
-**F34 Could:** tokenização Kuromoji/MeCab.
+## Segmentação (F34 Should, [#142](https://github.com/murilinhoPs/MangaJP/issues/142))
+
+Estado: **proposto** — Etapas 1 e 2 ainda não estão na `main`. Segmentador: [ADR-0006](../adr/0006-segmentador-mecab.md) (MeCab + IPADIC via `mecab_for_dart`), offline.
+
+- **Tokens:** cada frase do balão vira tokens brutos com superfície, offsets no texto original, POS (com subcategoria), `基本形` e leitura, num isolate próprio. Os offsets são calculados casando cada superfície em ordem no texto (o MeCab não os devolve).
+- **Estado do segmentador:** inicializa uma vez, fora da UI thread, e está `pending`, `ready` ou `failed`. Toque com `pending` espera no máximo 1 s; se não ficar `ready`, usa o longest match atual naquele toque. Enquanto `pending`, toques e chips usam o fallback. Sucesso → `ready`, e os chips são recalculados. Erro → `failed`: longest match até o app reiniciar. Sem crash.
+- **Termos:** chips e toque usam **termos**, não tokens brutos. Um termo tem superfície, offsets `[start, end)`, lema e POS do token principal. Ordem de montagem: (1) mesclar nomes; (2) compor predicados; (3) filtrar o que vira chip.
+- **Composição de predicados (Etapa 1):** a partir de um 動詞 ou 形容詞 `自立`, o termo absorve os tokens contíguos seguintes que sejam 助動詞, 動詞 `非自立` ou `接尾`, 形容詞 `非自立` ou `接尾`, ou 助詞 `接続助詞` `て`/`で`/`ば`/`ちゃ`/`じゃ`. Para no primeiro token fora dessa lista. Superfície = trecho inteiro (`食べてる`, `いいます`); lema = `基本形` do token principal (`食べる`, `いう`).
+- **Substantivo + する (Etapa 1):** 名詞 `サ変接続` seguido de token com `基本形` = `する` (comparar o `基本形`, não a superfície) absorve esse token e as terminações dele, conforme a regra de composição acima, em um termo só (`勉強している`, `勉強した`, `お願いします`). Lema e POS do termo vêm do substantivo.
+- **Chips:** só termo de conteúdo, pelo token principal — 名詞, 動詞, 形容詞, 形容動詞, 副詞, 接続詞, 連体詞, 感動詞. Fora: 助詞, 助動詞, 記号, 接尾, 非自立 que não tenham sido absorvidos nem mesclados. O chip mostra a superfície do termo; o lookup usa o lema (`基本形`) em verbo e adjetivo, e a superfície em substantivo (em substantivo + する, só a do substantivo). Sem pedaço de palavra: os limites são os dos termos.
+- **Nome próprio (Etapa 1):** sequência de ≥ 2 名詞 (sem 接尾; `非自立` conta, como o `こと` de `ことゆき`) seguida de `って`/`っていう`/`と`/`や` ou de `さん`/`ちゃん`/`くん`/`君`/`様` vira **um** termo com a superfície inteira (`ことゆき`). A mescla acontece antes do filtro de chips. Sem acerto no JMdict → fluxo de entrada custom.
+- **Nomes desconhecidos (Etapa 1):** só a regra de vizinho acima; sem tabela JMnedict. Reavaliar se a regra falhar em casos reais.
+- **Interjeições:** 感動詞 entra nos chips. Expressão que o IPADIC trata como um token só (`そうですね`) aparece inteira, sem divisão.
+- **Toque:** qualquer ponto em `[start, end)` abre o termo, inclusive nas terminações (`てる` em `食べてる` abre 食べる) e no nome mesclado. 助詞/助動詞 fora de um termo composto anda para o termo de conteúdo à esquerda; sem termo à esquerda, longest match naquele toque. O #137 passa a usar o termo, não o longest-prefix.
+- **Contrações (Etapa 1):** MeCab separa o verbo da terminação e dá o lema; a composição acima junta os dois: `食べてる`→食べる, `行っちゃう`→行く, `しなきゃ`→する. O deinflect Yomitan continua como segunda tentativa para token desconhecido.
+- **Ranking (Etapa 2):** define a ordem das entradas e, portanto, o default. Superfície só kana → entradas com `uk` (`misc`) antes, resolve `こと`→**事** e não 琴; superfície com kanji → forma exata; depois POS do termo × `sense_pos` e pistas do vizinho (助詞/助動詞 depois, nome mesclado); `priority` desempata. As outras entradas continuam listadas na sheet.
+- **Cache (Etapa 1, cobre a [#141](https://github.com/murilinhoPs/MangaJP/issues/141)):** guarda por texto de crop só a análise e o lookup (tokens, termos, offsets, lema, entradas candidatas); invalida quando o texto muda. O estado do Caderno (salvo, aprendendo, conhecido, ignorado) não entra no cache: é reaplicado ao mostrar os chips. Resultado do fallback não é guardado.
+- **Latência:** segmentar balão de 60 caracteres ≤ 5 ms com o segmentador quente. NF3 (p95 < 100 ms) conta o toque inteiro.
 
 ## Critérios de aceite
 
 - **AC-lookup:** toque em forma flexionada do GT resolve lemma via deinflexão em < 100 ms p95 com dict local.
-- **AC-homógrafo:** >1 entrada JMdict → sheet lista; default = maior priority; card usa a entrada confirmada.
+- **AC-homógrafo:** >1 entrada JMdict → sheet lista; default = maior priority (Etapa 1) ou a primeira do ranking por contexto (Etapa 2, AC-rank-uk); card usa a entrada confirmada.
 - **AC-note:** `user_note` de custom aparece no detalhe do Caderno e no verso do card; o Caderno não oferece edição.
+- **AC-seg-frase:** `ぼ、ぼくは、ことゆきっていいます！` não gera `きってい`; separa `ことゆき` (nome), `って` e `いいます`.
+- **AC-seg-chips:** chips sem partícula, sem pedaço de palavra, na ordem da frase; cada chip abre a entrada da forma de dicionário.
+- **AC-seg-contracao:** `食べてる`→食べる, `行っちゃう`→行く, `しなきゃ`→する, cada um em um chip com a superfície inteira; tocar na terminação abre o mesmo termo.
+- **AC-seg-composto:** `見てください`→見る e `勉強している`→勉強, um chip cada.
+- **AC-seg-pending:** com a inicialização atrasada, o toque responde pelo fallback; quando fica `ready`, os chips passam a usar termos sem reabrir a tela.
+- **AC-seg-estado:** depois de Salvar ou Conhecido, o chip mostra o estado novo sem o texto do crop mudar.
+- **AC-rank-uk:** `こと` gramatical abre **事** primeiro; `琴` escrito com kanji continua abrindo 琴.
+- **AC-seg-fallback:** sem o dicionário do MeCab, o lookup antigo responde e os chips continuam, sem crash.
+- **AC-seg-offline:** nenhuma chamada de rede no lookup nem na segmentação.
+- **AC-seg-perf:** p95 do toque < 100 ms com dicionário local; primeira inicialização não bloqueia a tela.
 
 > Pendente: copy e campos da UI «criar custom» além de `user_note` obrigatório.
 > Pendente: regra exata da preferência de reading quando há kana no OCR.
