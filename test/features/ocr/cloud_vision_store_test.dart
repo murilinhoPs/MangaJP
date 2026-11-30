@@ -418,4 +418,22 @@ void main() {
       throwsA(isA<KeyringUnavailableException>()),
     );
   });
+
+  test('readApiKey(interactiveTimeout:) uses shorter capture timeout without waiting 45s', () async {
+    SharedPreferences.setMockInitialValues({});
+    final neverCompletes = Completer<String?>();
+    final store = FlutterCloudVisionStore(
+      readPlugin: () => neverCompletes.future,
+      pluginTimeout: const Duration(milliseconds: 5),
+      interactiveTimeout: const Duration(seconds: 45),
+    );
+
+    final sw = Stopwatch()..start();
+    await expectLater(
+      store.readApiKey(interactiveTimeout: const Duration(milliseconds: 20)),
+      throwsA(isA<KeyringSlowException>()),
+    );
+    sw.stop();
+    expect(sw.elapsedMilliseconds, lessThan(2000));
+  });
 }
