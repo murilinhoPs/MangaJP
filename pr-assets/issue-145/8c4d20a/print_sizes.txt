@@ -20,3 +20,5 @@ macos/03-ficha-go-rolada-botao-fixo-preview.jpg 640x400 sha256:ffbcea836bd7f888e
 macos/04-kana-sem-ficha-taberu-preview.jpg 640x400 sha256:fff9325c43e4faeac996fb4c1d1245e22140528722a07cc4ccda4449aa49fdcd
 macos/05-aba-kanji-go-sen-preview.jpg 640x400 sha256:5f398ce09f708a7061fd73a5b67063a75ced208bb607186c42e839b3bce08562
 macos/06-ficha-pela-pagina-mei-preview.jpg 640x400 sha256:002f2de337f8f33e35344fffc0104dd5f72001262776ab5b72629b2ae5a3ebc7
+android/02-ficha-yuu-alinhada-esquerda-pr.jpg 390x844 sha256:d6ae21edcf498133c3110e635b7f02e3f771130ff2ada22737abcf93dad9adb1
+macos/02-ficha-go-centralizada-fade-pr.jpg 1100x687 sha256:b5a70b2c5f6d06af79afca87920703b416286f62ac313466e9c9e80556f0dec6
