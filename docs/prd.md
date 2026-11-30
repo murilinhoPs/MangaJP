@@ -43,7 +43,7 @@ Must, Should, Could, Won't do PRD. Spec por feature:
 | Captura | [captura](specs/captura.md) | F1 galeria, F2 share Android | F28 câmera Could |
 | Recorte | [recorte](specs/recorte.md) | F3 crop ≥1, F19 imagens | — |
 | OCR | [ocr](specs/ocr.md), [cloud-vision](specs/cloud-vision.md) | F4 manga-ocr, F5 texto editável | F22 overlay de boxes + lookup inline, F26 Cloud, F27 furigana Should; F29 outros motores Could |
-| Dicionário | [dicionario](specs/dicionario.md) | F6–F9 lookup | F24 KANJIDIC2 Should; F34 tokenização Could |
+| Dicionário | [dicionario](specs/dicionario.md) | F6–F9 lookup | F24 KANJIDIC2 Should; F34 segmentação Should ([#142](https://github.com/murilinhoPs/MangaJP/issues/142), [ADR-0006](adr/0006-segmentador-mecab.md)) |
 | Palavras / Caderno | [caderno](specs/caderno.md) | F10, F12, F41–F44 | F45 kanji Should/M2; F46 export Could |
 | Flashcards | [flashcards](specs/flashcards.md) | F11 CRUD vocab | F23 suspender Should; F38 kanji cards ([M2b](roadmap.md#m2b--kanji-no-srs), proposta) |
 | Revisão | [revisao](specs/revisao.md) | F13–F15, F18, F20 | F30 reading na frente Could; F39 steps Won't |
