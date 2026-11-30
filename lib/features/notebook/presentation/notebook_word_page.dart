@@ -251,21 +251,36 @@ class _NotebookWordBody extends ConsumerWidget {
                   ),
                 ),
               ],
-              Wrap(
-                spacing: 8,
-                children: [
-                  if (pageId != null && pageId.isNotEmpty)
-                    TextButton(
-                      key: NotebookWordKeys.pageLink,
-                      style: TextButton.styleFrom(
-                        foregroundColor: tokens.text2,
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final maxLinkWidth =
+                      MediaQuery.textScalerOf(context).scale(1) < 2
+                      ? (constraints.maxWidth - 8) / 2
+                      : constraints.maxWidth;
+                  return Wrap(
+                    spacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      if (pageId != null && pageId.isNotEmpty)
+                        ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: maxLinkWidth),
+                          child: TextButton(
+                            key: NotebookWordKeys.pageLink,
+                            style: TextButton.styleFrom(
+                              foregroundColor: tokens.text2,
+                            ),
+                            onPressed: () =>
+                                PageDetailRoute(id: pageId).push<void>(context),
+                            child: const Text(NotebookLabels.verPagina),
+                          ),
+                        ),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: maxLinkWidth),
+                        child: JishoLink(term: detail.lemma),
                       ),
-                      onPressed: () =>
-                          PageDetailRoute(id: pageId).push<void>(context),
-                      child: const Text(NotebookLabels.verPagina),
-                    ),
-                  JishoLink(term: detail.lemma),
-                ],
+                    ],
+                  );
+                },
               ),
               const SizedBox(height: 16),
               if (detail.state != WordState.learning) ...[

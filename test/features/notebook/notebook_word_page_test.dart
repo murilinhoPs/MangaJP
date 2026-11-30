@@ -128,6 +128,10 @@ void main() {
       expect(find.text('later sentence'), findsNothing);
       expect(find.byKey(NotebookWordKeys.pageLink), findsOneWidget);
       expect(find.text('Ver no Jisho'), findsOneWidget);
+      final pageText = tester.getRect(find.text('Ver página'));
+      final jishoText = tester.getRect(find.text('Ver no Jisho'));
+      expect(pageText.center.dy, jishoText.center.dy);
+
       expect(find.byKey(NotebookWordKeys.learn), findsOneWidget);
       expect(find.byKey(NotebookWordKeys.known), findsOneWidget);
       expect(find.byKey(NotebookWordKeys.ignore), findsOneWidget);
