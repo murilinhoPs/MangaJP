@@ -83,6 +83,16 @@ void main() {
       expect(find.text(NotebookLabels.salvarKanji), findsOneWidget);
       expect(find.byKey(KanjiSheetKeys.save), findsOneWidget);
       _expectSaveShortcut(tester, KanjiSheetKeys.save, wide: wide);
+      final sheet = tester.getRect(find.byKey(KanjiSheetKeys.sheet));
+      final literal = tester.getRect(find.byKey(KanjiSheetKeys.literal));
+      final button = tester.getRect(find.byKey(KanjiSheetKeys.save));
+      if (wide) {
+        expect(literal.center.dx, closeTo(sheet.center.dx, 1));
+        expect(button.center.dx, closeTo(sheet.center.dx, 1));
+        expect(button.width, lessThanOrEqualTo(480));
+      } else {
+        expect(literal.left, closeTo(sheet.left + 16, 1));
+      }
 
       await tester.tap(find.byKey(KanjiSheetKeys.save));
       await tester.pumpAndSettle();
