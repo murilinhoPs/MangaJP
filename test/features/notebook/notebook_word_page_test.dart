@@ -127,6 +127,7 @@ void main() {
       );
       expect(find.text('later sentence'), findsNothing);
       expect(find.byKey(NotebookWordKeys.pageLink), findsOneWidget);
+      expect(find.text('Ver no Jisho'), findsOneWidget);
       expect(find.byKey(NotebookWordKeys.learn), findsOneWidget);
       expect(find.byKey(NotebookWordKeys.known), findsOneWidget);
       expect(find.byKey(NotebookWordKeys.ignore), findsOneWidget);
@@ -143,6 +144,22 @@ void main() {
       expect(states.single.updatedAt, env.stateUpdatedAt);
     },
   );
+
+  testWidgets('remove actions fit side by side on phone', (tester) async {
+    final env = await _openNotebook(tester, jmdictPath: jmdictPath);
+    await tester.tap(find.byKey(NotebookKeys.row(env.wordId)));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(NotebookWordKeys.removeFromNotebook));
+    await tester.pumpAndSettle();
+    final first = tester.getRect(find.byKey(NotebookWordKeys.deleteCard));
+    final second = tester.getRect(
+      find.byKey(NotebookWordKeys.removeFromNotebook),
+    );
+    expect(first.height, greaterThanOrEqualTo(44));
+    expect(second.height, greaterThanOrEqualTo(44));
+    expect(first.top, second.top);
+    expect(first.right, lessThan(second.left));
+  });
 
   for (final size in [_phone, _desktop]) {
     testWidgets('kanji no Caderno abre ficha e salva separadamente em $size', (

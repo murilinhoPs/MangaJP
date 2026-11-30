@@ -75,6 +75,12 @@ A lista de **palavras** continua F41–F44: busca por palavra/leitura/nota, filt
 
 Follow-up [#91](https://github.com/murilinhoPs/MangaJP/issues/91): no layout largo a ficha pinna **Salvar kanji**, rola o conteúdo com fade na borda, e abre no navigator raiz para o scrim cobrir Editar / +.
 
+### Ver no Jisho (#152)
+
+> Implementado na [#152](https://github.com/murilinhoPs/MangaJP/issues/152).
+
+Em `/notebook/kanji/:char`, **Ver no Jisho** (`TextButton`, `text2`, à esquerda) fica abaixo dos dados do kanji (ou de «sem dados do dicionário») e antes das palavras do Caderno. Abre `https://jisho.org/search/<literal>%23kanji` (ex.: `先` → `.../search/%E5%85%88%23kanji`). Abertura, falha e privacidade: iguais a [caderno](caderno.md#detalhe-da-palavra-remover-e-jisho-152). A ficha em bottom sheet não ganha o botão nesta entrega.
+
 ### Fora de escopo
 
 - Flashcards de kanji e SRS de kanji nesta entrega (F45 «fora do SRS»). F38 sai do Won't: [M2b](../roadmap.md#m2b--kanji-no-srs).
@@ -94,6 +100,7 @@ Follow-up [#91](https://github.com/murilinhoPs/MangaJP/issues/91): no layout lar
 - **AC-kanji-remove:** **Remover do Caderno** apaga a row em `saved_kanji` após confirmação.
 - **AC-kanji-no-srs:** kanji salvo não entra na fila de revisão e não cria `kind = kanji`.
 - **AC-kanjidic-attr:** a seção Sobre / Fontes **dentro de `/settings`** (sem rota nova) mostra «KANJIDIC2 © EDRDG, CC BY-SA 4.0» com link para https://www.edrdg.org/wiki/index.php/KANJIDIC_Project.
+- **AC-jisho-kanji** (#152): no detalhe de `先`, **Ver no Jisho** abre a página do kanji, também sem linha na tabela `kanji`.
 
 ## Como verificar
 
