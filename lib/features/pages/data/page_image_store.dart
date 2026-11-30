@@ -11,9 +11,11 @@ part 'page_image_store.g.dart';
 @Riverpod(keepAlive: true)
 PageImageStore pageImageStore(Ref ref) => const PageImageStore();
 
-/// Copies the captured page image into app storage and returns the path.
+/// Copies the captured page image into app storage and returns its path.
 ///
-/// Native: `{documents}/pages/{pageId}.png` via `path_provider`.
+/// Native: writes `{documents}/pages/{pageId}.png` via `path_provider` and
+/// returns the relative path `pages/{pageId}.png` so container UUID changes
+/// (e.g. iOS reinstall/update) do not break saved pages.
 /// Web: always `null` (no overlay image).
 class PageImageStore {
   const PageImageStore({this.documentsPath});
@@ -31,4 +33,37 @@ class PageImageStore {
       documentsPath: documentsPath,
     );
   }
+
+  /// Resolves a stored [storedPath] (relative `pages/{id}.png` or legacy
+  /// absolute path) to a readable local file path on native, or `null` on web.
+  Future<String?> resolvePageImagePath(String? storedPath) {
+    return impl.resolvePageImagePath(
+      storedPath: storedPath,
+      documentsPath: documentsPath,
+    );
+  }
+}
+
+/// Normalizes a legacy absolute `.../pages/<file>` path to `pages/<file>`.
+///
+/// Leaves relative `pages/<file>` paths, `null`, empty strings, and unrelated
+/// paths (such as test paths outside `pages/`) unchanged.
+String? normalizePageImagePath(String? storedPath) {
+  if (storedPath == null || storedPath.isEmpty) {
+    return storedPath;
+  }
+  final normalized = storedPath.replaceAll('\\', '/');
+  if (normalized.startsWith('pages/') &&
+      !normalized.substring(6).contains('/')) {
+    return normalized;
+  }
+  const marker = '/pages/';
+  final idx = normalized.lastIndexOf(marker);
+  if (idx != -1) {
+    final file = normalized.substring(idx + marker.length);
+    if (file.isNotEmpty && !file.contains('/')) {
+      return 'pages/$file';
+    }
+  }
+  return storedPath;
 }

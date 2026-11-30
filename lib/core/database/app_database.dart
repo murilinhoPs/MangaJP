@@ -5,6 +5,7 @@ import '../utils/graphemes.dart';
 import '../utils/ids.dart';
 import '../../features/ocr/data/cloud_vision_shot.dart';
 import '../../features/pages/data/ocr_overlay_shot.dart';
+import '../../features/pages/data/page_image_store.dart';
 import 'app_database_open.dart';
 import 'demo_seed.dart';
 import 'daos/app_meta_dao.dart';
@@ -164,6 +165,7 @@ class AppDatabase extends _$AppDatabase {
       },
       beforeOpen: (details) async {
         await customStatement('PRAGMA foreign_keys = ON');
+        await migrateAbsolutePageImagePaths(this);
         await seedDemoIfRequested(this);
         await seedCloudVisionShotIfRequested(this);
         await seedOcrOverlayShotIfRequested(this);
@@ -172,4 +174,28 @@ class AppDatabase extends _$AppDatabase {
   }
 
   static QueryExecutor _openConnection() => openMangaJpDatabase();
+}
+
+/// Normalizes legacy absolute `.../pages/<file>` paths in `captured_pages`
+/// to relative `pages/<file>` paths so iOS container UUID changes on reinstall
+/// or update do not break saved page images.
+Future<void> migrateAbsolutePageImagePaths(AppDatabase db) async {
+  final rows = await (db.select(
+    db.capturedPages,
+  )..where((t) => t.imagePath.isNotNull())).get();
+  if (rows.isEmpty) {
+    return;
+  }
+  await db.batch((batch) {
+    for (final row in rows) {
+      final normalized = normalizePageImagePath(row.imagePath);
+      if (normalized != null && normalized != row.imagePath) {
+        batch.update(
+          db.capturedPages,
+          CapturedPagesCompanion(imagePath: Value(normalized)),
+          where: (t) => t.id.equals(row.id),
+        );
+      }
+    }
+  });
 }

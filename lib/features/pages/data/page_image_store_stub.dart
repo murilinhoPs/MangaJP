@@ -7,3 +7,10 @@ Future<String?> savePageImage({
 }) async {
   return null;
 }
+
+Future<String?> resolvePageImagePath({
+  required String? storedPath,
+  String? documentsPath,
+}) async {
+  return null;
+}
