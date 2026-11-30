@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/common.dart';
@@ -13,17 +14,62 @@ CommonDatabase openJmdictFile(String path) {
   return sqlite3.open(path, mode: OpenMode.readOnly);
 }
 
-/// Copies `assets/dict/jmdict.sqlite` (M0.5 bake) to a filesystem path.
-Future<String> ensureJmdictFile() async {
-  final dir = await _jmdictDiskDirectory();
+class _DigestSink implements Sink<Digest> {
+  late Digest value;
+
+  @override
+  void add(Digest data) => value = data;
+
+  @override
+  void close() {}
+}
+
+Future<String> _assetDigest(Uint8List bytes) async {
+  final result = _DigestSink();
+  final sink = sha256.startChunkedConversion(result);
+  const chunkSize = 256 * 1024;
+  for (var start = 0; start < bytes.length; start += chunkSize) {
+    final end = (start + chunkSize).clamp(0, bytes.length);
+    sink.add(Uint8List.sublistView(bytes, start, end));
+    // Avoid a long synchronous hash on the UI isolate or a second 110 MB copy.
+    await Future<void>.delayed(Duration.zero);
+  }
+  sink.close();
+  return result.value.toString();
+}
+
+/// Keeps the filesystem copy in sync with the dictionary bundled in this build.
+/// The asset is hashed on each open, but an unchanged dictionary is not written.
+Future<String> ensureJmdictFile({
+  Directory? directory,
+  Future<ByteData> Function()? loadAsset,
+}) async {
+  final dir = directory ?? await _jmdictDiskDirectory();
   await dir.create(recursive: true);
   final file = File('${dir.path}/jmdict.sqlite');
-  if (!file.existsSync()) {
-    final data = await rootBundle.load(JmdictService.assetPath);
-    await file.writeAsBytes(
-      data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
-      flush: true,
-    );
+  final marker = File('${dir.path}/jmdict.sqlite.sha256');
+  final data =
+      await (loadAsset ?? () => rootBundle.load(JmdictService.assetPath))();
+  final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+  final digest = await _assetDigest(bytes);
+  if (await file.exists() &&
+      await marker.exists() &&
+      (await marker.readAsString()).trim() == digest) {
+    return file.path;
+  }
+
+  // Stage both files in the same directory so each rename is atomic. Commit
+  // the marker last: an interruption causes a safe retry on the next open.
+  final staging = await dir.createTemp('.jmdict-update-');
+  try {
+    final stagedFile = File('${staging.path}/jmdict.sqlite');
+    final stagedMarker = File('${staging.path}/jmdict.sqlite.sha256');
+    await stagedFile.writeAsBytes(bytes, flush: true);
+    await stagedMarker.writeAsString(digest, flush: true);
+    await stagedFile.rename(file.path);
+    await stagedMarker.rename(marker.path);
+  } finally {
+    await staging.delete(recursive: true);
   }
   return file.path;
 }
