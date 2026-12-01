@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:manga_jp/core/shell/shell_layout.dart';
 
 import '../../features/capture/domain/incoming_image.dart';
 import '../../features/capture/presentation/capture_page.dart';
@@ -16,6 +17,7 @@ import '../../features/review/presentation/review_page.dart';
 import '../../features/settings/presentation/settings_page.dart';
 import '../shell/app_chrome.dart';
 import '../widgets/app_scaffold.dart';
+import 'fade_page.dart';
 import 'opaque_cupertino_page.dart';
 
 part 'routes.g.dart';
@@ -64,12 +66,16 @@ class AppShellRoute extends StatefulShellRouteData {
   const AppShellRoute();
 
   @override
-  Widget builder(
+  Page<void> pageBuilder(
     BuildContext context,
     GoRouterState state,
     StatefulNavigationShell navigationShell,
   ) {
-    return AppScaffold(navigationShell: navigationShell);
+    return fadePage(
+      context,
+      key: state.pageKey,
+      child: AppScaffold(navigationShell: navigationShell),
+    );
   }
 }
 
@@ -85,7 +91,9 @@ class HomeRoute extends GoRouteData with $HomeRoute {
   const HomeRoute();
 
   @override
-  Widget build(BuildContext context, GoRouterState state) => const HomePage();
+  Widget build(BuildContext context, GoRouterState state) {
+    return const HomePage();
+  }
 }
 
 /// `/pages` history list (F21). Home **Capturas recentes** stays the cap of 6.
@@ -93,8 +101,8 @@ class PagesRoute extends GoRouteData with $PagesRoute {
   const PagesRoute();
 
   @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return const PagesListPage();
+  Page<void> buildPage(BuildContext context, GoRouterState state) {
+    return fadePage(context, key: state.pageKey, child: const PagesListPage());
   }
 }
 
@@ -105,11 +113,17 @@ class PageDetailRoute extends GoRouteData with $PageDetailRoute {
 
   @override
   Page<void> buildPage(BuildContext context, GoRouterState state) {
-    return opaqueCupertinoPage(
-      context,
-      key: state.pageKey,
-      child: PageDetailPage(pageId: id),
-    );
+    return ShellLayout.isWide(context)
+        ? fadePage(
+            context,
+            key: state.pageKey,
+            child: PageDetailPage(pageId: id),
+          )
+        : opaqueCupertinoPage(
+            context,
+            key: state.pageKey,
+            child: PageDetailPage(pageId: id),
+          );
   }
 }
 
@@ -120,13 +134,14 @@ class ReviewRoute extends GoRouteData with $ReviewRoute {
   Page<void> buildPage(BuildContext context, GoRouterState state) {
     final guard = ProviderScope.containerOf(context)
         .read(reviewExitGuardProvider);
-    return opaqueCupertinoPage(
-      context,
-      key: state.pageKey,
-      allowPopGestureWhenBlocked: true,
-      restorer: guard.popRestorer,
-      child: const ReviewPage(),
-    );
+    return ShellLayout.isWide(context)
+        ? fadePage(context, key: state.pageKey, child: const ReviewPage())
+        : opaqueCupertinoPage(
+            context,
+            key: state.pageKey,
+            restorer: guard.popRestorer,
+            child: const ReviewPage(),
+          );
   }
 
   @override
@@ -203,8 +218,8 @@ class SettingsRoute extends GoRouteData with $SettingsRoute {
   const SettingsRoute();
 
   @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return const SettingsPage();
+  Page<void> buildPage(BuildContext context, GoRouterState state) {
+    return fadePage(context, key: state.pageKey, child: const SettingsPage());
   }
 }
 
@@ -212,5 +227,7 @@ class DeckRoute extends GoRouteData with $DeckRoute {
   const DeckRoute();
 
   @override
-  Widget build(BuildContext context, GoRouterState state) => const DeckPage();
+  Page<void> buildPage(BuildContext context, GoRouterState state) {
+    return fadePage(context, key: state.pageKey, child: const DeckPage());
+  }
 }

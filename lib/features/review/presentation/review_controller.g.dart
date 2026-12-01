@@ -54,7 +54,7 @@ final class ReviewSessionProvider
   ReviewSession create() => ReviewSession();
 }
 
-String _$reviewSessionHash() => r'0ac8a40fe1e7306fc4b7fead2384c03b994f475c';
+String _$reviewSessionHash() => r'41fa776c2bc5f8d318e195882f104243103a7721';
 
 /// `/review` session: order is an in-memory snapshot of
 /// [ReviewRepository.dueQueue] (already capped to leftover new-per-day

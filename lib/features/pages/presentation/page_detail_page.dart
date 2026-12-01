@@ -1,7 +1,7 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/copy/recortes_label.dart';
 import '../../../core/router/routes.dart';
@@ -11,16 +11,16 @@ import '../../../core/shell/shell_registry.dart';
 import '../../../core/shell/task_dock.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/graphemes.dart';
-import '../../ocr/domain/ocr_engine_chip.dart';
-import '../../ocr/presentation/ocr_engine_chip.dart';
+import '../../capture/presentation/crop_overlay.dart';
 import '../../dictionary/data/jmdict_provider.dart';
 import '../../dictionary/domain/dict_entry.dart';
 import '../../dictionary/domain/lookup_result.dart';
 import '../../dictionary/domain/phrase_term.dart';
 import '../../dictionary/presentation/kanji_sheet.dart';
 import '../../dictionary/presentation/lookup_sheet.dart';
-import '../../capture/presentation/crop_overlay.dart';
 import '../../flashcards/data/flashcards_repository.dart';
+import '../../ocr/domain/ocr_engine_chip.dart';
+import '../../ocr/presentation/ocr_engine_chip.dart';
 import '../../words/data/words_repository.dart';
 import '../../words/domain/word_state.dart';
 import '../../words/domain/word_state_index.dart';
@@ -313,14 +313,16 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
               },
               child: Scaffold(
                 backgroundColor: context.tokens.bg,
-                appBar: AppBar(
-                  leading: BackButton(
-                    key: PageDetailKeys.back,
-                    onPressed: overlaySheetOpen
-                        ? _clearBox
-                        : () => popTaskOrHome(context),
-                  ),
-                ),
+                appBar: wide
+                    ? null
+                    : AppBar(
+                        leading: BackButton(
+                          key: PageDetailKeys.back,
+                          onPressed: overlaySheetOpen
+                              ? _clearBox
+                              : () => popTaskOrHome(context),
+                        ),
+                      ),
                 body: Column(
                   children: [
                     Expanded(
@@ -464,21 +466,19 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
     _resolvedImagePath = null;
     _imageSize = null;
     _imageResolved = false;
-    ref
-        .read(pageImageStoreProvider)
-        .resolvePageImagePath(imagePath)
-        .then((resolved) async {
-          final size =
-              resolved == null ? null : await pageImagePixelSize(resolved);
-          if (!mounted || gen != _imageLoadGen) {
-            return;
-          }
-          setState(() {
-            _resolvedImagePath = resolved;
-            _imageSize = size;
-            _imageResolved = true;
-          });
-        });
+    ref.read(pageImageStoreProvider).resolvePageImagePath(imagePath).then((
+      resolved,
+    ) async {
+      final size = resolved == null ? null : await pageImagePixelSize(resolved);
+      if (!mounted || gen != _imageLoadGen) {
+        return;
+      }
+      setState(() {
+        _resolvedImagePath = resolved;
+        _imageSize = size;
+        _imageResolved = true;
+      });
+    });
   }
 
   void _maybeApplyShot(List<OcrOverlayBox> boxes, bool hasImage) {
@@ -1385,9 +1385,7 @@ class _LookupDrawer extends StatelessWidget {
       onSentenceTap: onSentenceTap == null
           ? null
           : (index) => onSentenceTap!(session, index),
-      onTermTap: onTermTap == null
-          ? null
-          : (term) => onTermTap!(session, term),
+      onTermTap: onTermTap == null ? null : (term) => onTermTap!(session, term),
       onAction: (action, entry) => onAction(session, action, entry),
     );
   }
