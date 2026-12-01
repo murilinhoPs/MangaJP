@@ -131,6 +131,7 @@ void main() {
       final pageText = tester.getRect(find.text('Ver página'));
       final jishoText = tester.getRect(find.text('Ver no Jisho'));
       expect(pageText.center.dy, jishoText.center.dy);
+      expect(jishoText.left - pageText.right, 24);
       expect(
         pageText.left,
         tester.getRect(find.byKey(NotebookWordKeys.lemma)).left,
@@ -167,6 +168,19 @@ void main() {
     expect(second.height, greaterThanOrEqualTo(44));
     expect(first.top, second.top);
     expect(first.right, lessThan(second.left));
+  });
+
+  testWidgets('links remain distinct at 200 percent text', (tester) async {
+    final env = await _openNotebook(tester, jmdictPath: jmdictPath);
+    await tester.tap(find.byKey(NotebookKeys.row(env.wordId)));
+    await tester.pumpAndSettle();
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpAndSettle();
+    final page = tester.getRect(find.text('Ver página'));
+    final jisho = tester.getRect(find.text('Ver no Jisho'));
+    expect(jisho.top > page.top || jisho.left - page.right >= 24, isTrue);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('remove actions wrap with 200 percent text', (tester) async {

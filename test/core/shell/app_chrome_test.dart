@@ -8,6 +8,7 @@ import 'package:manga_jp/core/database/app_database.dart';
 import 'package:manga_jp/core/database/app_database_provider.dart';
 import 'package:manga_jp/core/router/routes.dart';
 import 'package:manga_jp/core/shell/shell_layout.dart';
+import 'package:manga_jp/core/shell/nav_cards.dart';
 import 'package:manga_jp/core/shell/task_dock.dart';
 import 'package:manga_jp/core/srs/card_srs_state.dart';
 import 'package:manga_jp/core/srs/sm2_jr.dart';
@@ -67,6 +68,46 @@ void main() {
       GoRouter.of(tester.element(find.byType(NotebookPage))).state.uri.path,
       '/notebook',
     );
+  });
+
+  testWidgets('mobile navigation labels stay on one line at 200% text', (
+    tester,
+  ) async {
+    tester.view.physicalSize = _mobile;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: const MediaQuery(
+          data: MediaQueryData(textScaler: TextScaler.linear(2)),
+          child: Scaffold(bottomNavigationBar: NavCards(path: '/notebook')),
+        ),
+      ),
+    );
+    for (final destination in MobileNav.destinations) {
+      final label = find.descendant(
+        of: find.byKey(ShellKeys.navCard(destination.id)),
+        matching: find.text(destination.label),
+      );
+      final text = tester.widget<Text>(label);
+      expect(text.maxLines, 1);
+      expect(tester.getRect(label).height, lessThan(30));
+      expect(
+        tester.getRect(label).left,
+        greaterThanOrEqualTo(
+          tester.getRect(find.byKey(ShellKeys.navCard(destination.id))).left,
+        ),
+      );
+      expect(
+        tester.getRect(label).right,
+        lessThanOrEqualTo(
+          tester.getRect(find.byKey(ShellKeys.navCard(destination.id))).right,
+        ),
+      );
+    }
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('Página hides nav cards and shows the dock', (tester) async {
