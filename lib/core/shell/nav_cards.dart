@@ -66,12 +66,17 @@ class _NavCard extends StatelessWidget {
             children: [
               Icon(destination.icon, size: AppIcons.sizeMax, color: ink),
               const SizedBox(height: 4),
-              Text(
-                destination.label,
-                textAlign: TextAlign.center,
-                style: AppTypeScale.metadados11.copyWith(
-                  color: ink,
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  destination.label,
+                  maxLines: 1,
+                  softWrap: false,
+                  textAlign: TextAlign.center,
+                  style: AppTypeScale.metadados11.copyWith(
+                    color: ink,
+                    fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                  ),
                 ),
               ),
             ],

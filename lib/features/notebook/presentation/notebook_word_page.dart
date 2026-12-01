@@ -255,10 +255,10 @@ class _NotebookWordBody extends ConsumerWidget {
                 builder: (context, constraints) {
                   final maxLinkWidth =
                       MediaQuery.textScalerOf(context).scale(1) < 2
-                      ? (constraints.maxWidth - 8) / 2
+                      ? (constraints.maxWidth - 24) / 2
                       : constraints.maxWidth;
                   return Wrap(
-                    spacing: 8,
+                    spacing: 24,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       if (pageId != null && pageId.isNotEmpty)
@@ -268,6 +268,8 @@ class _NotebookWordBody extends ConsumerWidget {
                             key: NotebookWordKeys.pageLink,
                             style: TextButton.styleFrom(
                               foregroundColor: tokens.text2,
+                              padding: EdgeInsets.zero,
+                              minimumSize: const Size(0, 48),
                             ),
                             onPressed: () =>
                                 PageDetailRoute(id: pageId).push<void>(context),

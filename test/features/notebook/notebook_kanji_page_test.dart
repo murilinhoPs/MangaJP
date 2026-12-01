@@ -10,6 +10,7 @@ import 'package:manga_jp/core/database/app_database_provider.dart';
 import 'package:manga_jp/core/router/routes.dart';
 import 'package:manga_jp/core/shell/shell_layout.dart';
 import 'package:manga_jp/core/theme/app_theme.dart';
+import 'package:manga_jp/core/widgets/app_scaffold.dart';
 import 'package:manga_jp/features/dictionary/data/jmdict_provider.dart';
 import 'package:manga_jp/features/dictionary/data/jmdict_service.dart';
 import 'package:manga_jp/features/flashcards/presentation/deck_page.dart';
@@ -185,6 +186,17 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(NotebookKanjiPage), findsOneWidget);
+      final shellScaffold = tester.widget<Scaffold>(
+        find.descendant(
+          of: find.byType(AppScaffold),
+          matching: find.byType(Scaffold),
+        ).first,
+      );
+      expect(shellScaffold.appBar, isNull);
+      expect(
+        tester.getRect(find.text('Ver no Jisho')).left,
+        tester.getRect(find.byKey(NotebookKanjiKeys.literal)).left,
+      );
       expect(
         GoRouter.of(tester.element(find.byType(NotebookKanjiPage)))
             .state

@@ -20,7 +20,8 @@ class AppScaffold extends StatelessWidget {
     final hideBar =
         path == '/home' ||
         ShellLayout.isTask(path) ||
-        path.startsWith('/notebook/word/');
+        path.startsWith('/notebook/word/') ||
+        path.startsWith('/notebook/kanji/');
     return Scaffold(
       backgroundColor: context.tokens.bg,
       appBar: hideBar
