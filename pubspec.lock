@@ -25,8 +25,16 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.3.4"
-  archive:
+  android_libcpp_shared:
     dependency: transitive
+    description:
+      name: android_libcpp_shared
+      sha256: eefa60d36972d1b12f566ff94431a97f2666a6c28bd6fa6184e81f88968708e5
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.1"
+  archive:
+    dependency: "direct main"
     description:
       name: archive
       sha256: "6c5bcd986e06b94e3c40244af471750840a3d2341d1f9763a1100a14add517b4"
@@ -715,6 +723,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.11.1"
+  mecab_for_dart:
+    dependency: "direct main"
+    description:
+      name: mecab_for_dart
+      sha256: "2ddbcec4e51e8b5a4bef28592a5c034baa1698cce48394cf3091d569014bb519"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.5"
   meta:
     dependency: transitive
     description:
@@ -1143,6 +1159,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.0"
+  universal_ffi:
+    dependency: transitive
+    description:
+      name: universal_ffi
+      sha256: dd2b662d619e10e24532db6e9b80c5bef9da6a09daf1d9b69bba727b2f6c95c6
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.5.1"
+  universal_io:
+    dependency: transitive
+    description:
+      name: universal_io
+      sha256: f63cbc48103236abf48e345e07a03ce5757ea86285ed313a6a032596ed9301e2
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.3.1"
   url_launcher:
     dependency: "direct main"
     description:
@@ -1231,6 +1263,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "15.3.0"
+  wasm_ffi:
+    dependency: transitive
+    description:
+      name: wasm_ffi
+      sha256: "5a402d5817e3c77e8039f95487a5d8f77d05897c29ce12495b0c5cdd745d5623"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.4.0"
   watcher:
     dependency: transitive
     description:

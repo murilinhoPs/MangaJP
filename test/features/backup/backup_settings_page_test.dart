@@ -167,6 +167,7 @@ void main() {
       expect(find.byType(AboutSection), findsOneWidget);
       expect(find.text(BackupLabels.aboutSection), findsOneWidget);
       expect(find.text(BackupLabels.kanjidic), findsOneWidget);
+      expect(find.text(BackupLabels.mecab), findsOneWidget);
       expect(find.text('KANJIDIC2 © EDRDG, CC BY-SA 4.0'), findsOneWidget);
       expect(find.byType(BackupSection), findsOneWidget);
     });

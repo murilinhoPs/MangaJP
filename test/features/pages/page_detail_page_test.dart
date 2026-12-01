@@ -17,6 +17,9 @@ import 'package:manga_jp/core/theme/app_theme.dart';
 import 'package:manga_jp/core/utils/hashing.dart';
 import 'package:manga_jp/features/dictionary/data/jmdict_provider.dart';
 import 'package:manga_jp/features/dictionary/data/jmdict_service.dart';
+import 'package:manga_jp/features/dictionary/data/mecab_provider.dart';
+import 'package:manga_jp/features/dictionary/data/mecab_segmenter.dart';
+import 'package:manga_jp/features/dictionary/domain/morphological_terms.dart';
 import 'package:manga_jp/features/dictionary/presentation/lookup_sheet.dart';
 import 'package:manga_jp/features/flashcards/data/flashcards_repository.dart';
 import 'package:manga_jp/features/home/presentation/home_page.dart';
@@ -112,6 +115,58 @@ void main() {
         matching: find.text('猫'),
       ),
       findsWidgets,
+    );
+  });
+
+  testWidgets('open sheet refreshes chips when segmenter becomes ready', (
+    tester,
+  ) async {
+    final segmenter = _FakeSegmenter();
+    await _openPage(
+      tester,
+      jmdictPath: jmdictPath,
+      pageId: 'pending-mecab',
+      ocrText: '猫を食べてる',
+      segmenter: segmenter,
+    );
+    final topLeft = tester.getTopLeft(find.byKey(PageDetailKeys.ocrText));
+    await tester.tapAt(topLeft + const Offset(8, 10));
+    await tester.pumpAndSettle();
+    expect(find.byKey(LookupSheetKeys.sheet), findsOneWidget);
+    segmenter.becomeReady();
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byKey(LookupSheetKeys.terms),
+        matching: find.text('食べてる'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(LookupSheetKeys.terms),
+        matching: find.text('を'),
+      ),
+      findsNothing,
+    );
+  });
+
+  testWidgets('failed segmenter preserves fallback lookup', (tester) async {
+    final segmenter = _FakeSegmenter()..fail();
+    await _openPage(
+      tester,
+      jmdictPath: jmdictPath,
+      pageId: 'failed-mecab',
+      ocrText: '猫を食べた',
+      segmenter: segmenter,
+    );
+    final topLeft = tester.getTopLeft(find.byKey(PageDetailKeys.ocrText));
+    await tester.tapAt(topLeft + const Offset(8, 10));
+    await tester.pumpAndSettle();
+    expect(find.byKey(LookupSheetKeys.sheet), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(LookupSheetKeys.gloss)).data,
+      contains('cat'),
     );
   });
 
@@ -1410,6 +1465,7 @@ Future<AppDatabase> _openPage(
   required String ocrText,
   int extraCrops = 0,
   Future<void> Function(AppDatabase db, String cropId)? seed,
+  MecabSegmenter? segmenter,
 }) async {
   final db = AppDatabase(NativeDatabase.memory());
   addTearDown(db.close);
@@ -1446,6 +1502,8 @@ Future<AppDatabase> _openPage(
     MangaJpApp(
       overrides: [
         appDatabaseProvider.overrideWith((ref) => db),
+        if (segmenter != null)
+          mecabSegmenterProvider.overrideWith((ref) => segmenter),
         jmdictServiceProvider.overrideWith((ref) async {
           final service = JmdictService()..openFile(jmdictPath);
           ref.onDispose(service.close);
@@ -1459,6 +1517,61 @@ Future<AppDatabase> _openPage(
   PageDetailRoute(id: pageId).go(tester.element(find.byType(HomePage)));
   await tester.pumpAndSettle();
   return db;
+}
+
+class _FakeSegmenter extends MecabSegmenter {
+  void becomeReady() {
+    status = SegmenterStatus.ready;
+    notifyListeners();
+  }
+
+  void fail() {
+    status = SegmenterStatus.failed;
+  }
+
+  @override
+  Future<List<MorphToken>> parse(String text) async => [
+    const MorphToken(
+      surface: '猫',
+      start: 0,
+      end: 1,
+      pos: '名詞',
+      subtype: '一般',
+      base: '猫',
+    ),
+    const MorphToken(
+      surface: 'を',
+      start: 1,
+      end: 2,
+      pos: '助詞',
+      subtype: '格助詞',
+      base: 'を',
+    ),
+    const MorphToken(
+      surface: '食べ',
+      start: 2,
+      end: 4,
+      pos: '動詞',
+      subtype: '自立',
+      base: '食べる',
+    ),
+    const MorphToken(
+      surface: 'て',
+      start: 4,
+      end: 5,
+      pos: '助詞',
+      subtype: '接続助詞',
+      base: 'て',
+    ),
+    const MorphToken(
+      surface: 'る',
+      start: 5,
+      end: 6,
+      pos: '動詞',
+      subtype: '非自立',
+      base: 'いる',
+    ),
+  ];
 }
 
 Future<void> _tapSave(WidgetTester tester) async {
