@@ -313,14 +313,16 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
               },
               child: Scaffold(
                 backgroundColor: context.tokens.bg,
-                appBar: AppBar(
-                  leading: BackButton(
-                    key: PageDetailKeys.back,
-                    onPressed: overlaySheetOpen
-                        ? _clearBox
-                        : () => popTaskOrHome(context),
-                  ),
-                ),
+                appBar: wide
+                    ? null
+                    : AppBar(
+                        leading: BackButton(
+                          key: PageDetailKeys.back,
+                          onPressed: overlaySheetOpen
+                              ? _clearBox
+                              : () => popTaskOrHome(context),
+                        ),
+                      ),
                 body: Column(
                   children: [
                     Expanded(

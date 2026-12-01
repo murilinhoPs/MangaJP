@@ -67,10 +67,14 @@ void main() {
         await _openReaderFromRecent(tester);
 
         expect(find.text('/pages — stub (M0.1)'), findsNothing);
-        expect(find.byKey(PageDetailKeys.back), findsOneWidget);
         expect(_path(tester), '/pages/$_pageId');
-
-        await tester.tap(find.byKey(PageDetailKeys.back));
+        if (size == _desktop) {
+          expect(find.byKey(PageDetailKeys.back), findsNothing);
+          await tester.tap(find.byKey(ShellKeys.railItem('biblioteca')));
+        } else {
+          expect(find.byKey(PageDetailKeys.back), findsOneWidget);
+          await tester.tap(find.byKey(PageDetailKeys.back));
+        }
         await tester.pumpAndSettle();
 
         expect(find.byType(PageDetailPage), findsNothing);
@@ -89,14 +93,20 @@ void main() {
           await _openReaderFromRecent(tester);
 
           expect(_path(tester), '/pages/$_pageId');
-          expect(GoRouter.of(_routerContext(tester)).canPop(), isTrue);
-          _expectCupertinoPage(tester);
-
-          await _iosEdgeSwipe(tester, size: size);
-
-          expect(find.byType(PageDetailPage), findsNothing);
-          expect(_path(tester), '/home');
-          expect(find.byType(HomePage), findsOneWidget);
+          if (size == _desktop) {
+            expect(find.byKey(PageDetailKeys.back), findsNothing);
+            _expectFadePage(tester);
+            await _iosEdgeSwipe(tester, size: size);
+            expect(find.byType(PageDetailPage), findsOneWidget);
+            expect(_path(tester), '/pages/$_pageId');
+          } else {
+            expect(GoRouter.of(_routerContext(tester)).canPop(), isTrue);
+            _expectCupertinoPage(tester);
+            await _iosEdgeSwipe(tester, size: size);
+            expect(find.byType(PageDetailPage), findsNothing);
+            expect(_path(tester), '/home');
+            expect(find.byType(HomePage), findsOneWidget);
+          }
         } finally {
           debugDefaultTargetPlatformOverride = null;
         }
@@ -256,15 +266,21 @@ void main() {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       try {
         await _openReviewSession(tester, jmdictPath: jmdictPath, size: size);
-        expect(GoRouter.of(_routerContext(tester)).canPop(), isTrue);
-        _expectCupertinoPage(tester);
-
-        await _iosEdgeSwipe(tester, size: size);
-
-        expect(find.byType(ReviewPage), findsNothing);
-        expect(find.byType(AlertDialog), findsNothing);
-        expect(find.byType(HomePage), findsOneWidget);
-        expect(_path(tester), '/home');
+        if (size == _desktop) {
+          _expectFadePage(tester);
+          await _iosEdgeSwipe(tester, size: size);
+          expect(find.byType(ReviewPage), findsOneWidget);
+          expect(find.byType(AlertDialog), findsNothing);
+          expect(_path(tester), '/review');
+        } else {
+          expect(GoRouter.of(_routerContext(tester)).canPop(), isTrue);
+          _expectCupertinoPage(tester);
+          await _iosEdgeSwipe(tester, size: size);
+          expect(find.byType(ReviewPage), findsNothing);
+          expect(find.byType(AlertDialog), findsNothing);
+          expect(find.byType(HomePage), findsOneWidget);
+          expect(_path(tester), '/home');
+        }
       } finally {
         debugDefaultTargetPlatformOverride = null;
       }
@@ -311,6 +327,14 @@ void main() {
         try {
           await _openReviewSession(tester, jmdictPath: jmdictPath, size: size);
           await _answerCurrentCard(tester);
+          if (size == _desktop) {
+            _expectFadePage(tester);
+            await _iosEdgeSwipe(tester, size: size);
+            expect(find.byKey(ReviewKeys.leaveDialog), findsNothing);
+            expect(find.byType(ReviewPage), findsOneWidget);
+            expect(_path(tester), '/review');
+            return;
+          }
           expect(GoRouter.of(_routerContext(tester)).canPop(), isTrue);
           _expectCupertinoPage(tester);
 
@@ -366,6 +390,14 @@ void main() {
         await _openReviewSession(tester, jmdictPath: jmdictPath, size: size);
         await _answerCurrentCard(tester, ReviewRating.good);
         expect(find.byKey(ReviewKeys.done), findsOneWidget);
+        if (size == _desktop) {
+          _expectFadePage(tester);
+          await _iosEdgeSwipe(tester, size: size);
+          expect(find.byKey(ReviewKeys.leaveDialog), findsNothing);
+          expect(find.byType(ReviewPage), findsOneWidget);
+          expect(_path(tester), '/review');
+          return;
+        }
         expect(GoRouter.of(_routerContext(tester)).canPop(), isTrue);
         _expectCupertinoPage(tester);
 
@@ -451,6 +483,15 @@ void _expectOpaqueFill(WidgetTester tester, Finder page) {
   );
   expect(fill.color, AppColors.bg);
   expect(fill.color.a, 1.0);
+}
+
+void _expectFadePage(WidgetTester tester) {
+  final route = ModalRoute.of(_routerContext(tester));
+  expect(
+    route is CupertinoRouteTransitionMixin,
+    isFalse,
+    reason: 'desktop fade has no iOS edge swipe',
+  );
 }
 
 void _expectCupertinoPage(WidgetTester tester) {
