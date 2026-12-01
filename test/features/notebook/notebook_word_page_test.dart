@@ -131,6 +131,10 @@ void main() {
       final pageText = tester.getRect(find.text('Ver página'));
       final jishoText = tester.getRect(find.text('Ver no Jisho'));
       expect(pageText.center.dy, jishoText.center.dy);
+      expect(
+        pageText.left,
+        tester.getRect(find.byKey(NotebookWordKeys.lemma)).left,
+      );
 
       expect(find.byKey(NotebookWordKeys.learn), findsOneWidget);
       expect(find.byKey(NotebookWordKeys.known), findsOneWidget);

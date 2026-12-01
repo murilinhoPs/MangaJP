@@ -39,7 +39,11 @@ class JishoLink extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => TextButton(
-    style: TextButton.styleFrom(foregroundColor: context.tokens.text2),
+    style: TextButton.styleFrom(
+      foregroundColor: context.tokens.text2,
+      padding: EdgeInsets.zero,
+      minimumSize: const Size(0, 48),
+    ),
     onPressed: () async {
       var opened = false;
       try {

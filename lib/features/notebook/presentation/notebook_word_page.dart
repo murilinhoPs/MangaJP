@@ -268,6 +268,8 @@ class _NotebookWordBody extends ConsumerWidget {
                             key: NotebookWordKeys.pageLink,
                             style: TextButton.styleFrom(
                               foregroundColor: tokens.text2,
+                              padding: EdgeInsets.zero,
+                              minimumSize: const Size(0, 48),
                             ),
                             onPressed: () =>
                                 PageDetailRoute(id: pageId).push<void>(context),
