@@ -51,7 +51,7 @@ Estado: **proposto** — Etapas 1 e 2 ainda não estão na `main`. Segmentador: 
 - **AC-seg-pending:** com a inicialização atrasada, o toque responde pelo fallback; quando fica `ready`, os chips passam a usar termos sem reabrir a tela.
 - **AC-seg-estado:** depois de Salvar ou Conhecido, o chip mostra o estado novo sem o texto do crop mudar.
 - **AC-rank-uk:** `こと` gramatical abre **事** primeiro; `琴` escrito com kanji continua abrindo 琴.
-- **AC-rank-leitura:** em termo sem flexão, a entrada com a mesma leitura do MeCab vem primeiro, comparando katakana como hiragana; em termo flexionado, nome mesclado ou termo composto, a leitura não altera a ordem.
+- **AC-rank-leitura:** em termo sem flexão, a mesma leitura do MeCab (katakana comparado como hiragana) só desempata depois de `uk`/forma exata, na ordem do Ranking; em termo flexionado, nome mesclado ou termo composto, a leitura não altera a ordem.
 - **AC-seg-fallback:** sem o dicionário do MeCab, o lookup antigo responde e os chips continuam, sem crash.
 - **AC-seg-offline:** nenhuma chamada de rede no lookup nem na segmentação.
 - **AC-seg-perf:** p95 do toque < 100 ms com dicionário local; primeira inicialização não bloqueia a tela.
