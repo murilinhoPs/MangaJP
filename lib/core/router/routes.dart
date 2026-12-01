@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:manga_jp/core/shell/shell_layout.dart';
 
 import '../../features/capture/domain/incoming_image.dart';
 import '../../features/capture/presentation/capture_page.dart';
@@ -113,17 +112,12 @@ class PageDetailRoute extends GoRouteData with $PageDetailRoute {
 
   @override
   Page<void> buildPage(BuildContext context, GoRouterState state) {
-    return ShellLayout.isWide(context)
-        ? fadePage(
-            context,
-            key: state.pageKey,
-            child: PageDetailPage(pageId: id),
-          )
-        : opaqueCupertinoPage(
-            context,
-            key: state.pageKey,
-            child: PageDetailPage(pageId: id),
-          );
+    // Wide still slides. A fade here drops the iOS edge swipe the tests lock.
+    return opaqueCupertinoPage(
+      context,
+      key: state.pageKey,
+      child: PageDetailPage(pageId: id),
+    );
   }
 }
 
@@ -134,14 +128,13 @@ class ReviewRoute extends GoRouteData with $ReviewRoute {
   Page<void> buildPage(BuildContext context, GoRouterState state) {
     final guard = ProviderScope.containerOf(context)
         .read(reviewExitGuardProvider);
-    return ShellLayout.isWide(context)
-        ? fadePage(context, key: state.pageKey, child: const ReviewPage())
-        : opaqueCupertinoPage(
-            context,
-            key: state.pageKey,
-            restorer: guard.popRestorer,
-            child: const ReviewPage(),
-          );
+    return opaqueCupertinoPage(
+      context,
+      key: state.pageKey,
+      allowPopGestureWhenBlocked: true,
+      restorer: guard.popRestorer,
+      child: const ReviewPage(),
+    );
   }
 
   @override
