@@ -29,12 +29,12 @@ Estado: **proposto** — Etapas 1 e 2 ainda não estão na `main`. Segmentador: 
 - **Composição de predicados (Etapa 1):** a partir de um 動詞 ou 形容詞 `自立`, o termo absorve os tokens contíguos seguintes que sejam 助動詞, 動詞 `非自立` ou `接尾`, 形容詞 `非自立` ou `接尾`, ou 助詞 `接続助詞` `て`/`で`/`ば`/`ちゃ`/`じゃ`. Para no primeiro token fora dessa lista. Superfície = trecho inteiro (`食べてる`, `いいます`); lema = `基本形` do token principal (`食べる`, `いう`).
 - **Substantivo + する (Etapa 1):** 名詞 `サ変接続` seguido de token com `基本形` = `する` (comparar o `基本形`, não a superfície) absorve esse token e as terminações dele, conforme a regra de composição acima, em um termo só (`勉強している`, `勉強した`, `お願いします`). Lema e POS do termo vêm do substantivo.
 - **Chips:** só termo de conteúdo, pelo token principal — 名詞, 動詞, 形容詞, 形容動詞, 副詞, 接続詞, 連体詞, 感動詞. Fora: 助詞, 助動詞, 記号, 接尾, 非自立 que não tenham sido absorvidos nem mesclados. O chip mostra a superfície do termo; o lookup usa o lema (`基本形`) em verbo e adjetivo, e a superfície em substantivo (em substantivo + する, só a do substantivo). Sem pedaço de palavra: os limites são os dos termos.
-- **Nome próprio (Etapa 1):** sequência de ≥ 2 名詞 (sem 接尾; `非自立` conta, como o `こと` de `ことゆき`) seguida de `って`/`っていう`/`と`/`や` ou de `さん`/`ちゃん`/`くん`/`君`/`様` vira **um** termo com a superfície inteira (`ことゆき`). A mescla acontece antes do filtro de chips. Sem acerto no JMdict → fluxo de entrada custom.
+- **Nome próprio (Etapa 1):** sequência de ≥ 2 名詞 (sem 接尾; `非自立` conta, como o `こと` de `ことゆき`) seguida de `って`/`っていう` ou de `さん`/`ちゃん`/`くん`/`君`/`様` vira **um** termo com a superfície inteira (`ことゆき`). `と` e `や` não disparam a mescla, porque também ligam substantivos comuns. A mescla acontece antes do filtro de chips. Sem acerto no JMdict → fluxo de entrada custom.
 - **Nomes desconhecidos (Etapa 1):** só a regra de vizinho acima; sem tabela JMnedict. Reavaliar se a regra falhar em casos reais.
 - **Interjeições:** 感動詞 entra nos chips. Expressão que o IPADIC trata como um token só (`そうですね`) aparece inteira, sem divisão.
-- **Toque:** qualquer ponto em `[start, end)` abre o termo, inclusive nas terminações (`てる` em `食べてる` abre 食べる) e no nome mesclado. 助詞/助動詞 fora de um termo composto anda para o termo de conteúdo à esquerda; sem termo à esquerda, longest match naquele toque. O #137 passa a usar o termo, não o longest-prefix.
+- **Toque:** qualquer ponto em `[start, end)` abre o termo, inclusive nas terminações (`てる` em `食べてる` abre 食べる) e no nome mesclado. 助詞/助動詞 fora de um termo composto, e o `ん` 名詞 `非自立` que não foi mesclado, andam para o termo de conteúdo à esquerda; sem termo à esquerda, longest match naquele toque. O #137 passa a usar o termo, não o longest-prefix.
 - **Contrações (Etapa 1):** MeCab separa o verbo da terminação e dá o lema; a composição acima junta os dois: `食べてる`→食べる, `行っちゃう`→行く, `しなきゃ`→する. O deinflect Yomitan continua como segunda tentativa para token desconhecido.
-- **Ranking (Etapa 2):** define a ordem das entradas e, portanto, o default. Superfície só kana → entradas com `uk` (`misc`) antes, resolve `こと`→**事** e não 琴; superfície com kanji → forma exata; depois POS do termo × `sense_pos` e pistas do vizinho (助詞/助動詞 depois, nome mesclado); `priority` desempata. As outras entradas continuam listadas na sheet.
+- **Ranking (Etapa 2):** define a ordem das entradas e, portanto, o default. Superfície só kana → entradas com `uk` (`misc`) antes, resolve `こと`→**事** e não 琴; superfície com kanji → forma exata; depois, em termo sem flexão (superfície = `基本形`), a entrada com a mesma leitura do MeCab (katakana comparado como hiragana; em nome mesclado ou termo composto a leitura é ignorada); depois POS do termo × `sense_pos` e pistas do vizinho (助詞/助動詞 depois, nome mesclado); `priority` desempata. As outras entradas continuam listadas na sheet.
 - **Cache (Etapa 1, cobre a [#141](https://github.com/murilinhoPs/MangaJP/issues/141)):** guarda por texto de crop só a análise e o lookup (tokens, termos, offsets, lema, entradas candidatas); invalida quando o texto muda. O estado do Caderno (salvo, aprendendo, conhecido, ignorado) não entra no cache: é reaplicado ao mostrar os chips. Resultado do fallback não é guardado.
 - **Latência:** segmentar balão de 60 caracteres ≤ 5 ms com o segmentador quente. NF3 (p95 < 100 ms) conta o toque inteiro.
 
@@ -46,6 +46,7 @@ Estado: **proposto** — Etapas 1 e 2 ainda não estão na `main`. Segmentador: 
 - **AC-seg-frase:** `ぼ、ぼくは、ことゆきっていいます！` não gera `きってい`; separa `ことゆき` (nome), `って` e `いいます`.
 - **AC-seg-chips:** chips sem partícula, sem pedaço de palavra, na ordem da frase; cada chip abre a entrada da forma de dicionário.
 - **AC-seg-contracao:** `食べてる`→食べる, `行っちゃう`→行く, `しなきゃ`→する, cada um em um chip com a superfície inteira; tocar na terminação abre o mesmo termo.
+- **AC-seg-nda:** `狐に噛まれたんだ` mostra os chips `狐` e `噛まれた` (→噛む); `ん` e `だ` não viram chip, e tocar neles abre 噛む.
 - **AC-seg-composto:** `見てください`→見る e `勉強している`→勉強, um chip cada.
 - **AC-seg-pending:** com a inicialização atrasada, o toque responde pelo fallback; quando fica `ready`, os chips passam a usar termos sem reabrir a tela.
 - **AC-seg-estado:** depois de Salvar ou Conhecido, o chip mostra o estado novo sem o texto do crop mudar.
@@ -55,4 +56,4 @@ Estado: **proposto** — Etapas 1 e 2 ainda não estão na `main`. Segmentador: 
 - **AC-seg-perf:** p95 do toque < 100 ms com dicionário local; primeira inicialização não bloqueia a tela.
 
 > Pendente: copy e campos da UI «criar custom» além de `user_note` obrigatório.
-> Pendente: regra exata da preferência de reading quando há kana no OCR.
+> Pendente: regra exata da preferência de reading quando há kana no OCR, fora do caso coberto pelo ranking da Etapa 2.
