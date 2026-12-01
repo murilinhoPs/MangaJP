@@ -10,6 +10,7 @@ import '../../dictionary/presentation/kanji_tappable_lemma.dart';
 import '../../flashcards/data/flashcards_repository.dart';
 import '../../words/data/words_repository.dart';
 import '../../words/domain/word_state.dart';
+import 'jisho_link.dart';
 import 'notebook_controller.dart';
 import 'notebook_labels.dart';
 import 'notebook_page.dart';
@@ -250,17 +251,37 @@ class _NotebookWordBody extends ConsumerWidget {
                   ),
                 ),
               ],
-              if (pageId != null && pageId.isNotEmpty)
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton(
-                    key: NotebookWordKeys.pageLink,
-                    style: TextButton.styleFrom(foregroundColor: tokens.text2),
-                    onPressed: () =>
-                        PageDetailRoute(id: pageId).push<void>(context),
-                    child: const Text(NotebookLabels.verPagina),
-                  ),
-                ),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final maxLinkWidth =
+                      MediaQuery.textScalerOf(context).scale(1) < 2
+                      ? (constraints.maxWidth - 8) / 2
+                      : constraints.maxWidth;
+                  return Wrap(
+                    spacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      if (pageId != null && pageId.isNotEmpty)
+                        ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: maxLinkWidth),
+                          child: TextButton(
+                            key: NotebookWordKeys.pageLink,
+                            style: TextButton.styleFrom(
+                              foregroundColor: tokens.text2,
+                            ),
+                            onPressed: () =>
+                                PageDetailRoute(id: pageId).push<void>(context),
+                            child: const Text(NotebookLabels.verPagina),
+                          ),
+                        ),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: maxLinkWidth),
+                        child: JishoLink(term: detail.lemma),
+                      ),
+                    ],
+                  );
+                },
+              ),
               const SizedBox(height: 16),
               if (detail.state != WordState.learning) ...[
                 FilledButton(
@@ -303,18 +324,45 @@ class _NotebookWordBody extends ConsumerWidget {
                 child: const Text(NotebookLabels.ignorar),
               ),
               const SizedBox(height: 16),
-              TextButton(
-                key: NotebookWordKeys.deleteCard,
-                style: _dangerTextButtonStyle(tokens),
-                onPressed: () => _confirmDeleteCard(context, ref),
-                child: const Text(NotebookLabels.removerCard),
-              ),
-              const SizedBox(height: 8),
-              TextButton(
-                key: NotebookWordKeys.removeFromNotebook,
-                style: _dangerTextButtonStyle(tokens),
-                onPressed: () => _confirmRemoveFromNotebook(context, ref),
-                child: const Text(NotebookLabels.removerDoCaderno),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final scale = MediaQuery.textScalerOf(context).scale(1);
+                  final maxButtonWidth = scale < 2
+                      ? (constraints.maxWidth - 8) / 2
+                      : constraints.maxWidth;
+                  return Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: maxButtonWidth),
+                        child: TextButton(
+                          key: NotebookWordKeys.deleteCard,
+                          style: _dangerTextButtonStyle(tokens),
+                          onPressed: () => _confirmDeleteCard(context, ref),
+                          child: const Text(
+                            NotebookLabels.removerCard,
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: maxButtonWidth),
+                        child: TextButton(
+                          key: NotebookWordKeys.removeFromNotebook,
+                          style: _dangerTextButtonStyle(tokens),
+                          onPressed: () =>
+                              _confirmRemoveFromNotebook(context, ref),
+                          child: const Text(
+                            NotebookLabels.removerDoCaderno,
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             ],
           ),
@@ -454,7 +502,11 @@ List<Widget> _dangerDialogActions(
 }
 
 ButtonStyle _dangerTextButtonStyle(MangaJpTokens tokens) {
-  return TextButton.styleFrom(foregroundColor: tokens.danger).copyWith(
+  return TextButton.styleFrom(
+    foregroundColor: tokens.danger,
+    padding: const EdgeInsets.symmetric(horizontal: 8),
+    minimumSize: const Size(44, 44),
+  ).copyWith(
     overlayColor: WidgetStateProperty.resolveWith((states) {
       if (states.contains(WidgetState.hovered) ||
           states.contains(WidgetState.pressed) ||

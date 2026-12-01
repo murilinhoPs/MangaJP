@@ -58,15 +58,17 @@ class _NavCard extends StatelessWidget {
         key: ShellKeys.navCard(destination.id),
         onTap: destination.go == null ? null : () => destination.go!(context),
         borderRadius: BorderRadius.circular(AppRadius.dockAcaoBusca),
-        child: SizedBox(
-          height: AppTargets.navCards,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AppTargets.navCards),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(destination.icon, size: AppIcons.sizeMax, color: ink),
               const SizedBox(height: 4),
               Text(
                 destination.label,
+                textAlign: TextAlign.center,
                 style: AppTypeScale.metadados11.copyWith(
                   color: ink,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.w500,

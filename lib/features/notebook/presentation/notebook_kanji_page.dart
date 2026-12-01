@@ -7,6 +7,7 @@ import '../../../core/shell/shell_nav.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/notebook_repository.dart';
 import '../domain/notebook_kanji.dart';
+import 'jisho_link.dart';
 import 'notebook_controller.dart';
 import 'notebook_labels.dart';
 import 'notebook_page.dart';
@@ -230,6 +231,10 @@ class _NotebookKanjiBody extends ConsumerWidget {
                   style: AppTypeScale.ui14.copyWith(color: tokens.text3),
                 ),
               ],
+              Align(
+                alignment: Alignment.centerLeft,
+                child: JishoLink(term: view.literal, kanji: true),
+              ),
               if (view.notebookWords.isNotEmpty) ...[
                 const SizedBox(height: 24),
                 const _Label(NotebookLabels.kanjiWords),

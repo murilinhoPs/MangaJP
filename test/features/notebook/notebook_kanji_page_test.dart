@@ -138,6 +138,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(NotebookKanjiPage), findsOneWidget);
         expect(find.byKey(NotebookKanjiKeys.noDict), findsOneWidget);
+        expect(find.text('Ver no Jisho'), findsOneWidget);
         expect(
           tester.widget<Text>(find.byKey(NotebookKanjiKeys.noDict)).data,
           NotebookLabels.kanjiNoDict,
