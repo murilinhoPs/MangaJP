@@ -53,8 +53,6 @@ jobs:
             os: ubuntu-latest
           - platform: ios
             os: macos-latest
-          - platform: macos
-            os: macos-latest
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -77,8 +75,28 @@ jobs:
         run: flutter build linux --debug
       - if: matrix.platform == 'ios'
         run: flutter build ios --simulator --debug --no-codesign
-      - if: matrix.platform == 'macos'
-        run: flutter build macos --debug
+
+  # Starts after the short entitlements job so at most two macOS runners
+  # are requested at once. A third concurrent job was dropped by GitHub.
+  mecab-macos-build:
+    name: MeCab build (macos)
+    needs: macos-entitlements
+    if: ${{ !cancelled() }}
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+          cache: true
+      - uses: actions/cache@v4
+        with:
+          path: assets/dict/ipadic.zip
+          key: ipadic-d2.0.0-bdc75127
+      - run: test -f assets/dict/ipadic.zip || bash tools/fetch_ipadic.sh
+      - run: flutter pub get
+      - run: flutter build macos --debug
 
   macos-entitlements:
     name: macOS entitlements
