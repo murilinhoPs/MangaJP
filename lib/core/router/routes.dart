@@ -139,6 +139,7 @@ class ReviewRoute extends GoRouteData with $ReviewRoute {
         : opaqueCupertinoPage(
             context,
             key: state.pageKey,
+            allowPopGestureWhenBlocked: true,
             restorer: guard.popRestorer,
             child: const ReviewPage(),
           );

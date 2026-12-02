@@ -1079,7 +1079,7 @@ void main() {
     expect(find.text(PageLabels.toquePalavra), findsOneWidget);
   });
 
-  testWidgets('desktop command bar is meta · Editar · + (AppBar has back)', (
+  testWidgets('desktop command bar is meta · Editar · + (no AppBar back)', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1280, 800);
@@ -1097,7 +1097,7 @@ void main() {
 
     expect(find.byKey(ShellKeys.taskDock), findsNothing);
     expect(find.byKey(ShellKeys.commandBar), findsOneWidget);
-    expect(find.byKey(PageDetailKeys.back), findsOneWidget);
+    expect(find.byKey(PageDetailKeys.back), findsNothing);
     expect(find.byKey(ShellKeys.command('back')), findsNothing);
     expect(find.byKey(ShellKeys.dockMeta), findsOneWidget);
     expect(find.byKey(ShellKeys.command('edit')), findsOneWidget);

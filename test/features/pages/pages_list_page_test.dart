@@ -182,7 +182,12 @@ void main() {
             expect(find.byKey(PageDetailKeys.image), findsOneWidget);
             expect(find.byKey(PageDetailKeys.overlay), findsOneWidget);
 
-            await tester.tap(find.byKey(PageDetailKeys.back));
+            if (wide) {
+              expect(find.byKey(PageDetailKeys.back), findsNothing);
+              await tester.binding.handlePopRoute();
+            } else {
+              await tester.tap(find.byKey(PageDetailKeys.back));
+            }
             await tester.pumpAndSettle();
 
             expect(find.byType(PagesListPage), findsOneWidget);
