@@ -1,0 +1,4 @@
+head: e21a6d4148f9e98da6f5e2ce2cedf246c9af6f3f
+
+android/abertura.png 390x844 sha256:ca473c4c1d05c7b7e3f1ed20e22931402fbef712ac15386ea6f8d93f74307edd
+android/sentido.png 390x844 sha256:36e5f984746375ff4737fd1d18b95d9c973320e8beffce0e4cb8e2fe46aa95b0
