@@ -7,6 +7,7 @@ import '../../../core/shell/kbd_chip.dart';
 import '../../../core/shell/shell_layout.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../pages/domain/page_labels.dart';
+import '../../pages/presentation/clickable_phrase.dart';
 import '../../pages/presentation/ocr_char_index.dart';
 import '../../words/domain/word_state.dart';
 import 'kanji_tappable_lemma.dart';
@@ -672,7 +673,7 @@ class _PhraseHeaderState extends State<_PhraseHeader> {
     if (widget.onTapCharacter == null) {
       return text;
     }
-    return GestureDetector(onTapDown: _onTapDown, child: text);
+    return ClickablePhrase(onTapDown: _onTapDown, child: text);
   }
 }
 
