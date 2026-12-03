@@ -21,7 +21,7 @@ Do tap na forma da página até lemma + gloss, offline, com deinflexão e homóg
 
 ## Segmentação (F34 Should, [#142](https://github.com/murilinhoPs/MangaJP/issues/142))
 
-Estado: **proposto** — Etapas 1 e 2 ainda não estão na `main`. Segmentador: [ADR-0006](../adr/0006-segmentador-mecab.md) (MeCab + IPADIC via `mecab_for_dart`), offline.
+Estado: Etapa 1 na `main` (#158). Etapa 2 é o ranking abaixo; sem MeCab, o fallback continua na prioridade do JMdict. Segmentador: [ADR-0006](../adr/0006-segmentador-mecab.md) (MeCab + IPADIC via `mecab_for_dart`), offline.
 
 - **Tokens:** cada frase do balão vira tokens brutos com superfície, offsets no texto original, POS (com subcategoria), `基本形` e leitura, num isolate próprio. Os offsets são calculados casando cada superfície em ordem no texto (o MeCab não os devolve).
 - **Estado do segmentador:** inicializa uma vez, fora da UI thread, e está `pending`, `ready` ou `failed`. Toque com `pending` espera no máximo 1 s; se não ficar `ready`, usa o longest match atual naquele toque. Enquanto `pending`, toques e chips usam o fallback. Sucesso → `ready`, e os chips são recalculados. Erro → `failed`: longest match até o app reiniciar. Sem crash.

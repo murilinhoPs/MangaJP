@@ -188,6 +188,7 @@ class JmdictService {
     int? priority,
   }) {
     final data = jsonDecode(dataJson) as Map<String, dynamic>;
+    final senses = data['senses'];
     final kanji = _formTexts(data['kanji']);
     final kana = _formTexts(data['kana']);
     final lemma = kanji.isNotEmpty ? kanji.first : kana.first;
@@ -196,8 +197,12 @@ class JmdictService {
       seq: seq,
       lemma: lemma,
       reading: reading,
-      glosses: _glosses(data['senses']),
+      glosses: _glosses(senses),
       priority: priority,
+      kanjiForms: kanji,
+      readings: kana,
+      sensePos: _senseTags(senses, 'pos'),
+      usuallyKana: _senseHas(senses, 'misc', 'uk'),
     );
   }
 
@@ -209,6 +214,31 @@ class JmdictService {
       for (final item in raw)
         if (item is Map && item['text'] is String) item['text'] as String,
     ];
+  }
+
+  static List<String> _senseTags(Object? raw, String key) {
+    if (raw is! List) return const [];
+    final tags = <String>{};
+    for (final sense in raw) {
+      if (sense is! Map) continue;
+      final values = sense[key];
+      if (values is! List) continue;
+      for (final value in values) {
+        if (value is String && value.isNotEmpty) tags.add(value);
+      }
+    }
+    final list = tags.toList()..sort();
+    return list;
+  }
+
+  static bool _senseHas(Object? raw, String key, String tag) {
+    if (raw is! List) return false;
+    for (final sense in raw) {
+      if (sense is! Map) continue;
+      final values = sense[key];
+      if (values is List && values.contains(tag)) return true;
+    }
+    return false;
   }
 
   static List<String> _glosses(Object? raw) {

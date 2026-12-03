@@ -26,12 +26,27 @@ class MorphTerm {
     required this.end,
     required this.lookup,
     required this.pos,
+    this.reading = '',
+    this.mergedName = false,
+    this.compound = false,
   });
   final String surface;
   final int start;
   final int end;
   final String lookup;
   final String pos;
+
+  /// Head-token MeCab reading. Empty when MeCab reports `*`.
+  final String reading;
+
+  /// Several nouns joined before a name marker (`ことゆき`).
+  final bool mergedName;
+
+  /// Noun plus する, including its endings (`勉強している`).
+  final bool compound;
+
+  /// Reading may reorder homographs only for a plain, uninflected term.
+  bool get applyReading => !mergedName && !compound && surface == lookup;
 }
 
 /// Builds terms without changing the original text or its UTF-16 offsets.
@@ -70,12 +85,14 @@ List<MorphTerm> buildMorphTerms(String text, List<MorphToken> tokens) {
     var lookup = name
         ? text.substring(first.start, tokens[last].end)
         : first.surface;
+    var compound = false;
     if (!name &&
         first.pos == '名詞' &&
         first.subtype == 'サ変接続' &&
         last + 1 < tokens.length &&
         contiguous(tokens[last], tokens[last + 1]) &&
         tokens[last + 1].base == 'する') {
+      compound = true;
       last++;
       while (last + 1 < tokens.length &&
           contiguous(tokens[last], tokens[last + 1]) &&
@@ -96,6 +113,7 @@ List<MorphTerm> buildMorphTerms(String text, List<MorphToken> tokens) {
     }
     if (content.contains(first.pos) &&
         (name || (first.subtype != '非自立' && first.subtype != '接尾'))) {
+      final reading = first.reading == '*' ? '' : first.reading;
       terms.add(
         MorphTerm(
           surface: text.substring(first.start, tokens[last].end),
@@ -103,6 +121,9 @@ List<MorphTerm> buildMorphTerms(String text, List<MorphToken> tokens) {
           end: tokens[last].end,
           lookup: lookup,
           pos: first.pos,
+          reading: reading,
+          mergedName: name,
+          compound: compound,
         ),
       );
     }

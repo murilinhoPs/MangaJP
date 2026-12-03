@@ -40,6 +40,10 @@ void main() {
     final terms = buildMorphTerms(text, raw);
     expect(terms.map((e) => e.surface), ['ぼ', 'ぼく', 'ことゆき', 'いいます']);
     expect(terms.last.lookup, 'いう');
+    final name = terms.firstWhere((term) => term.surface == 'ことゆき');
+    expect(name.mergedName, isTrue);
+    expect(name.applyReading, isFalse);
+    expect(terms.last.applyReading, isFalse);
     expect(termAt(terms, raw, text.indexOf('ます'))?.surface, 'いいます');
     expect(termAt(terms, raw, text.indexOf('って'))?.surface, 'ことゆき');
   });
@@ -78,6 +82,9 @@ void main() {
       final terms = buildMorphTerms(text, raw);
       expect(terms.map((e) => e.surface), ['勉強している', '猫', '犬']);
       expect(terms.first.lookup, '勉強');
+      expect(terms.first.compound, isTrue);
+      expect(terms.first.applyReading, isFalse);
+      expect(terms[1].applyReading, isTrue);
       expect(termAt(terms, raw, text.indexOf('いる'))?.lookup, '勉強');
     },
   );

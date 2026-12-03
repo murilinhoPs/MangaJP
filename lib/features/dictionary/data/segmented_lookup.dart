@@ -1,4 +1,5 @@
 import '../../words/domain/word_state_index.dart';
+import '../domain/context_rank.dart';
 import '../domain/lookup_result.dart';
 import '../domain/morphological_terms.dart';
 import '../domain/phrase_term.dart';
@@ -49,6 +50,12 @@ class SegmentedLookup {
   final _cache = <String, SegmentedAnalysis>{};
   final _pending = <String, Future<SegmentedAnalysis>>{};
 
+  LookupResult? _ranked(MorphTerm term, List<MorphToken> tokens) {
+    final found = dictionary.findTerm(term);
+    if (found == null) return null;
+    return applyContextRank(found, term, tokens);
+  }
+
   Future<SegmentedAnalysis> analyze(String text) {
     final cached = _cache.remove(text);
     if (cached != null) {
@@ -60,7 +67,7 @@ class SegmentedLookup {
         final tokens = await segmenter.parse(text);
         final terms = buildMorphTerms(text, tokens);
         final result = SegmentedAnalysis(tokens, [
-          for (final term in terms) _TermMatch(term, dictionary.findTerm(term)),
+          for (final term in terms) _TermMatch(term, _ranked(term, tokens)),
         ]);
         if (_cache.length >= 100) _cache.remove(_cache.keys.first);
         _cache[text] = result;

@@ -12,7 +12,8 @@ import 'jmdict_service.dart';
 /// Deinflect + local JMdict `forms` / `sense_pos` / `data_json` (M1.3).
 ///
 /// Gloss text is always copied from JMdict `data_json`. Homographs are sorted
-/// by `forms.priority` (highest first); that first entry is the default.
+/// by `forms.priority` (highest first). MeCab terms are reordered afterwards
+/// by context ranking; this fallback order stays the default without MeCab.
 class DictionaryLookup {
   DictionaryLookup(this._jmdict, {this.deinflector = const Deinflector()});
 
