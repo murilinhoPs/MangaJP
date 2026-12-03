@@ -36,6 +36,7 @@ import '../data/reader_overlay_store.dart';
 import '../domain/ocr_overlay_box.dart';
 import '../domain/page_crop.dart';
 import '../domain/page_labels.dart';
+import 'clickable_phrase.dart';
 import 'ocr_char_index.dart';
 import 'ocr_overlay.dart';
 import 'ocr_token_spans.dart';
@@ -1247,7 +1248,7 @@ class _TappableOcrTextState extends State<_TappableOcrText> {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: GestureDetector(
+      child: ClickablePhrase(
         onTapDown: _onTapDown,
         child: Text.rich(
           _span(),

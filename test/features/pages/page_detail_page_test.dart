@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:drift/native.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -1132,6 +1133,58 @@ void main() {
     expect(find.byKey(LookupSheetKeys.empty), findsOneWidget);
     expect(find.byKey(LookupSheetKeys.sheet), findsNothing);
     expect(find.text(PageLabels.toquePalavra), findsOneWidget);
+  });
+
+  testWidgets('desktop cursor is a hand only over the tappable phrase', (
+    tester,
+  ) async {
+    _setSize(tester, const Size(1280, 800));
+    await _openPage(
+      tester,
+      jmdictPath: jmdictPath,
+      pageId: 'page-phrase-cursor',
+      ocrText: '猫を食べた',
+    );
+
+    MouseCursor cursorOf(Key key) {
+      return tester
+          .widget<MouseRegion>(
+            find
+                .ancestor(
+                  of: find.byKey(key),
+                  matching: find.byType(MouseRegion),
+                )
+                .first,
+          )
+          .cursor;
+    }
+
+    final paragraph = tester.renderObject<RenderParagraph>(
+      find.byKey(PageDetailKeys.ocrText),
+    );
+    final glyph = paragraph.getBoxesForSelection(
+      const TextSelection(baseOffset: 0, extentOffset: 1),
+    );
+    expect(glyph, isNotEmpty);
+    final onGlyph = paragraph.localToGlobal(glyph.first.toRect().center);
+    final offGlyph = paragraph.localToGlobal(const Offset(1, 4));
+
+    expect(cursorOf(PageDetailKeys.ocrText), MouseCursor.defer);
+
+    final hover = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await hover.addPointer(location: offGlyph);
+    await hover.moveTo(offGlyph);
+    await tester.pump();
+    expect(cursorOf(PageDetailKeys.ocrText), MouseCursor.defer);
+
+    await hover.moveTo(onGlyph);
+    await tester.pump();
+    expect(cursorOf(PageDetailKeys.ocrText), SystemMouseCursors.click);
+
+    await hover.moveTo(offGlyph);
+    await tester.pump();
+    expect(cursorOf(PageDetailKeys.ocrText), MouseCursor.defer);
+    await hover.removePointer();
   });
 
   testWidgets('desktop tap on a leading colon still opens the first word', (
