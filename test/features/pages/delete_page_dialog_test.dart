@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:manga_jp/core/theme/app_colors.dart';
 import 'package:manga_jp/core/theme/app_theme.dart';
 import 'package:manga_jp/features/pages/domain/page_delete.dart';
 import 'package:manga_jp/features/pages/presentation/delete_page_dialog.dart';

@@ -28,7 +28,7 @@ void main() {
 
   test('v10 words survive v11 with context_sentence null', () async {
     final schema = await verifier.schemaAt(10);
-    addTearDown(schema.rawDatabase.dispose);
+    addTearDown(schema.close);
     final old = v10.DatabaseAtV10(schema.newConnection());
     await old.customStatement(
       'INSERT INTO words (id, seq, lemma, reading, lemma_key, created_at) '
