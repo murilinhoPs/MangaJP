@@ -14,8 +14,9 @@ abstract final class DeletePageKeys {
   static const action = Key('delete-page-action');
 }
 
-/// Three answers: Sim deletes exclusive words, Não keeps them, Cancelar
-/// writes nothing. Sim is filled danger (#FF6A4D).
+/// The page is deleted either way. [DeletePageKeys.sim] also deletes words
+/// that exist only on this page (filled danger). [DeletePageKeys.nao] keeps
+/// the words and stores the balloon sentence. Cancel writes nothing.
 class DeletePageDialog extends StatelessWidget {
   const DeletePageDialog({super.key, required this.exclusiveWordCount});
 
@@ -26,13 +27,11 @@ class DeletePageDialog extends StatelessWidget {
     final tokens = context.tokens;
     return AlertDialog(
       key: DeletePageKeys.dialog,
-      title: const Text(PageLabels.excluirPagina),
+      title: const Text(PageLabels.excluirPaginaTitulo),
       content: Text(
-        '${pageDeleteExclusiveLabel(exclusiveWordCount)}\n\n'
-        'Sim apaga a página e essas palavras, com cards e revisão. '
-        'Palavra que também está em outra página fica.\n\n'
-        'Não apaga a página e guarda a frase do balão na palavra.\n\n'
-        'Cancelar não apaga nada.',
+        '${PageLabels.excluirPaginaCorpo}\n\n'
+        '${pageDeleteExclusiveLabel(exclusiveWordCount)}\n'
+        '${PageLabels.palavraDeOutraPaginaFica}',
         key: DeletePageKeys.count,
       ),
       actions: [
@@ -50,10 +49,15 @@ class DeletePageDialog extends StatelessWidget {
         ),
         TextButton(
           key: DeletePageKeys.nao,
-          style: TextButton.styleFrom(foregroundColor: tokens.danger),
+          style: TextButton.styleFrom(
+            foregroundColor: tokens.text,
+            backgroundColor: Colors.transparent,
+            surfaceTintColor: Colors.transparent,
+            side: BorderSide.none,
+          ),
           onPressed: () =>
               Navigator.of(context).pop(PageDeleteChoice.keepWords),
-          child: const Text(PageLabels.nao),
+          child: const Text(PageLabels.manterPalavras),
         ),
         FilledButton(
           key: DeletePageKeys.sim,
@@ -65,7 +69,7 @@ class DeletePageDialog extends StatelessWidget {
           ),
           onPressed: () =>
               Navigator.of(context).pop(PageDeleteChoice.deleteWords),
-          child: const Text(PageLabels.sim),
+          child: const Text(PageLabels.apagarPalavrasTambem),
         ),
       ],
     );

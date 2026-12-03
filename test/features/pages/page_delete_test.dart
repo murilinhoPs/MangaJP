@@ -49,6 +49,19 @@ void main() {
     expect(await pages.pageById('page-b'), isNotNull);
   });
 
+  test('deleted page leaves the list and the recent Home query', () async {
+    await _page(db, pages, id: 'page-a', cropId: 'crop-a', text: '猫');
+    await _page(db, pages, id: 'page-b', cropId: 'crop-b', text: '町');
+    final afterDelete = pages.watchPageEntries().skip(1).first;
+
+    await pages.deletePage(pageId: 'page-a', deleteExclusiveWords: true);
+
+    expect((await pages.listPages()).map((page) => page.id), ['page-b']);
+    expect((await pages.listRecentPages()).map((page) => page.id), ['page-b']);
+    final rows = await afterDelete.timeout(const Duration(seconds: 2));
+    expect(rows.map((row) => row.id), ['page-b']);
+  });
+
   test('Não copies the balloon and keeps the word', () async {
     await _page(db, pages, id: 'page-a', cropId: 'crop-a', text: '猫を食べた');
     await _word(db, id: 'only-a', seq: 1, cropId: 'crop-a', withCard: true);
