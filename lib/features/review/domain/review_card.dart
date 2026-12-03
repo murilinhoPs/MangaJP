@@ -10,6 +10,7 @@ class ReviewCard {
     required this.reading,
     required this.srs,
     this.userNote,
+    this.contextSentence,
     this.isDrill = false,
   });
 
@@ -22,6 +23,9 @@ class ReviewCard {
 
   /// Custom-entry note from `words.user_note`, if any.
   final String? userNote;
+
+  /// Balloon sentence kept after the source page was deleted (#133).
+  final String? contextSentence;
 
   /// Next answer of this card on the current study-day is drill (`is_drill=1`):
   /// it does not change SRS, and rating buttons hide the interval preview.
@@ -39,6 +43,7 @@ class ReviewCard {
       reading: reading,
       srs: srs,
       userNote: userNote,
+      contextSentence: contextSentence,
       isDrill: true,
     );
   }

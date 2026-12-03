@@ -132,6 +132,7 @@ String sampleJson({
       "lemma": "食べる",
       "reading": "たべる",
       "user_note": "comer",
+      "context_sentence": null,
       "lemma_key": "食べる",
       "created_at": "$kEatCreated"
     }

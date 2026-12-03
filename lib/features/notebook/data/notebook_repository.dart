@@ -21,6 +21,18 @@ class NotebookRepository {
 
   final AppDatabase _db;
 
+  static String? _sentence(String? cropText, String? stored) {
+    final live = cropText?.trim();
+    if (live != null && live.isNotEmpty) {
+      return live;
+    }
+    final kept = stored?.trim();
+    if (kept != null && kept.isNotEmpty) {
+      return kept;
+    }
+    return null;
+  }
+
   /// Lemma / reading / state plus the first crop's sentence and page.
   ///
   /// Does not load a gloss. Callers look up JMdict by [NotebookWordDetail.seq].
@@ -38,7 +50,7 @@ class NotebookRepository {
       reading: word.reading,
       state: WordState.fromDb(stateRow?.state ?? ''),
       userNote: word.userNote,
-      sentence: crop?.ocrText,
+      sentence: _sentence(crop?.ocrText, word.contextSentence),
       pageId: crop?.pageId,
     );
   }

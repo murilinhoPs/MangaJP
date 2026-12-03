@@ -99,7 +99,7 @@ class _BackupSectionState extends ConsumerState<BackupSection> {
         if (kBackupShotConfirm) {
           _showConfirmDialog();
         } else if (kBackupShotRejected) {
-          _snack(BackupLabels.unknownSchema(fileSchema: 11, appSchema: 10));
+          _snack(BackupLabels.unknownSchema(fileSchema: 12, appSchema: 11));
         } else if (kBackupShotOk) {
           _snack(BackupLabels.restoreOk);
         } else if (kBackupShotSkipped) {

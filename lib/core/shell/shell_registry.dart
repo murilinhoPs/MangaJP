@@ -9,6 +9,7 @@ class ShellAction {
     this.shortcut,
     this.icon,
     this.primary = false,
+    this.danger = false,
     this.enabled = true,
   });
 
@@ -18,6 +19,9 @@ class ShellAction {
   final String? shortcut;
   final IconData? icon;
   final bool primary;
+
+  /// Destructive command. Label uses danger, not coral.
+  final bool danger;
   final bool enabled;
 
   /// [onPressed] is omitted from equality: [ShellBinder] rebinds when the
@@ -31,11 +35,13 @@ class ShellAction {
         other.shortcut == shortcut &&
         other.icon == icon &&
         other.primary == primary &&
+        other.danger == danger &&
         other.enabled == enabled;
   }
 
   @override
-  int get hashCode => Object.hash(id, label, shortcut, icon, primary, enabled);
+  int get hashCode =>
+      Object.hash(id, label, shortcut, icon, primary, danger, enabled);
 }
 
 /// Task-screen chrome the current page publishes (dock meta + extra actions).

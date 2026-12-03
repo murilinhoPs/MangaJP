@@ -108,6 +108,7 @@ Map<String, Object?> _documentToJson(BackupDocument doc) {
           'lemma': word.lemma,
           'reading': word.reading,
           'user_note': word.userNote,
+          'context_sentence': word.contextSentence,
           'lemma_key': word.lemmaKey,
           'created_at': _date(word.createdAt),
         },
@@ -182,6 +183,7 @@ BackupWord _wordFromJson(Map<String, Object?> row) {
     lemma: lemma,
     reading: _requiredString(row, 'reading'),
     userNote: _optionalString(row, 'user_note'),
+    contextSentence: _optionalString(row, 'context_sentence'),
     lemmaKey: (lemmaKey == null || lemmaKey.isEmpty)
         ? stripVariationSelectors(lemma)
         : lemmaKey,

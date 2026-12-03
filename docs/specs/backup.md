@@ -28,7 +28,7 @@ Sobre / Fontes (NF8, sem rota nova) fica no mesmo `/settings`: JMdict/EDICT, KAN
 Um arquivo JSON (pretty-print, chaves snake_case). Envelope independente do Drift:
 
 - `format_version` **2** no export corrente. v2 adiciona `crop_words`. O decoder aceita `1..=2`. `format_version` ausente vale **1** (fixtures de schema 8 e backups já exportados).
-- `schema_version` = `AppDatabase.schemaVersion` (hoje **10**). O [#118](https://github.com/murilinhoPs/MangaJP/pull/118) **não** adiciona migração; o schema permanece 10.
+- `schema_version` = `AppDatabase.schemaVersion` (hoje **11**). O schema 11 adiciona `words.context_sentence` (nullable), a frase copiada ao excluir a página sem apagar a palavra (#133). Backup antigo sem a chave restaura com o campo vazio.
 - `exported_at` em UTC ISO-8601.
 
 Tabelas no JSON (arrays; vazios se não houver linhas):
@@ -109,7 +109,7 @@ Fechadas no default implementado (Murilo não decidiu antes do [#118](https://gi
 
 ## Critérios de aceite
 
-- **AC-backup-export:** exportar produz um JSON com `format_version` (2) e `schema_version` (10) e contém Caderno + SRS (`words` / `word_states` / `cards` / `card_srs` / `review_logs`) + `saved_kanji` (vazio se não houver kanji) + `crop_words` (vazio se não houver vínculo). No desktop, sucesso **só** depois de o JSON no disco bater (`desktopBackupMatches`). Linux/Windows: sidecar + rename; falha de escrita **não** conta como sucesso e **preserva** o backup antigo no dest. macOS: in-place no path do picker (`FileMode.write`); falha não conta como sucesso, mas uma reescrita incompleta **trunca** o arquivo e o backup anterior naquele path se perde. (Follow-up [#130](https://github.com/murilinhoPs/MangaJP/pull/130).)
+- **AC-backup-export:** exportar produz um JSON com `format_version` (2) e `schema_version` (11) e contém Caderno + SRS (`words` / `word_states` / `cards` / `card_srs` / `review_logs`, inclusive `words.context_sentence`) + `saved_kanji` (vazio se não houver kanji) + `crop_words` (vazio se não houver vínculo). No desktop, sucesso **só** depois de o JSON no disco bater (`desktopBackupMatches`). Linux/Windows: sidecar + rename; falha de escrita **não** conta como sucesso e **preserva** o backup antigo no dest. macOS: in-place no path do picker (`FileMode.write`); falha não conta como sucesso, mas uma reescrita incompleta **trunca** o arquivo e o backup anterior naquele path se perde. (Follow-up [#130](https://github.com/murilinhoPs/MangaJP/pull/130).)
 - **AC-backup-roundtrip:** restaurar um backup da versão corrente devolve as mesmas palavras, cards/SRS, kanji salvos e `crop_words` cujo crop ainda existe. Restore **substitui** (Q7).
 - **AC-backup-crop-words:** crop inexistente é pulado; o resto restaura. `format_version` 1 sem `crop_words` restaura palavras e nenhum link.
 - **AC-backup-old-schema:** restaurar um backup de schema anterior (ex. schema 8, sem `saved_kanji`) conclui; Caderno + SRS voltam; a aba Kanji fica vazia, sem erro.

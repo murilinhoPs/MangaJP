@@ -72,6 +72,7 @@ class DockIconButton extends StatelessWidget {
     this.tooltip,
     this.enabled = true,
     this.toggled = false,
+    this.danger = false,
   });
 
   final IconData icon;
@@ -79,6 +80,7 @@ class DockIconButton extends StatelessWidget {
   final String? tooltip;
   final bool enabled;
   final bool toggled;
+  final bool danger;
 
   @override
   Widget build(BuildContext context) {
@@ -87,7 +89,11 @@ class DockIconButton extends StatelessWidget {
       color: toggled ? tokens.overlayPrimaria : tokens.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.dockAcaoBusca),
-        side: BorderSide(color: toggled ? tokens.coral : tokens.border),
+        side: BorderSide(
+          color: toggled
+              ? tokens.coral
+              : (danger ? tokens.danger : tokens.border),
+        ),
       ),
       child: InkWell(
         onTap: enabled ? onPressed : null,
@@ -100,7 +106,9 @@ class DockIconButton extends StatelessWidget {
             size: AppIcons.sizeMin,
             color: !enabled
                 ? tokens.text4
-                : (toggled ? tokens.coral : tokens.text2),
+                : (toggled
+                      ? tokens.coral
+                      : (danger ? tokens.danger : tokens.text2)),
           ),
         ),
       ),

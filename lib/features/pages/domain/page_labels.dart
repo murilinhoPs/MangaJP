@@ -24,6 +24,10 @@ abstract final class PageLabels {
   static const overlay = 'Boxes';
   static const overlayOn = 'Esconder boxes';
   static const overlayOff = 'Mostrar boxes';
+  static const excluirPagina = 'Excluir página';
+  static const sim = 'Sim';
+  static const nao = 'Não';
+  static const cancelar = 'Cancelar';
 }
 
 /// Layout numbers from the Deck / brief, not `tokens.json`.

@@ -323,7 +323,12 @@ void main() {
     expect(find.text('食べたよ、相棒'), findsOneWidget);
     expect(find.text('later sentence'), findsNothing);
 
-    _expectNoOutOfScopeControls(tester);
+    expect(find.text('Remover palavra'), findsNothing);
+    expect(find.text('Remove'), findsNothing);
+    expect(find.text('Add card'), findsNothing);
+    expect(find.text('Salvar'), findsNothing);
+    expect(find.byType(DeckPage), findsNothing);
+    expect(find.byIcon(Icons.delete_outline), findsOneWidget);
     final states = await env.db.select(env.db.userWordStates).get();
     expect(states.single.state, WordState.saved.name);
     expect(states.single.updatedAt, env.stateUpdatedAt);

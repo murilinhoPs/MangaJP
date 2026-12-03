@@ -211,6 +211,7 @@ class ReviewRepository {
       reading: word.reading,
       srs: _srsFromRow(srs),
       userNote: word.userNote,
+      contextSentence: word.contextSentence,
       isDrill: isDrill,
     );
   }

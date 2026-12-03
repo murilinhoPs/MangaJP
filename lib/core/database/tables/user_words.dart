@@ -20,6 +20,9 @@ class UserWords extends Table {
   TextColumn get lemma => text()();
   TextColumn get reading => text()();
   TextColumn get userNote => text().nullable()();
+
+  /// Balloon OCR copied when its page is deleted and the word is kept (#133).
+  TextColumn get contextSentence => text().nullable()();
   TextColumn get lemmaKey => text().withDefault(const Constant(''))();
   DateTimeColumn get createdAt => dateTime()();
 

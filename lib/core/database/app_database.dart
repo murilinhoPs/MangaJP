@@ -46,7 +46,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration {
@@ -56,7 +56,7 @@ class AppDatabase extends _$AppDatabase {
         await batch((batch) {
           batch.insertAll(appMeta, [
             AppMetaCompanion.insert(key: 'hello', value: 'MangaJP M0.1'),
-            AppMetaCompanion.insert(key: 'schema_version', value: '10'),
+            AppMetaCompanion.insert(key: 'schema_version', value: '11'),
             AppMetaCompanion.insert(key: 'engine_id', value: 'sm2-jr@1'),
             AppMetaCompanion.insert(key: 'ocr_engine_id', value: 'manga_ocr'),
           ]);
@@ -159,6 +159,15 @@ class AppDatabase extends _$AppDatabase {
             AppMetaCompanion.insert(key: 'schema_version', value: '10'),
             onConflict: DoUpdate(
               (_) => const AppMetaCompanion(value: Value('10')),
+            ),
+          );
+        }
+        if (from < 11 && to >= 11) {
+          await m.addColumn(userWords, userWords.contextSentence);
+          await into(appMeta).insert(
+            AppMetaCompanion.insert(key: 'schema_version', value: '11'),
+            onConflict: DoUpdate(
+              (_) => const AppMetaCompanion(value: Value('11')),
             ),
           );
         }

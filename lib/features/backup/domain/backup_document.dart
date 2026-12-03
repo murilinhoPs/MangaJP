@@ -44,6 +44,7 @@ class BackupWord {
     required this.lemmaKey,
     required this.createdAt,
     this.userNote,
+    this.contextSentence,
   });
 
   final String id;
@@ -51,6 +52,9 @@ class BackupWord {
   final String lemma;
   final String reading;
   final String? userNote;
+
+  /// Balloon sentence copied when the source page was deleted (#133).
+  final String? contextSentence;
   final String lemmaKey;
   final DateTime createdAt;
 }
