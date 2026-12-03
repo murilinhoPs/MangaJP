@@ -31,6 +31,7 @@ TermRankContext ctx({
   String reading = '',
   bool applyReading = false,
   String pos = '名詞',
+  String subtype = '',
   bool mergedName = false,
   bool grammarAfter = false,
 }) {
@@ -39,6 +40,7 @@ TermRankContext ctx({
     mecabReading: reading,
     applyReading: applyReading,
     ipadicPos: pos,
+    ipadicSubtype: subtype,
     mergedName: mergedName,
     grammarAfter: grammarAfter,
   );
@@ -254,5 +256,83 @@ void main() {
       koto,
     ], ctx(surface: '琴', reading: 'キン', applyReading: true, pos: '名詞'));
     expect(ranked.first.reading, 'こと');
+  });
+
+  test('na-adjective stem ranks 大切 and 静か above the noun', () {
+    final important = entry(
+      seq: 1,
+      lemma: '大切',
+      reading: 'たいせつ',
+      pos: const ['adj-na'],
+      priority: 90,
+    );
+    final cut = entry(seq: 2, lemma: '大切り', reading: 'おおぎり');
+    final stem = ctx(surface: '大切', subtype: '形容動詞語幹');
+    expect(rankEntries([cut, important], stem).first.lemma, '大切');
+    expect(
+      rankEntries([important, cut], ctx(surface: '大切')).first.lemma,
+      '大切り',
+    );
+
+    final quiet = entry(
+      seq: 3,
+      lemma: '静か',
+      reading: 'しずか',
+      pos: const ['adj-na'],
+      priority: 90,
+    );
+    final quietNoun = entry(seq: 4, lemma: '静か', reading: 'しずか');
+    expect(
+      rankEntries([
+        quietNoun,
+        quiet,
+      ], ctx(surface: '静か', subtype: '形容動詞語幹')).first.seq,
+      quiet.seq,
+    );
+    expect(
+      rankEntries([quiet, quietNoun], ctx(surface: '静か')).first.seq,
+      quietNoun.seq,
+    );
+
+    const term = MorphTerm(
+      surface: '大切',
+      start: 0,
+      end: 2,
+      lookup: '大切',
+      pos: '名詞',
+      subtype: '形容動詞語幹',
+    );
+    const tokens = [
+      MorphToken(
+        surface: '大切',
+        start: 0,
+        end: 2,
+        pos: '名詞',
+        subtype: '形容動詞語幹',
+        base: '大切',
+      ),
+      MorphToken(
+        surface: 'な',
+        start: 2,
+        end: 3,
+        pos: '助動詞',
+        subtype: '*',
+        base: 'だ',
+      ),
+      MorphToken(
+        surface: '日',
+        start: 3,
+        end: 4,
+        pos: '名詞',
+        subtype: '一般',
+        base: '日',
+      ),
+    ];
+    final ranked = applyContextRank(
+      LookupResult(surface: '大切', entries: [cut, important]),
+      term,
+      tokens,
+    );
+    expect(ranked.selected.lemma, '大切');
   });
 }

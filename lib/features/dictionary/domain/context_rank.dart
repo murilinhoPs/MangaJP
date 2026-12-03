@@ -9,6 +9,7 @@ class TermRankContext {
     required this.mecabReading,
     required this.applyReading,
     required this.ipadicPos,
+    this.ipadicSubtype = '',
     required this.mergedName,
     required this.grammarAfter,
     this.lookup = '',
@@ -21,6 +22,7 @@ class TermRankContext {
       mecabReading: term.reading,
       applyReading: term.applyReading,
       ipadicPos: term.pos,
+      ipadicSubtype: term.subtype,
       mergedName: term.mergedName,
       grammarAfter: tokens.any(
         (token) =>
@@ -37,6 +39,9 @@ class TermRankContext {
   final String mecabReading;
   final bool applyReading;
   final String ipadicPos;
+
+  /// IPADIC subtype. `形容動詞語幹` is a noun token whose JMdict class is `adj-na`.
+  final String ipadicSubtype;
   final bool mergedName;
   final bool grammarAfter;
 
@@ -96,7 +101,13 @@ int _reading(DictEntry entry, TermRankContext context) {
 }
 
 int _pos(DictEntry entry, TermRankContext context) =>
-    posMatches(context.ipadicPos, entry.sensePos) ? 1 : 0;
+    posMatches(
+      context.ipadicPos,
+      entry.sensePos,
+      subtype: context.ipadicSubtype,
+    )
+    ? 1
+    : 0;
 
 int _neighbor(DictEntry entry, TermRankContext context) {
   final name = entry.sensePos.contains('n-pr');
@@ -107,11 +118,22 @@ int _neighbor(DictEntry entry, TermRankContext context) {
 
 int _priority(DictEntry entry, TermRankContext _) => entry.priority ?? -1;
 
-bool posMatches(String ipadicPos, List<String> sensePos) {
+bool posMatches(
+  String ipadicPos,
+  List<String> sensePos, {
+  String subtype = '',
+}) {
   bool hit(bool Function(String pos) test) => sensePos.any(test);
   switch (ipadicPos) {
     case '名詞':
-      return hit((pos) => pos == 'n' || pos.startsWith('n-') || pos == 'pn');
+      final noun = hit(
+        (pos) => pos == 'n' || pos.startsWith('n-') || pos == 'pn',
+      );
+      if (subtype == '形容動詞語幹') {
+        return noun ||
+            hit((pos) => pos == 'adj-na' || pos.startsWith('adj-na'));
+      }
+      return noun;
     case '動詞':
       return hit((pos) => pos.startsWith('v'));
     case '形容詞':

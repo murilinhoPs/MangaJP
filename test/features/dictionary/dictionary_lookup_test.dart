@@ -222,6 +222,36 @@ void main() {
     expect(lookup.findAt(kanji), isNull);
   });
 
+  test('punctuation tap moves to the nearest kana or kanji', () {
+    const leading = '：もうすぐ、大切な日なんだから';
+    expect(lookup.missAt(leading), isNull);
+    expect(lookup.findAt(leading), isNull);
+    expect(japaneseIndexNear(leading, 0), leading.indexOf('も'));
+
+    const trailing = '千鶴屋でも行くか：';
+    expect(
+      japaneseIndexNear(trailing, trailing.length - 1),
+      trailing.lastIndexOf('か'),
+    );
+
+    const middle = '猫、犬';
+    expect(
+      japaneseIndexNear(middle, middle.indexOf('、')),
+      middle.indexOf('犬'),
+    );
+    expect(japaneseIndexNear('猫'), 0);
+    expect(japaneseIndexNear('：、…'), isNull);
+    expect(japaneseIndexNear(''), isNull);
+
+    const prefixed = '：猫を食べた';
+    final atCat = japaneseIndexNear(prefixed, 0)!;
+    expect(lookup.findAt(prefixed), isNull);
+    final hit = lookup.findAt(prefixed, tapIndex: atCat);
+    expect(hit, isNotNull);
+    expect(hit!.selected.lemma, '猫');
+    expect(hit.start, prefixed.indexOf('猫'));
+  });
+
   test('phraseTerms lists complete words and excludes JMdict particles', () {
     final copyPath = '${tmp.path}${Platform.pathSeparator}jmdict_prt.sqlite';
     File(dbPath).copySync(copyPath);

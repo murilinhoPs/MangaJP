@@ -26,6 +26,7 @@ class MorphTerm {
     required this.end,
     required this.lookup,
     required this.pos,
+    this.subtype = '',
     this.reading = '',
     this.mergedName = false,
     this.compound = false,
@@ -35,6 +36,9 @@ class MorphTerm {
   final int end;
   final String lookup;
   final String pos;
+
+  /// IPADIC subtype of the head token, such as `形容動詞語幹`.
+  final String subtype;
 
   /// Head-token MeCab reading. Empty when MeCab reports `*`.
   final String reading;
@@ -121,6 +125,7 @@ List<MorphTerm> buildMorphTerms(String text, List<MorphToken> tokens) {
           end: tokens[last].end,
           lookup: lookup,
           pos: first.pos,
+          subtype: first.subtype,
           reading: reading,
           mergedName: name,
           compound: compound,
@@ -154,6 +159,7 @@ List<MorphTerm> tapTerms(
         end: token.end,
         lookup: token.surface,
         pos: token.pos,
+        subtype: token.subtype,
         reading: token.reading == '*' ? '' : token.reading,
       ),
     );
