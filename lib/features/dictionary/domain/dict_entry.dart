@@ -6,6 +6,10 @@ class DictEntry {
     required this.reading,
     required this.glosses,
     this.priority,
+    this.kanjiForms = const [],
+    this.readings = const [],
+    this.sensePos = const [],
+    this.usuallyKana = false,
   });
 
   final int seq;
@@ -21,6 +25,18 @@ class DictEntry {
 
   /// Best `forms.priority` among matching surfaces (higher = more common).
   final int? priority;
+
+  /// Kanji headwords from `data_json`, in JMdict order.
+  final List<String> kanjiForms;
+
+  /// Kana readings from `data_json`, in JMdict order.
+  final List<String> readings;
+
+  /// Union of sense POS tags (`n`, `v1`, …).
+  final List<String> sensePos;
+
+  /// True when a sense misc tag is `uk` (usually written in kana).
+  final bool usuallyKana;
 
   String get glossText => glosses.join('; ');
 }

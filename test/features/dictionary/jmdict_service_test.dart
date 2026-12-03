@@ -45,6 +45,23 @@ void main() {
     jmdict.close();
   });
 
+  test('entryFromDataJson reads uk, kanji, readings and sense pos', () {
+    const dataJson =
+        '{"kanji":[{"text":"事"}],"kana":[{"text":"こと"}],'
+        '"senses":[{"pos":["n"],"misc":["uk"],"gloss":["thing"]}]}';
+    final entry = JmdictService.entryFromDataJson(
+      seq: 1313580,
+      dataJson: dataJson,
+      priority: 90,
+    );
+    expect(entry.lemma, '事');
+    expect(entry.kanjiForms, ['事']);
+    expect(entry.readings, ['こと']);
+    expect(entry.sensePos, ['n']);
+    expect(entry.usuallyKana, isTrue);
+    expect(entry.glosses, ['thing']);
+  });
+
   test('opens fixture with PRD tables and 食べる sense_pos', () {
     expect(
       jmdict.tableNames(),

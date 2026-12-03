@@ -40,6 +40,10 @@ void main() {
     final terms = buildMorphTerms(text, raw);
     expect(terms.map((e) => e.surface), ['ぼ', 'ぼく', 'ことゆき', 'いいます']);
     expect(terms.last.lookup, 'いう');
+    final name = terms.firstWhere((term) => term.surface == 'ことゆき');
+    expect(name.mergedName, isTrue);
+    expect(name.applyReading, isFalse);
+    expect(terms.last.applyReading, isFalse);
     expect(termAt(terms, raw, text.indexOf('ます'))?.surface, 'いいます');
     expect(termAt(terms, raw, text.indexOf('って'))?.surface, 'ことゆき');
   });
@@ -78,7 +82,26 @@ void main() {
       final terms = buildMorphTerms(text, raw);
       expect(terms.map((e) => e.surface), ['勉強している', '猫', '犬']);
       expect(terms.first.lookup, '勉強');
+      expect(terms.first.compound, isTrue);
+      expect(terms.first.applyReading, isFalse);
+      expect(terms[1].applyReading, isTrue);
       expect(termAt(terms, raw, text.indexOf('いる'))?.lookup, '勉強');
     },
   );
+
+  test('bound こと is a tap and not a chip', () {
+    const text = '行くことがある';
+    final raw = tokens(text, [
+      ['行く', '動詞', '自立', '行く'],
+      ['こと', '名詞', '非自立', 'こと'],
+      ['が', '助詞', '格助詞', 'が'],
+      ['ある', '動詞', '自立', 'ある'],
+    ]);
+    final terms = buildMorphTerms(text, raw);
+    expect(terms.map((term) => term.surface), ['行く', 'ある']);
+    final taps = tapTerms(text, raw, terms);
+    expect(taps.map((term) => term.surface), ['こと']);
+    expect(taps.single.applyReading, isTrue);
+    expect(termAt(terms, raw, text.indexOf('こと')), isNull);
+  });
 }

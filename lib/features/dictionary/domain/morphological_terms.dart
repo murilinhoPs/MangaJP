@@ -26,12 +26,27 @@ class MorphTerm {
     required this.end,
     required this.lookup,
     required this.pos,
+    this.reading = '',
+    this.mergedName = false,
+    this.compound = false,
   });
   final String surface;
   final int start;
   final int end;
   final String lookup;
   final String pos;
+
+  /// Head-token MeCab reading. Empty when MeCab reports `*`.
+  final String reading;
+
+  /// Several nouns joined before a name marker (`ことゆき`).
+  final bool mergedName;
+
+  /// Noun plus する, including its endings (`勉強している`).
+  final bool compound;
+
+  /// Reading may reorder homographs only for a plain, uninflected term.
+  bool get applyReading => !mergedName && !compound && surface == lookup;
 }
 
 /// Builds terms without changing the original text or its UTF-16 offsets.
@@ -70,12 +85,14 @@ List<MorphTerm> buildMorphTerms(String text, List<MorphToken> tokens) {
     var lookup = name
         ? text.substring(first.start, tokens[last].end)
         : first.surface;
+    var compound = false;
     if (!name &&
         first.pos == '名詞' &&
         first.subtype == 'サ変接続' &&
         last + 1 < tokens.length &&
         contiguous(tokens[last], tokens[last + 1]) &&
         tokens[last + 1].base == 'する') {
+      compound = true;
       last++;
       while (last + 1 < tokens.length &&
           contiguous(tokens[last], tokens[last + 1]) &&
@@ -96,6 +113,7 @@ List<MorphTerm> buildMorphTerms(String text, List<MorphToken> tokens) {
     }
     if (content.contains(first.pos) &&
         (name || (first.subtype != '非自立' && first.subtype != '接尾'))) {
+      final reading = first.reading == '*' ? '' : first.reading;
       terms.add(
         MorphTerm(
           surface: text.substring(first.start, tokens[last].end),
@@ -103,12 +121,44 @@ List<MorphTerm> buildMorphTerms(String text, List<MorphToken> tokens) {
           end: tokens[last].end,
           lookup: lookup,
           pos: first.pos,
+          reading: reading,
+          mergedName: name,
+          compound: compound,
         ),
       );
     }
     i = last + 1;
   }
   return terms;
+}
+
+/// Nouns MeCab marks as bound (`こと` in `行くことがある`) are not chips.
+/// A tap still looks them up. Tokens already inside a chip stay out.
+List<MorphTerm> tapTerms(
+  String text,
+  List<MorphToken> tokens,
+  List<MorphTerm> chips,
+) {
+  final taps = <MorphTerm>[];
+  for (final token in tokens) {
+    if (token.pos != '名詞' || token.subtype != '非自立') continue;
+    if (token.surface == 'ん') continue;
+    final covered = chips.any(
+      (term) => token.start >= term.start && token.end <= term.end,
+    );
+    if (covered) continue;
+    taps.add(
+      MorphTerm(
+        surface: text.substring(token.start, token.end),
+        start: token.start,
+        end: token.end,
+        lookup: token.surface,
+        pos: token.pos,
+        reading: token.reading == '*' ? '' : token.reading,
+      ),
+    );
+  }
+  return taps;
 }
 
 /// Resolve taps on grammatical suffixes to the nearest preceding term.
