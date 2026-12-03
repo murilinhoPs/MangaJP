@@ -88,4 +88,20 @@ void main() {
       expect(termAt(terms, raw, text.indexOf('いる'))?.lookup, '勉強');
     },
   );
+
+  test('bound こと is a tap and not a chip', () {
+    const text = '行くことがある';
+    final raw = tokens(text, [
+      ['行く', '動詞', '自立', '行く'],
+      ['こと', '名詞', '非自立', 'こと'],
+      ['が', '助詞', '格助詞', 'が'],
+      ['ある', '動詞', '自立', 'ある'],
+    ]);
+    final terms = buildMorphTerms(text, raw);
+    expect(terms.map((term) => term.surface), ['行く', 'ある']);
+    final taps = tapTerms(text, raw, terms);
+    expect(taps.map((term) => term.surface), ['こと']);
+    expect(taps.single.applyReading, isTrue);
+    expect(termAt(terms, raw, text.indexOf('こと')), isNull);
+  });
 }

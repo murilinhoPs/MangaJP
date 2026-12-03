@@ -13,9 +13,10 @@ class _TermMatch {
 }
 
 class SegmentedAnalysis {
-  const SegmentedAnalysis(this.tokens, this._matches);
+  const SegmentedAnalysis(this.tokens, this._matches, [this._taps = const []]);
   final List<MorphToken> tokens;
   final List<_TermMatch> _matches;
+  final List<_TermMatch> _taps;
 
   List<PhraseTerm> withStates(WordStateIndex states) => [
     for (final match in _matches)
@@ -36,9 +37,16 @@ class SegmentedAnalysis {
       tokens,
       offset,
     );
-    if (term == null) return null;
-    final match = _matches.firstWhere((item) => identical(item.term, term));
-    return (term: term, result: match.result);
+    if (term != null) {
+      final match = _matches.firstWhere((item) => identical(item.term, term));
+      return (term: term, result: match.result);
+    }
+    for (final tap in _taps) {
+      if (offset >= tap.term.start && offset < tap.term.end) {
+        return (term: tap.term, result: tap.result);
+      }
+    }
+    return null;
   }
 }
 
@@ -66,9 +74,12 @@ class SegmentedLookup {
       try {
         final tokens = await segmenter.parse(text);
         final terms = buildMorphTerms(text, tokens);
-        final result = SegmentedAnalysis(tokens, [
-          for (final term in terms) _TermMatch(term, _ranked(term, tokens)),
-        ]);
+        final taps = tapTerms(text, tokens, terms);
+        final result = SegmentedAnalysis(
+          tokens,
+          [for (final term in terms) _TermMatch(term, _ranked(term, tokens))],
+          [for (final term in taps) _TermMatch(term, _ranked(term, tokens))],
+        );
         if (_cache.length >= 100) _cache.remove(_cache.keys.first);
         _cache[text] = result;
         return result;

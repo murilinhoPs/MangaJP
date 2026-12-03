@@ -11,11 +11,13 @@ class TermRankContext {
     required this.ipadicPos,
     required this.mergedName,
     required this.grammarAfter,
+    this.lookup = '',
   });
 
   factory TermRankContext.of(MorphTerm term, List<MorphToken> tokens) {
     return TermRankContext(
       surface: term.surface,
+      lookup: term.lookup,
       mecabReading: term.reading,
       applyReading: term.applyReading,
       ipadicPos: term.pos,
@@ -29,6 +31,9 @@ class TermRankContext {
   }
 
   final String surface;
+
+  /// Dictionary form. Empty means [surface].
+  final String lookup;
   final String mecabReading;
   final bool applyReading;
   final String ipadicPos;
@@ -37,7 +42,7 @@ class TermRankContext {
 
   bool get kanaSurface => !containsKanji(surface) && _isKanaOnly(surface);
 
-  bool get kanjiSurface => containsKanji(surface);
+  String get exactForm => lookup.isEmpty ? surface : lookup;
 }
 
 /// Reorders [result] so the first entry is the context default.
@@ -54,7 +59,11 @@ LookupResult applyContextRank(
   );
 }
 
-/// Higher rank first. [priority] only breaks the ties the rules leave.
+/// Higher rank first.
+///
+/// Part of speech comes first, then priority. `uk`, the exact kanji form and
+/// the MeCab reading only separate entries that already tied on those two,
+/// so a rare usually-kana homograph cannot outrank a common one.
 List<DictEntry> rankEntries(List<DictEntry> entries, TermRankContext context) {
   final copy = [...entries];
   copy.sort((a, b) => _compare(a, b, context));
@@ -62,7 +71,7 @@ List<DictEntry> rankEntries(List<DictEntry> entries, TermRankContext context) {
 }
 
 int _compare(DictEntry a, DictEntry b, TermRankContext context) {
-  for (final key in [_uk, _exact, _reading, _pos, _neighbor, _priority]) {
+  for (final key in [_pos, _neighbor, _priority, _uk, _exact, _reading]) {
     final byKey = key(b, context).compareTo(key(a, context));
     if (byKey != 0) return byKey;
   }
@@ -73,11 +82,9 @@ int _uk(DictEntry entry, TermRankContext context) =>
     context.kanaSurface && entry.usuallyKana ? 1 : 0;
 
 int _exact(DictEntry entry, TermRankContext context) {
-  if (!context.kanjiSurface) return 0;
-  return entry.kanjiForms.contains(context.surface) ||
-          entry.lemma == context.surface
-      ? 1
-      : 0;
+  final form = context.exactForm;
+  if (!containsKanji(form)) return 0;
+  return entry.kanjiForms.contains(form) || entry.lemma == form ? 1 : 0;
 }
 
 int _reading(DictEntry entry, TermRankContext context) {

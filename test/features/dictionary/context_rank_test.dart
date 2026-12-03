@@ -45,7 +45,7 @@ TermRankContext ctx({
 }
 
 void main() {
-  final koto = entry(seq: 1, lemma: '事', reading: 'こと', uk: true, priority: 10);
+  final koto = entry(seq: 1, lemma: '事', reading: 'こと', uk: true, priority: 90);
   final kotoInstrument = entry(seq: 2, lemma: '琴', reading: 'こと', priority: 90);
 
   test('kana こと opens 事 before 琴', () {
@@ -59,14 +59,24 @@ void main() {
     expect(ranked.map((item) => item.lemma), contains('事'));
   });
 
-  test('uninflected reading breaks the tie after uk and exact form', () {
-    final rain = entry(seq: 1, lemma: '雨', reading: 'あめ', priority: 1);
-    final heaven = entry(seq: 2, lemma: '天', reading: 'あま', priority: 100);
+  test('reading only breaks a tie of part of speech and priority', () {
+    final rain = entry(seq: 1, lemma: '雨', reading: 'あめ', priority: 90);
+    final heaven = entry(seq: 2, lemma: '天', reading: 'あま', priority: 90);
     final ranked = rankEntries([
       heaven,
       rain,
     ], ctx(surface: 'あめ', reading: 'アメ', applyReading: true));
     expect(ranked.first.lemma, '雨');
+
+    final common = entry(seq: 3, lemma: '橋', reading: 'はし', priority: 90);
+    final beak = entry(seq: 4, lemma: '嘴', reading: 'はし', uk: true);
+    expect(
+      rankEntries([
+        beak,
+        common,
+      ], ctx(surface: 'はし', reading: 'ハシ', applyReading: true)).first.lemma,
+      '橋',
+    );
   });
 
   test('inflected, merged and compound terms ignore reading', () {
@@ -176,5 +186,73 @@ void main() {
   test('katakana MeCab reading matches hiragana', () {
     expect(toHiragana('コト'), 'こと');
     expect(toHiragana('こと'), 'こと');
+  });
+
+  test(
+    'part of speech keeps the common word ahead of a usually-kana homograph',
+    () {
+      final good = entry(
+        seq: 1,
+        lemma: 'いい',
+        reading: 'いい',
+        pos: const ['adj-i'],
+        priority: 90,
+      );
+      final said = entry(
+        seq: 2,
+        lemma: '謂',
+        reading: 'いい',
+        uk: true,
+        priority: 90,
+      );
+      expect(
+        rankEntries([said, good], ctx(surface: 'いい', pos: '形容詞')).first.lemma,
+        'いい',
+      );
+
+      final goHome = entry(
+        seq: 3,
+        lemma: '帰る',
+        reading: 'かえる',
+        pos: const ['v5r'],
+        priority: 90,
+      );
+      final frog = entry(
+        seq: 4,
+        lemma: '蛙',
+        reading: 'かえる',
+        uk: true,
+        priority: 90,
+      );
+      expect(
+        rankEntries([
+          frog,
+          goHome,
+        ], ctx(surface: 'かえった', pos: '動詞')).first.lemma,
+        '帰る',
+      );
+    },
+  );
+
+  test('MeCab reading does not replace the common kanji reading', () {
+    final koto = entry(
+      seq: 1,
+      lemma: '琴',
+      reading: 'こと',
+      kanji: const ['琴'],
+      priority: 90,
+    );
+    final qin = entry(
+      seq: 2,
+      lemma: '琴',
+      reading: 'きん',
+      kanji: const ['琴'],
+      priority: null,
+    );
+    final ranked = rankEntries([
+      qin,
+      koto,
+    ], ctx(surface: '琴', reading: 'キン', applyReading: true, pos: '名詞'));
+    expect(ranked.first.reading, 'こと');
   });
 }

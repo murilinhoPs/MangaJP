@@ -132,6 +132,35 @@ List<MorphTerm> buildMorphTerms(String text, List<MorphToken> tokens) {
   return terms;
 }
 
+/// Nouns MeCab marks as bound (`こと` in `行くことがある`) are not chips.
+/// A tap still looks them up. Tokens already inside a chip stay out.
+List<MorphTerm> tapTerms(
+  String text,
+  List<MorphToken> tokens,
+  List<MorphTerm> chips,
+) {
+  final taps = <MorphTerm>[];
+  for (final token in tokens) {
+    if (token.pos != '名詞' || token.subtype != '非自立') continue;
+    if (token.surface == 'ん') continue;
+    final covered = chips.any(
+      (term) => token.start >= term.start && token.end <= term.end,
+    );
+    if (covered) continue;
+    taps.add(
+      MorphTerm(
+        surface: text.substring(token.start, token.end),
+        start: token.start,
+        end: token.end,
+        lookup: token.surface,
+        pos: token.pos,
+        reading: token.reading == '*' ? '' : token.reading,
+      ),
+    );
+  }
+  return taps;
+}
+
 /// Resolve taps on grammatical suffixes to the nearest preceding term.
 MorphTerm? termAt(List<MorphTerm> terms, List<MorphToken> tokens, int offset) {
   for (final term in terms) {
