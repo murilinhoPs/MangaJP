@@ -41,7 +41,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
 
       expect(files.lastFileName, 'mangajp-backup.json');
-      expect(files.lastExported, contains('"schema_version": 10'));
+      expect(files.lastExported, contains('"schema_version": 11'));
       expect(files.lastExported, contains('"format_version": 2'));
       expect(files.lastExported, contains('"saved_kanji": []'));
       expect(files.lastExported, contains('"crop_words": []'));
@@ -136,7 +136,7 @@ void main() {
       'restore of unknown schema shows the message and writes nothing at $label',
       (tester) async {
         final files = MemoryBackupFilePort(
-          importJson: sampleJson(schemaVersion: 11),
+          importJson: sampleJson(schemaVersion: 12),
         );
         final env = await _openSettings(tester, files: files, size: size);
         await _seedLocalWord(env.db);
@@ -148,7 +148,7 @@ void main() {
 
         expect(find.byKey(BackupKeys.confirmDialog), findsNothing);
         expect(
-          find.text(BackupLabels.unknownSchema(fileSchema: 11, appSchema: 10)),
+          find.text(BackupLabels.unknownSchema(fileSchema: 12, appSchema: 11)),
           findsOneWidget,
         );
         expect(

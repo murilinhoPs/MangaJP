@@ -42,6 +42,17 @@ class PageImageStore {
       documentsPath: documentsPath,
     );
   }
+
+  /// Deletes the stored page PNG after the database commit.
+  ///
+  /// A missing file is not an error. Other IO failures are ignored so a
+  /// committed delete is not reported as a failure.
+  Future<void> deleteStoredImage(String? storedPath) {
+    return impl.deleteStoredImage(
+      storedPath: storedPath,
+      documentsPath: documentsPath,
+    );
+  }
 }
 
 /// Normalizes a legacy absolute `.../pages/<file>` path to `pages/<file>`.

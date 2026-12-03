@@ -22,7 +22,7 @@ Toda ação explícita grava a palavra no Caderno, com ou sem flashcard. Nada so
 | Deletar card | volta a `saved` | hard delete CASCADE (SRS + logs). Palavra e nota ficam |
 | **Remover do Caderno** | delete `words` (CASCADE) → `unknown` | confirmação dupla se houver card |
 
-Qualquer ação na sheet faz upsert em `words` + ocorrência em `crop_words`. Frase do Caderno = `ocr_text` do recorte da primeira ocorrência.
+Qualquer ação na sheet faz upsert em `words` + ocorrência em `crop_words`. Frase do Caderno = `ocr_text` do recorte da primeira ocorrência. Se a página de origem foi excluída com **Não** (#133), a frase fica em `words.context_sentence` e o detalhe (e a revisão) mostram esse texto quando não há mais recorte.
 
 **Lista (F41):** todas as palavras com `word_state`, mais recentes primeiro (`first_saved_at`). Busca por palavra, leitura e nota. Filtros por estado e por tag. Mostra frase e página de origem. NF11: abrir/buscar/filtrar 5.000 palavras < 100 ms.
 

@@ -43,6 +43,26 @@ Future<String?> resolvePageImagePath({
   return storedPath;
 }
 
+Future<void> deleteStoredImage({
+  required String? storedPath,
+  String? documentsPath,
+}) async {
+  final resolved = await resolvePageImagePath(
+    storedPath: storedPath,
+    documentsPath: documentsPath,
+  );
+  if (resolved == null || resolved.isEmpty) {
+    return;
+  }
+  final file = File(resolved);
+  if (!file.existsSync()) {
+    return;
+  }
+  try {
+    file.deleteSync();
+  } catch (_) {}
+}
+
 bool _isRelativePath(String path) {
   if (path.startsWith('/') || path.startsWith(r'\')) {
     return false;

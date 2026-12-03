@@ -156,6 +156,177 @@ class PagesRepository {
 
   Future<int> countPages() => _db.pagesDao.countPages();
 
+  /// Words whose only page link is [pageId]. Sim deletes this many.
+  Future<int> exclusiveWordCount(String pageId) async {
+    final row = await _db
+        .customSelect(
+          '''
+      SELECT COUNT(*) AS n FROM (
+        SELECT cw.word_id
+        FROM crop_words cw
+        INNER JOIN crops c ON c.id = cw.crop_id
+        WHERE cw.word_id IN (
+          SELECT cw2.word_id
+          FROM crop_words cw2
+          INNER JOIN crops c2 ON c2.id = cw2.crop_id
+          WHERE c2.page_id = ?
+        )
+        GROUP BY cw.word_id
+        HAVING COUNT(DISTINCT c.page_id) = 1
+      )
+      ''',
+          variables: [Variable.withString(pageId)],
+          readsFrom: {_db.cropWords, _db.capturedCrops},
+        )
+        .getSingle();
+    return row.read<int>('n');
+  }
+
+  /// Deletes the page row, its crops, and the links.
+  ///
+  /// [deleteExclusiveWords] true (Sim) also deletes words that exist only on
+  /// this page, with their cards, SRS, and review logs. A word linked to
+  /// another page stays and only loses this page's link.
+  ///
+  /// False (Não) copies each linked crop's OCR into `words.context_sentence`
+  /// when that field is still empty, then keeps the word.
+  ///
+  /// One transaction. Returns the stored image path so the caller can delete
+  /// the PNG after commit. Missing page returns null and writes nothing.
+  Future<String?> deletePage({
+    required String pageId,
+    required bool deleteExclusiveWords,
+  }) {
+    return _db.transaction(() async {
+      final page = await (_db.select(
+        _db.capturedPages,
+      )..where((t) => t.id.equals(pageId))).getSingleOrNull();
+      if (page == null) {
+        return null;
+      }
+      final crops = await _db.pagesDao.cropsForPage(pageId);
+      final cropIds = [for (final crop in crops) crop.id];
+      final links = cropIds.isEmpty
+          ? <CropWord>[]
+          : await (_db.select(
+              _db.cropWords,
+            )..where((t) => t.cropId.isIn(cropIds))).get();
+      final wordIds = {for (final link in links) link.wordId};
+
+      if (!deleteExclusiveWords) {
+        await _copyContextSentences(
+          wordIds: wordIds,
+          crops: crops,
+          links: links,
+        );
+      } else {
+        final exclusive = await _exclusiveWordIds(wordIds, pageId);
+        for (final wordId in exclusive) {
+          await _deleteWordTree(wordId);
+        }
+      }
+
+      if (cropIds.isNotEmpty) {
+        await (_db.delete(
+          _db.cropWords,
+        )..where((t) => t.cropId.isIn(cropIds))).go();
+        await (_db.delete(
+          _db.capturedCrops,
+        )..where((t) => t.id.isIn(cropIds))).go();
+      }
+      await (_db.delete(
+        _db.capturedPages,
+      )..where((t) => t.id.equals(pageId))).go();
+      return page.imagePath;
+    });
+  }
+
+  Future<void> _copyContextSentences({
+    required Set<String> wordIds,
+    required List<CapturedCrop> crops,
+    required List<CropWord> links,
+  }) async {
+    for (final wordId in wordIds) {
+      final word = await _db.wordsDao.wordById(wordId);
+      if (word == null) {
+        continue;
+      }
+      final existing = word.contextSentence?.trim();
+      if (existing != null && existing.isNotEmpty) {
+        continue;
+      }
+      final texts = <String>[];
+      for (final crop in crops) {
+        final linked = links.any(
+          (link) => link.cropId == crop.id && link.wordId == wordId,
+        );
+        if (!linked) {
+          continue;
+        }
+        final text = crop.ocrText.trim();
+        if (text.isEmpty || texts.contains(text)) {
+          continue;
+        }
+        texts.add(text);
+      }
+      if (texts.isEmpty) {
+        continue;
+      }
+      await (_db.update(_db.userWords)..where((t) => t.id.equals(wordId)))
+          .write(UserWordsCompanion(contextSentence: Value(texts.join('\n'))));
+    }
+  }
+
+  Future<Set<String>> _exclusiveWordIds(
+    Set<String> wordIds,
+    String pageId,
+  ) async {
+    if (wordIds.isEmpty) {
+      return const {};
+    }
+    final allLinks = await (_db.select(
+      _db.cropWords,
+    )..where((t) => t.wordId.isIn(wordIds))).get();
+    final cropIds = {for (final link in allLinks) link.cropId};
+    final pageOfCrop = <String, String>{};
+    if (cropIds.isNotEmpty) {
+      final rows = await (_db.select(
+        _db.capturedCrops,
+      )..where((t) => t.id.isIn(cropIds))).get();
+      for (final row in rows) {
+        pageOfCrop[row.id] = row.pageId;
+      }
+    }
+    final pagesOfWord = <String, Set<String>>{};
+    for (final link in allLinks) {
+      final linkedPage = pageOfCrop[link.cropId];
+      if (linkedPage == null) {
+        continue;
+      }
+      (pagesOfWord[link.wordId] ??= {}).add(linkedPage);
+    }
+    return {
+      for (final wordId in wordIds)
+        if ((pagesOfWord[wordId] ?? const {}).length == 1 &&
+            pagesOfWord[wordId]!.contains(pageId))
+          wordId,
+    };
+  }
+
+  Future<void> _deleteWordTree(String wordId) async {
+    final cards = await (_db.select(
+      _db.userCards,
+    )..where((t) => t.wordId.equals(wordId))).get();
+    for (final card in cards) {
+      await _db.cardsDao.deleteLogsFor(card.id);
+      await _db.cardsDao.deleteSrs(card.id);
+      await _db.cardsDao.deleteCard(card.id);
+    }
+    await _db.wordsDao.deleteCropWordsFor(wordId);
+    await _db.wordsDao.deleteState(wordId);
+    await _db.wordsDao.deleteWord(wordId);
+  }
+
   static MangaPage _toPage(CapturedPage row) {
     return MangaPage(
       id: row.id,

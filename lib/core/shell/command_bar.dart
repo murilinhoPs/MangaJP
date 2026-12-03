@@ -99,7 +99,11 @@ class _BarButton extends StatelessWidget {
       color: primary ? tokens.overlayPrimaria : null,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.railBarra),
-        side: BorderSide(color: primary ? tokens.coral : tokens.border),
+        side: BorderSide(
+          color: primary
+              ? tokens.coral
+              : (action.danger ? tokens.danger : tokens.border),
+        ),
       ),
       child: InkWell(
         key: ShellKeys.command(action.id),
@@ -115,7 +119,9 @@ class _BarButton extends StatelessWidget {
                 Text(
                   action.label,
                   style: AppTypeScale.ui13.copyWith(
-                    color: action.enabled ? tokens.text : tokens.text4,
+                    color: !action.enabled
+                        ? tokens.text4
+                        : (action.danger ? tokens.danger : tokens.text),
                   ),
                 ),
                 if (action.shortcut != null) ...[

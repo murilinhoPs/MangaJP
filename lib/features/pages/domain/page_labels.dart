@@ -24,6 +24,15 @@ abstract final class PageLabels {
   static const overlay = 'Boxes';
   static const overlayOn = 'Esconder boxes';
   static const overlayOff = 'Mostrar boxes';
+  static const excluirPagina = 'Excluir página';
+  static const excluirPaginaTitulo = 'Excluir página?';
+  static const excluirPaginaCorpo =
+      'A página será apagada. O que fazer com as palavras dela no Caderno?';
+  static const apagarPalavrasTambem = 'Apagar palavras também';
+  static const manterPalavras = 'Manter palavras';
+  static const cancelar = 'Cancelar';
+  static const palavraDeOutraPaginaFica =
+      'Palavra que também está em outra página fica.';
 }
 
 /// Layout numbers from the Deck / brief, not `tokens.json`.

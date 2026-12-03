@@ -30,6 +30,7 @@ abstract final class ReviewKeys {
   static const reading = Key('review-reading');
   static const gloss = Key('review-gloss');
   static const note = Key('review-note');
+  static const contextSentence = Key('review-context-sentence');
   static const reveal = Key('review-reveal');
 
   static Key rating(ReviewRating rating) => Key('review-${rating.name}');
@@ -395,6 +396,7 @@ class _ReviewCardBodyState extends ConsumerState<_ReviewCardBody> {
                         child: _ReviewCard(
                           lemma: card.lemma,
                           remaining: remaining,
+                          contextSentence: _shownSentence(card.contextSentence),
                           reading: showKana ? kana : null,
                           gloss: _revealed && gloss.isNotEmpty ? gloss : null,
                           note:
@@ -434,11 +436,20 @@ class _ReviewCardBodyState extends ConsumerState<_ReviewCardBody> {
   }
 }
 
+String? _shownSentence(String? value) {
+  final text = value?.trim();
+  if (text == null || text.isEmpty) {
+    return null;
+  }
+  return text;
+}
+
 class _ReviewCard extends StatelessWidget {
   const _ReviewCard({
     required this.lemma,
     required this.remaining,
     required this.wide,
+    this.contextSentence,
     this.reading,
     this.gloss,
     this.note,
@@ -446,6 +457,7 @@ class _ReviewCard extends StatelessWidget {
 
   final String lemma;
   final String remaining;
+  final String? contextSentence;
   final String? reading;
   final String? gloss;
   final String? note;
@@ -495,6 +507,18 @@ class _ReviewCard extends StatelessWidget {
                   : AppTypeScale.reviewMobileJp,
               textAlign: TextAlign.center,
             ),
+            if (contextSentence != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                contextSentence!,
+                key: ReviewKeys.contextSentence,
+                style: AppTypeScale.ui14.copyWith(
+                  fontFamily: AppFonts.jp,
+                  color: tokens.text2,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
             if (reading != null) ...[
               const SizedBox(height: 8),
               Text(

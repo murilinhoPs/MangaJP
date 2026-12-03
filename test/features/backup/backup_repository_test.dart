@@ -13,15 +13,15 @@ import 'package:manga_jp/features/words/domain/word_state.dart';
 import 'backup_fixtures.dart';
 
 void main() {
-  test('onCreate schema is 10 and export includes empty saved_kanji', () async {
+  test('onCreate schema is 11 and export includes empty saved_kanji', () async {
     final env = await _open();
     addTearDown(env.db.close);
 
-    expect(env.db.schemaVersion, 10);
-    expect(await env.db.appMetaDao.getValue('schema_version'), '10');
+    expect(env.db.schemaVersion, 11);
+    expect(await env.db.appMetaDao.getValue('schema_version'), '11');
 
     final json = encodeBackupJson(await env.backup.export());
-    expect(json, contains('"schema_version": 10'));
+    expect(json, contains('"schema_version": 11'));
     expect(json, contains('"format_version": 2'));
     expect(json, contains('"saved_kanji": []'));
     expect(json, contains('"crop_words": []'));
@@ -200,12 +200,12 @@ void main() {
     await _seedLocalWord(env.db);
 
     expect(
-      () => env.backup.restoreJson(sampleJson(schemaVersion: 11)),
+      () => env.backup.restoreJson(sampleJson(schemaVersion: 12)),
       throwsA(
         isA<BackupRejectedException>().having(
           (e) => e.message,
           'message',
-          BackupLabels.unknownSchema(fileSchema: 11, appSchema: 10),
+          BackupLabels.unknownSchema(fileSchema: 12, appSchema: 11),
         ),
       ),
     );

@@ -14,3 +14,8 @@ Future<String?> resolvePageImagePath({
 }) async {
   return null;
 }
+
+Future<void> deleteStoredImage({
+  required String? storedPath,
+  String? documentsPath,
+}) async {}

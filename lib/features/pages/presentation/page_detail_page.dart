@@ -26,6 +26,8 @@ import '../../dictionary/presentation/lookup_sheet.dart';
 import '../../flashcards/data/flashcards_repository.dart';
 import '../../ocr/domain/ocr_engine_chip.dart';
 import '../../ocr/presentation/ocr_engine_chip.dart';
+import '../../notebook/presentation/notebook_controller.dart';
+import '../../review/data/review_repository.dart';
 import '../../words/data/words_repository.dart';
 import '../../words/domain/word_state.dart';
 import '../../words/domain/word_state_index.dart';
@@ -35,8 +37,10 @@ import '../data/pages_repository.dart';
 import '../data/reader_overlay_store.dart';
 import '../domain/ocr_overlay_box.dart';
 import '../domain/page_crop.dart';
+import '../domain/page_delete.dart';
 import '../domain/page_labels.dart';
 import 'clickable_phrase.dart';
+import 'delete_page_dialog.dart';
 import 'ocr_char_index.dart';
 import 'ocr_overlay.dart';
 import 'ocr_token_spans.dart';
@@ -293,6 +297,13 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
         icon: Icons.add,
         onPressed: () => const CaptureRoute().push<void>(context),
       ),
+      ShellAction(
+        id: 'delete-page',
+        label: PageLabels.excluirPagina,
+        icon: Icons.delete_outline,
+        danger: true,
+        onPressed: _confirmDeletePage,
+      ),
     ];
     final task = ShellTask(
       meta: widget.pageId,
@@ -476,6 +487,13 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
                             tooltip: PageLabels.adicionar,
                             onPressed: () =>
                                 const CaptureRoute().push<void>(context),
+                          ),
+                          DockIconButton(
+                            key: DeletePageKeys.action,
+                            icon: Icons.delete_outline,
+                            tooltip: PageLabels.excluirPagina,
+                            danger: true,
+                            onPressed: _confirmDeletePage,
                           ),
                         ],
                       ),
@@ -1001,6 +1019,34 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
     }
     ref.invalidate(pageCropsProvider(widget.pageId));
     if (mounted) _clearBox();
+  }
+
+  Future<void> _confirmDeletePage() async {
+    final repo = ref.read(pagesRepositoryProvider);
+    final count = await repo.exclusiveWordCount(widget.pageId);
+    if (!mounted) {
+      return;
+    }
+    final choice = await showDialog<PageDeleteChoice>(
+      context: context,
+      builder: (dialogContext) {
+        return DeletePageDialog(exclusiveWordCount: count);
+      },
+    );
+    if (!mounted || choice == null || choice == PageDeleteChoice.cancel) {
+      return;
+    }
+    final imagePath = await repo.deletePage(
+      pageId: widget.pageId,
+      deleteExclusiveWords: choice == PageDeleteChoice.deleteWords,
+    );
+    await ref.read(pageImageStoreProvider).deleteStoredImage(imagePath);
+    ref.invalidate(notebookListedWordsProvider);
+    ref.read(reviewRevisionProvider.notifier).bump();
+    if (!mounted) {
+      return;
+    }
+    popTaskOrHome(context);
   }
 }
 

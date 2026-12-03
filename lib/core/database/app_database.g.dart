@@ -1192,6 +1192,17 @@ class $UserWordsTable extends UserWords
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _contextSentenceMeta = const VerificationMeta(
+    'contextSentence',
+  );
+  @override
+  late final GeneratedColumn<String> contextSentence = GeneratedColumn<String>(
+    'context_sentence',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _lemmaKeyMeta = const VerificationMeta(
     'lemmaKey',
   );
@@ -1222,6 +1233,7 @@ class $UserWordsTable extends UserWords
     lemma,
     reading,
     userNote,
+    contextSentence,
     lemmaKey,
     createdAt,
   ];
@@ -1272,6 +1284,15 @@ class $UserWordsTable extends UserWords
         userNote.isAcceptableOrUnknown(data['user_note']!, _userNoteMeta),
       );
     }
+    if (data.containsKey('context_sentence')) {
+      context.handle(
+        _contextSentenceMeta,
+        contextSentence.isAcceptableOrUnknown(
+          data['context_sentence']!,
+          _contextSentenceMeta,
+        ),
+      );
+    }
     if (data.containsKey('lemma_key')) {
       context.handle(
         _lemmaKeyMeta,
@@ -1315,6 +1336,10 @@ class $UserWordsTable extends UserWords
         DriftSqlType.string,
         data['${effectivePrefix}user_note'],
       ),
+      contextSentence: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}context_sentence'],
+      ),
       lemmaKey: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}lemma_key'],
@@ -1338,6 +1363,9 @@ class UserWord extends DataClass implements Insertable<UserWord> {
   final String lemma;
   final String reading;
   final String? userNote;
+
+  /// Balloon OCR copied when its page is deleted and the word is kept (#133).
+  final String? contextSentence;
   final String lemmaKey;
   final DateTime createdAt;
   const UserWord({
@@ -1346,6 +1374,7 @@ class UserWord extends DataClass implements Insertable<UserWord> {
     required this.lemma,
     required this.reading,
     this.userNote,
+    this.contextSentence,
     required this.lemmaKey,
     required this.createdAt,
   });
@@ -1358,6 +1387,9 @@ class UserWord extends DataClass implements Insertable<UserWord> {
     map['reading'] = Variable<String>(reading);
     if (!nullToAbsent || userNote != null) {
       map['user_note'] = Variable<String>(userNote);
+    }
+    if (!nullToAbsent || contextSentence != null) {
+      map['context_sentence'] = Variable<String>(contextSentence);
     }
     map['lemma_key'] = Variable<String>(lemmaKey);
     map['created_at'] = Variable<DateTime>(createdAt);
@@ -1373,6 +1405,9 @@ class UserWord extends DataClass implements Insertable<UserWord> {
       userNote: userNote == null && nullToAbsent
           ? const Value.absent()
           : Value(userNote),
+      contextSentence: contextSentence == null && nullToAbsent
+          ? const Value.absent()
+          : Value(contextSentence),
       lemmaKey: Value(lemmaKey),
       createdAt: Value(createdAt),
     );
@@ -1389,6 +1424,7 @@ class UserWord extends DataClass implements Insertable<UserWord> {
       lemma: serializer.fromJson<String>(json['lemma']),
       reading: serializer.fromJson<String>(json['reading']),
       userNote: serializer.fromJson<String?>(json['userNote']),
+      contextSentence: serializer.fromJson<String?>(json['contextSentence']),
       lemmaKey: serializer.fromJson<String>(json['lemmaKey']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
     );
@@ -1402,6 +1438,7 @@ class UserWord extends DataClass implements Insertable<UserWord> {
       'lemma': serializer.toJson<String>(lemma),
       'reading': serializer.toJson<String>(reading),
       'userNote': serializer.toJson<String?>(userNote),
+      'contextSentence': serializer.toJson<String?>(contextSentence),
       'lemmaKey': serializer.toJson<String>(lemmaKey),
       'createdAt': serializer.toJson<DateTime>(createdAt),
     };
@@ -1413,6 +1450,7 @@ class UserWord extends DataClass implements Insertable<UserWord> {
     String? lemma,
     String? reading,
     Value<String?> userNote = const Value.absent(),
+    Value<String?> contextSentence = const Value.absent(),
     String? lemmaKey,
     DateTime? createdAt,
   }) => UserWord(
@@ -1421,6 +1459,9 @@ class UserWord extends DataClass implements Insertable<UserWord> {
     lemma: lemma ?? this.lemma,
     reading: reading ?? this.reading,
     userNote: userNote.present ? userNote.value : this.userNote,
+    contextSentence: contextSentence.present
+        ? contextSentence.value
+        : this.contextSentence,
     lemmaKey: lemmaKey ?? this.lemmaKey,
     createdAt: createdAt ?? this.createdAt,
   );
@@ -1431,6 +1472,9 @@ class UserWord extends DataClass implements Insertable<UserWord> {
       lemma: data.lemma.present ? data.lemma.value : this.lemma,
       reading: data.reading.present ? data.reading.value : this.reading,
       userNote: data.userNote.present ? data.userNote.value : this.userNote,
+      contextSentence: data.contextSentence.present
+          ? data.contextSentence.value
+          : this.contextSentence,
       lemmaKey: data.lemmaKey.present ? data.lemmaKey.value : this.lemmaKey,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
     );
@@ -1444,6 +1488,7 @@ class UserWord extends DataClass implements Insertable<UserWord> {
           ..write('lemma: $lemma, ')
           ..write('reading: $reading, ')
           ..write('userNote: $userNote, ')
+          ..write('contextSentence: $contextSentence, ')
           ..write('lemmaKey: $lemmaKey, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
@@ -1451,8 +1496,16 @@ class UserWord extends DataClass implements Insertable<UserWord> {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, seq, lemma, reading, userNote, lemmaKey, createdAt);
+  int get hashCode => Object.hash(
+    id,
+    seq,
+    lemma,
+    reading,
+    userNote,
+    contextSentence,
+    lemmaKey,
+    createdAt,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1462,6 +1515,7 @@ class UserWord extends DataClass implements Insertable<UserWord> {
           other.lemma == this.lemma &&
           other.reading == this.reading &&
           other.userNote == this.userNote &&
+          other.contextSentence == this.contextSentence &&
           other.lemmaKey == this.lemmaKey &&
           other.createdAt == this.createdAt);
 }
@@ -1472,6 +1526,7 @@ class UserWordsCompanion extends UpdateCompanion<UserWord> {
   final Value<String> lemma;
   final Value<String> reading;
   final Value<String?> userNote;
+  final Value<String?> contextSentence;
   final Value<String> lemmaKey;
   final Value<DateTime> createdAt;
   final Value<int> rowid;
@@ -1481,6 +1536,7 @@ class UserWordsCompanion extends UpdateCompanion<UserWord> {
     this.lemma = const Value.absent(),
     this.reading = const Value.absent(),
     this.userNote = const Value.absent(),
+    this.contextSentence = const Value.absent(),
     this.lemmaKey = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -1491,6 +1547,7 @@ class UserWordsCompanion extends UpdateCompanion<UserWord> {
     required String lemma,
     required String reading,
     this.userNote = const Value.absent(),
+    this.contextSentence = const Value.absent(),
     this.lemmaKey = const Value.absent(),
     required DateTime createdAt,
     this.rowid = const Value.absent(),
@@ -1505,6 +1562,7 @@ class UserWordsCompanion extends UpdateCompanion<UserWord> {
     Expression<String>? lemma,
     Expression<String>? reading,
     Expression<String>? userNote,
+    Expression<String>? contextSentence,
     Expression<String>? lemmaKey,
     Expression<DateTime>? createdAt,
     Expression<int>? rowid,
@@ -1515,6 +1573,7 @@ class UserWordsCompanion extends UpdateCompanion<UserWord> {
       if (lemma != null) 'lemma': lemma,
       if (reading != null) 'reading': reading,
       if (userNote != null) 'user_note': userNote,
+      if (contextSentence != null) 'context_sentence': contextSentence,
       if (lemmaKey != null) 'lemma_key': lemmaKey,
       if (createdAt != null) 'created_at': createdAt,
       if (rowid != null) 'rowid': rowid,
@@ -1527,6 +1586,7 @@ class UserWordsCompanion extends UpdateCompanion<UserWord> {
     Value<String>? lemma,
     Value<String>? reading,
     Value<String?>? userNote,
+    Value<String?>? contextSentence,
     Value<String>? lemmaKey,
     Value<DateTime>? createdAt,
     Value<int>? rowid,
@@ -1537,6 +1597,7 @@ class UserWordsCompanion extends UpdateCompanion<UserWord> {
       lemma: lemma ?? this.lemma,
       reading: reading ?? this.reading,
       userNote: userNote ?? this.userNote,
+      contextSentence: contextSentence ?? this.contextSentence,
       lemmaKey: lemmaKey ?? this.lemmaKey,
       createdAt: createdAt ?? this.createdAt,
       rowid: rowid ?? this.rowid,
@@ -1561,6 +1622,9 @@ class UserWordsCompanion extends UpdateCompanion<UserWord> {
     if (userNote.present) {
       map['user_note'] = Variable<String>(userNote.value);
     }
+    if (contextSentence.present) {
+      map['context_sentence'] = Variable<String>(contextSentence.value);
+    }
     if (lemmaKey.present) {
       map['lemma_key'] = Variable<String>(lemmaKey.value);
     }
@@ -1581,6 +1645,7 @@ class UserWordsCompanion extends UpdateCompanion<UserWord> {
           ..write('lemma: $lemma, ')
           ..write('reading: $reading, ')
           ..write('userNote: $userNote, ')
+          ..write('contextSentence: $contextSentence, ')
           ..write('lemmaKey: $lemmaKey, ')
           ..write('createdAt: $createdAt, ')
           ..write('rowid: $rowid')
@@ -4795,6 +4860,7 @@ typedef $$UserWordsTableCreateCompanionBuilder = UserWordsCompanion Function({
   required String lemma,
   required String reading,
   Value<String?> userNote,
+  Value<String?> contextSentence,
   Value<String> lemmaKey,
   required DateTime createdAt,
   Value<int> rowid,
@@ -4805,6 +4871,7 @@ typedef $$UserWordsTableUpdateCompanionBuilder = UserWordsCompanion Function({
   Value<String> lemma,
   Value<String> reading,
   Value<String?> userNote,
+  Value<String?> contextSentence,
   Value<String> lemmaKey,
   Value<DateTime> createdAt,
   Value<int> rowid,
@@ -4900,6 +4967,11 @@ class $$UserWordsTableFilterComposer
 
   ColumnFilters<String> get userNote => $composableBuilder(
     column: $table.userNote,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get contextSentence => $composableBuilder(
+    column: $table.contextSentence,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5023,6 +5095,11 @@ class $$UserWordsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get contextSentence => $composableBuilder(
+    column: $table.contextSentence,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get lemmaKey => $composableBuilder(
     column: $table.lemmaKey,
     builder: (column) => ColumnOrderings(column),
@@ -5057,6 +5134,11 @@ class $$UserWordsTableAnnotationComposer
 
   GeneratedColumn<String> get userNote =>
       $composableBuilder(column: $table.userNote, builder: (column) => column);
+
+  GeneratedColumn<String> get contextSentence => $composableBuilder(
+    column: $table.contextSentence,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get lemmaKey =>
       $composableBuilder(column: $table.lemmaKey, builder: (column) => column);
@@ -5177,6 +5259,7 @@ class $$UserWordsTableTableManager
                 Value<String> lemma = const Value.absent(),
                 Value<String> reading = const Value.absent(),
                 Value<String?> userNote = const Value.absent(),
+                Value<String?> contextSentence = const Value.absent(),
                 Value<String> lemmaKey = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -5186,6 +5269,7 @@ class $$UserWordsTableTableManager
                 lemma: lemma,
                 reading: reading,
                 userNote: userNote,
+                contextSentence: contextSentence,
                 lemmaKey: lemmaKey,
                 createdAt: createdAt,
                 rowid: rowid,
@@ -5197,6 +5281,7 @@ class $$UserWordsTableTableManager
                 required String lemma,
                 required String reading,
                 Value<String?> userNote = const Value.absent(),
+                Value<String?> contextSentence = const Value.absent(),
                 Value<String> lemmaKey = const Value.absent(),
                 required DateTime createdAt,
                 Value<int> rowid = const Value.absent(),
@@ -5206,6 +5291,7 @@ class $$UserWordsTableTableManager
                 lemma: lemma,
                 reading: reading,
                 userNote: userNote,
+                contextSentence: contextSentence,
                 lemmaKey: lemmaKey,
                 createdAt: createdAt,
                 rowid: rowid,

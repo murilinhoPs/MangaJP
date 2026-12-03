@@ -24,7 +24,7 @@ void main() {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
 
-    expect(await db.appMetaDao.getValue('schema_version'), '10');
+    expect(await db.appMetaDao.getValue('schema_version'), '11');
     final names = await _tableNames(db);
     expect(
       names,
@@ -40,7 +40,7 @@ void main() {
     final wordCols = await db.customSelect("PRAGMA table_info('words')").get();
     expect(
       {for (final row in wordCols) row.read<String>('name')},
-      containsAll(<String>['user_note', 'lemma_key']),
+      containsAll(<String>['user_note', 'context_sentence', 'lemma_key']),
     );
   });
 
