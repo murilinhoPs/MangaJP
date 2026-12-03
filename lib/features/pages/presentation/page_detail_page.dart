@@ -13,6 +13,11 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/graphemes.dart';
 import '../../capture/presentation/crop_overlay.dart';
 import '../../dictionary/data/jmdict_provider.dart';
+import '../../dictionary/data/dictionary_lookup.dart';
+import '../../dictionary/data/mecab_provider.dart';
+import '../../dictionary/data/mecab_segmenter.dart';
+import '../../dictionary/data/segmented_lookup.dart';
+import '../../dictionary/domain/morphological_terms.dart';
 import '../../dictionary/domain/dict_entry.dart';
 import '../../dictionary/domain/lookup_result.dart';
 import '../../dictionary/domain/phrase_term.dart';
@@ -133,17 +138,62 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
   Size? _imageSize;
   bool _imageResolved = true;
   int _imageLoadGen = 0;
+  int _lookupGeneration = 0;
+  final _liveTerms = ValueNotifier<List<PhraseTerm>>(const []);
+  late final MecabSegmenter _segmenter;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _segmenter = ref.read(mecabSegmenterProvider);
+    _segmenter.addListener(_segmenterChanged);
   }
 
   @override
   void dispose() {
+    _segmenter.removeListener(_segmenterChanged);
+    _liveTerms.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  void _segmenterChanged() {
+    if (_segmenter.status == SegmenterStatus.ready) {
+      _refreshTerms();
+    }
+  }
+
+  Future<void> _refreshTerms() async {
+    final session = _session;
+    if (session == null) return;
+    final generation = _lookupGeneration;
+    try {
+      final states = await ref.read(listedWordStatesProvider.future);
+      final segmented = await ref.read(segmentedLookupProvider.future);
+      final analysis = await segmented.analyze(session.lookupSentence);
+      if (!mounted ||
+          generation != _lookupGeneration ||
+          !identical(_session, session)) {
+        return;
+      }
+      final terms = analysis.withStates(states);
+      _liveTerms.value = terms;
+      setState(() {
+        _session = _LookupSession(
+          crop: session.crop,
+          surface: session.surface,
+          start: session.start,
+          end: session.end,
+          wordState: session.wordState,
+          sentence: session.sentence,
+          result: session.result,
+          terms: terms,
+        );
+      });
+    } catch (_) {
+      // Continue with the fallback terms if initialization or parsing fails.
+    }
   }
 
   @override
@@ -553,6 +603,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
   }
 
   void _clearBox() {
+    _lookupGeneration++;
     setState(() {
       _selectedBoxId = null;
       _session = null;
@@ -591,6 +642,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
   }
 
   Future<void> _lookup(PageCrop crop, int tapIndex, {String? fromBox}) async {
+    final generation = ++_lookupGeneration;
     final text = (fromBox != null && fromBox.isNotEmpty)
         ? fromBox
         : crop.ocrText;
@@ -617,8 +669,27 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
       if (!mounted) {
         return;
       }
-      final terms = lookup.phraseTerms(text, states);
-      final result = lookup.findAt(text, tapIndex: tapIndex);
+      final segmenter = ref.read(mecabSegmenterProvider);
+      SegmentedAnalysis? analysis;
+      if (segmenter.status == SegmenterStatus.ready) {
+        try {
+          final segmented = await ref.read(segmentedLookupProvider.future);
+          analysis = await segmented
+              .analyze(text)
+              .timeout(const Duration(seconds: 1));
+        } catch (_) {
+          // Keep the previous longest-match lookup available.
+        }
+      }
+      if (!mounted || generation != _lookupGeneration) return;
+      final terms =
+          analysis?.withStates(states) ?? lookup.phraseTerms(text, states);
+      _liveTerms.value = terms;
+      final selected = analysis?.at(tapIndex);
+      final MorphTerm? selectedTerm = selected?.term;
+      final result = selectedTerm == null
+          ? lookup.findAt(text, tapIndex: tapIndex)
+          : selected?.result;
       if (result != null) {
         final session = _LookupSession(
           crop: crop,
@@ -639,6 +710,9 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
             end: result.end,
           );
         });
+        if (analysis == null && segmenter.status == SegmenterStatus.ready) {
+          _refreshTerms();
+        }
         if (!ShellLayout.isWide(context) && !_isOverlayPage) {
           await showLookupSheet(
             context,
@@ -646,6 +720,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
             sentence: text,
             wordState: session.wordState,
             terms: terms,
+            termsListenable: _liveTerms,
             onKanjiTap: (literal) => showKanjiSheet(
               context,
               literal: literal,
@@ -661,7 +736,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
             },
             onAction: (action, entry) => _applyLookup(session, action, entry),
           );
-          if (mounted && identical(_session, session)) {
+          if (mounted && generation == _lookupGeneration) {
             setState(() {
               _session = null;
               _touch = null;
@@ -670,7 +745,13 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
         }
         return;
       }
-      final miss = lookup.missAt(text, tapIndex: tapIndex);
+      final miss = selectedTerm == null
+          ? lookup.missAt(text, tapIndex: tapIndex)
+          : (
+              surface: selectedTerm.surface,
+              start: selectedTerm.start,
+              end: selectedTerm.end,
+            );
       if (miss == null) {
         setState(() {
           _lookupLoading = false;
@@ -699,6 +780,9 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
         _session = session;
         _touch = _TouchRange(cropId: crop.id, start: miss.start, end: miss.end);
       });
+      if (analysis == null && segmenter.status == SegmenterStatus.ready) {
+        _refreshTerms();
+      }
       if (!ShellLayout.isWide(context) && !_isOverlayPage) {
         await showCustomLookupSheet(
           context,
@@ -708,6 +792,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
           highlightEnd: miss.end,
           wordState: session.wordState,
           terms: terms,
+          termsListenable: _liveTerms,
           onKanjiTap: (literal) => showKanjiSheet(
             context,
             literal: literal,
@@ -723,7 +808,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
           },
           onAction: (action, note) => _applyCustomLookup(session, action, note),
         );
-        if (mounted && identical(_session, session)) {
+        if (mounted && generation == _lookupGeneration) {
           setState(() {
             _session = null;
             _touch = null;
@@ -731,7 +816,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
         }
       }
     } catch (error) {
-      if (!mounted) {
+      if (!mounted || generation != _lookupGeneration) {
         return;
       }
       setState(() {
@@ -911,6 +996,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
       await repo.updateCropOcr(cropId: crops[i].id, ocrText: texts[i]);
     }
     ref.invalidate(pageCropsProvider(widget.pageId));
+    if (mounted) _clearBox();
   }
 }
 
@@ -1065,9 +1151,7 @@ class _PageOcrBody extends ConsumerWidget {
                   text: crop.ocrText,
                   style: style,
                   tokens: tokens,
-                  spans: lookup == null
-                      ? const []
-                      : tokenizeOcr(crop.ocrText, lookup, states),
+                  spans: _spansFor(ref, crop.ocrText, lookup, states),
                   touchStart: touch?.cropId == crop.id ? touch!.start : null,
                   touchEnd: touch?.cropId == crop.id ? touch!.end : null,
                   onTapCharacter: (index) => onTapCharacter(crop, index),
@@ -1078,6 +1162,19 @@ class _PageOcrBody extends ConsumerWidget {
       ],
     );
   }
+}
+
+List<OcrTokenSpan> _spansFor(
+  WidgetRef ref,
+  String text,
+  DictionaryLookup? lookup,
+  WordStateIndex states,
+) {
+  final analysis = ref.watch(segmentedAnalysisProvider(text)).asData?.value;
+  if (analysis != null) {
+    return spansFromTerms(text, analysis.withStates(states));
+  }
+  return lookup == null ? const [] : tokenizeOcr(text, lookup, states);
 }
 
 /// OCR string; tap position maps to a UTF-16 index for longest-cover lookup.

@@ -65,6 +65,11 @@ class _AboutSectionState extends State<AboutSection> {
               label: BackupLabels.yomitan,
               url: BackupLabels.yomitanUrl,
             ),
+            const SizedBox(height: 8),
+            const _LicenseLine(
+              label: BackupLabels.mecab,
+              url: BackupLabels.mecabUrl,
+            ),
           ],
         ),
       ),

@@ -5,6 +5,7 @@ import '../../../core/utils/graphemes.dart';
 import '../../words/domain/word_state_index.dart';
 import '../domain/dict_entry.dart';
 import '../domain/lookup_result.dart';
+import '../domain/morphological_terms.dart';
 import '../domain/phrase_term.dart';
 import 'jmdict_service.dart';
 
@@ -17,6 +18,20 @@ class DictionaryLookup {
 
   final JmdictService _jmdict;
   final Deinflector deinflector;
+
+  /// Look up the complete MeCab term without searching neighbouring words.
+  LookupResult? findTerm(MorphTerm term) {
+    var entries = _entriesForSurface(term.lookup);
+    if (entries.isEmpty && term.lookup != term.surface) {
+      entries = _entriesForSurface(term.surface);
+    }
+    if (entries.isEmpty) return null;
+    return LookupResult(
+      surface: term.surface,
+      entries: entries,
+      start: term.start,
+    );
+  }
 
   /// Longest `forms` hit whose span covers [tapIndex] (UTF-16 offset).
   ///

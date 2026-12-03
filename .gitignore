@@ -61,3 +61,5 @@ tools/build_jmdict_sqlite/.cache/
 tools/cer_bakeoff/.venv/
 tools/cer_bakeoff/.cache/
 tools/cer_bakeoff/gt/
+# Downloaded IPADIC release; regenerate with tools/fetch_ipadic.sh.
+assets/dict/ipadic.zip

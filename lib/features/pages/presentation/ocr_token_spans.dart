@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import '../../../core/utils/graphemes.dart';
 import '../../dictionary/data/dictionary_lookup.dart';
+import '../../dictionary/domain/phrase_term.dart';
 import '../../words/domain/word_state.dart';
 import '../../words/domain/word_state_index.dart';
 
@@ -18,6 +19,30 @@ class OcrTokenSpan {
   final int end;
   final int? seq;
   final WordState state;
+}
+
+/// Build colored spans from complete terms, preserving every character between them.
+List<OcrTokenSpan> spansFromTerms(String text, List<PhraseTerm> terms) {
+  final spans = <OcrTokenSpan>[];
+  var offset = 0;
+  for (final term in terms) {
+    if (term.start > offset) {
+      spans.add(OcrTokenSpan(start: offset, end: term.start));
+    }
+    spans.add(
+      OcrTokenSpan(
+        start: term.start,
+        end: term.end,
+        seq: term.seq,
+        state: term.state,
+      ),
+    );
+    offset = term.end;
+  }
+  if (offset < text.length) {
+    spans.add(OcrTokenSpan(start: offset, end: text.length));
+  }
+  return spans;
 }
 
 /// Walk [text] with longest-cover lookup so conjugated forms pick up lemma state.

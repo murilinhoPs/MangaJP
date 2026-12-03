@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
@@ -68,6 +69,7 @@ Future<void> showLookupSheet(
   ValueChanged<String>? onKanjiTap,
   ValueChanged<int>? onSentenceTap,
   List<PhraseTerm> terms = const [],
+  ValueListenable<List<PhraseTerm>>? termsListenable,
   ValueChanged<PhraseTerm>? onTermTap,
 }) {
   return showModalBottomSheet<void>(
@@ -83,18 +85,22 @@ Future<void> showLookupSheet(
     builder: (context) => SizedBox(
       key: LookupSheetKeys.modal,
       height: lookupSheetHeightOf(context),
-      child: LookupSheet(
-        result: result,
-        sentence: sentence,
-        highlightStart: result.start,
-        highlightEnd: result.end,
-        wordState: wordState,
-        popOnAction: true,
-        onAction: onAction,
-        onKanjiTap: onKanjiTap,
-        onSentenceTap: onSentenceTap,
+      child: _LiveTerms(
         terms: terms,
-        onTermTap: onTermTap,
+        listenable: termsListenable,
+        builder: (context, currentTerms) => LookupSheet(
+          result: result,
+          sentence: sentence,
+          highlightStart: result.start,
+          highlightEnd: result.end,
+          wordState: wordState,
+          popOnAction: true,
+          onAction: onAction,
+          onKanjiTap: onKanjiTap,
+          onSentenceTap: onSentenceTap,
+          terms: currentTerms,
+          onTermTap: onTermTap,
+        ),
       ),
     ),
   );
@@ -111,6 +117,7 @@ Future<void> showCustomLookupSheet(
   ValueChanged<String>? onKanjiTap,
   ValueChanged<int>? onSentenceTap,
   List<PhraseTerm> terms = const [],
+  ValueListenable<List<PhraseTerm>>? termsListenable,
   ValueChanged<PhraseTerm>? onTermTap,
 }) {
   return showModalBottomSheet<void>(
@@ -126,21 +133,46 @@ Future<void> showCustomLookupSheet(
     builder: (context) => SizedBox(
       key: LookupSheetKeys.modal,
       height: lookupSheetHeightOf(context),
-      child: LookupSheet.custom(
-        surface: surface,
-        sentence: sentence,
-        highlightStart: highlightStart,
-        highlightEnd: highlightEnd,
-        wordState: wordState,
-        popOnAction: true,
-        onCustomAction: onAction,
-        onKanjiTap: onKanjiTap,
-        onSentenceTap: onSentenceTap,
+      child: _LiveTerms(
         terms: terms,
-        onTermTap: onTermTap,
+        listenable: termsListenable,
+        builder: (context, currentTerms) => LookupSheet.custom(
+          surface: surface,
+          sentence: sentence,
+          highlightStart: highlightStart,
+          highlightEnd: highlightEnd,
+          wordState: wordState,
+          popOnAction: true,
+          onCustomAction: onAction,
+          onKanjiTap: onKanjiTap,
+          onSentenceTap: onSentenceTap,
+          terms: currentTerms,
+          onTermTap: onTermTap,
+        ),
       ),
     ),
   );
+}
+
+class _LiveTerms extends StatelessWidget {
+  const _LiveTerms({
+    required this.terms,
+    required this.listenable,
+    required this.builder,
+  });
+  final List<PhraseTerm> terms;
+  final ValueListenable<List<PhraseTerm>>? listenable;
+  final Widget Function(BuildContext, List<PhraseTerm>) builder;
+
+  @override
+  Widget build(BuildContext context) {
+    final source = listenable;
+    if (source == null) return builder(context, terms);
+    return ValueListenableBuilder<List<PhraseTerm>>(
+      valueListenable: source,
+      builder: (context, value, _) => builder(context, value),
+    );
+  }
 }
 
 /// Homograph list + selected entry gloss (default = highest `forms.priority`).
