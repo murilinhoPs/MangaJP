@@ -7,7 +7,11 @@ import 'ocr_char_index.dart';
 /// Tappable phrase. The pointer turns into a hand only over a real glyph,
 /// so empty space around a centered line stays the normal cursor.
 class ClickablePhrase extends StatefulWidget {
-  const ClickablePhrase({required this.onTapDown, required this.child});
+  const ClickablePhrase({
+    super.key,
+    required this.onTapDown,
+    required this.child,
+  });
 
   final GestureTapDownCallback onTapDown;
   final Widget child;
