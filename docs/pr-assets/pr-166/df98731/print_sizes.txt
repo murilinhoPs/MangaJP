@@ -1,0 +1,4 @@
+head: df987317d8709ef674632bc5f6d5c053f1c46706
+
+android/delete_page_dialog.png 390x844 sha256:0ea49b35a392b4d813653a0ee63ed3ad2f13a279e032d7a12179a5972d2e8820
+desktop/delete_page_dialog.png 1280x800 sha256:c65b72be94de74ec42baa2f48c230009a7f59e88abf5979dcf361bbafe935620
