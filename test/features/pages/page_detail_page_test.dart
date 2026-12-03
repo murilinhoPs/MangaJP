@@ -1134,6 +1134,42 @@ void main() {
     expect(find.text(PageLabels.toquePalavra), findsOneWidget);
   });
 
+  testWidgets('desktop tap on a leading colon still opens the first word', (
+    tester,
+  ) async {
+    _setSize(tester, const Size(1280, 800));
+    const text = '：猫を食べた';
+    await _openPage(
+      tester,
+      jmdictPath: jmdictPath,
+      pageId: 'page-leading-colon',
+      ocrText: text,
+    );
+
+    final paragraph = tester.renderObject<RenderParagraph>(
+      find.byKey(PageDetailKeys.ocrText),
+    );
+    final colon = paragraph.getBoxesForSelection(
+      const TextSelection(baseOffset: 0, extentOffset: 1),
+    );
+    expect(colon, isNotEmpty);
+    await tester.tapAt(paragraph.localToGlobal(colon.first.toRect().center));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(LookupSheetKeys.error), findsNothing);
+    expect(find.text('Nenhuma entrada no dicionário.'), findsNothing);
+    expect(find.byKey(LookupSheetKeys.sheet), findsOneWidget);
+    final gloss = tester.widget<Text>(find.byKey(LookupSheetKeys.gloss)).data!;
+    expect(gloss, contains('cat'));
+    expect(
+      find.descendant(
+        of: find.byKey(LookupSheetKeys.drawer),
+        matching: find.textContaining('猫'),
+      ),
+      findsWidgets,
+    );
+  });
+
   testWidgets('desktop command bar is meta · Editar · + (no AppBar back)', (
     tester,
   ) async {

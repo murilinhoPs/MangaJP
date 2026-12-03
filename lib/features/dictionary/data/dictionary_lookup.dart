@@ -364,6 +364,41 @@ String? _yomitanCondition(String pos) {
   return null;
 }
 
+/// Kana or kanji nearest [tapIndex].
+///
+/// A crop tap starts at 0. When OCR prefixes a colon or an ellipsis, that
+/// offset is not a dictionary span and the lookup would drop the sentence.
+/// Returns null when [text] has no kana or kanji.
+int? japaneseIndexNear(String text, [int tapIndex = 0]) {
+  if (text.isEmpty) {
+    return null;
+  }
+  final cover = graphemeStart(
+    text,
+    tapIndex < 0 ? 0 : (tapIndex >= text.length ? text.length - 1 : tapIndex),
+  );
+  if (_isJapaneseAt(text, cover)) {
+    return cover;
+  }
+  for (
+    var i = graphemeEnd(text, cover);
+    i < text.length;
+    i = graphemeEnd(text, i)
+  ) {
+    if (_isJapaneseAt(text, i)) {
+      return i;
+    }
+  }
+  var i = cover;
+  while (i > 0) {
+    i = graphemeStart(text, i - 1);
+    if (_isJapaneseAt(text, i)) {
+      return i;
+    }
+  }
+  return null;
+}
+
 bool _isJapaneseAt(String text, int offset) {
   if (offset < 0 || offset >= text.length) {
     return false;

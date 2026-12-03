@@ -654,13 +654,16 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
                 ? 0
                 : (tapIndex >= text.length ? text.length - 1 : tapIndex),
           );
+    // A crop tap starts at 0. A leading colon is not a word, so the panel
+    // would close the whole sentence. Land on the nearest kana or kanji.
+    final index = japaneseIndexNear(text, startGuess) ?? startGuess;
     setState(() {
       _lookupLoading = true;
       _lookupError = null;
       _touch = _TouchRange(
         cropId: crop.id,
-        start: startGuess,
-        end: graphemeEnd(text, startGuess),
+        start: index,
+        end: graphemeEnd(text, index),
       );
     });
     try {
@@ -685,10 +688,10 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
       final terms =
           analysis?.withStates(states) ?? lookup.phraseTerms(text, states);
       _liveTerms.value = terms;
-      final selected = analysis?.at(tapIndex);
+      final selected = analysis?.at(index);
       final MorphTerm? selectedTerm = selected?.term;
       final result = selectedTerm == null
-          ? lookup.findAt(text, tapIndex: tapIndex)
+          ? lookup.findAt(text, tapIndex: index)
           : selected?.result;
       if (result != null) {
         final session = _LookupSession(
@@ -746,7 +749,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
         return;
       }
       final miss = selectedTerm == null
-          ? lookup.missAt(text, tapIndex: tapIndex)
+          ? lookup.missAt(text, tapIndex: index)
           : (
               surface: selectedTerm.surface,
               start: selectedTerm.start,
