@@ -103,5 +103,19 @@ void main() {
     expect(taps.map((term) => term.surface), ['こと']);
     expect(taps.single.applyReading, isTrue);
     expect(termAt(terms, raw, text.indexOf('こと')), isNull);
+    expect(taps.single.subtype, '非自立');
+  });
+
+  test('keeps the na-adjective stem subtype on the term', () {
+    const text = '大切な日';
+    final raw = tokens(text, [
+      ['大切', '名詞', '形容動詞語幹', '大切'],
+      ['な', '助動詞', '*', 'だ'],
+      ['日', '名詞', '一般', '日'],
+    ]);
+    final terms = buildMorphTerms(text, raw);
+    expect(terms.map((term) => term.surface), ['大切', '日']);
+    expect(terms.first.subtype, '形容動詞語幹');
+    expect(terms.last.subtype, '一般');
   });
 }
