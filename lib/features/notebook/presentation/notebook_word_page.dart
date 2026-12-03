@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/router/routes.dart';
+import '../../../core/shell/shell_dialog.dart';
 import '../../../core/shell/shell_layout.dart';
 import '../../../core/shell/shell_nav.dart';
 import '../../../core/theme/app_theme.dart';
@@ -377,16 +378,19 @@ class _NotebookWordBody extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
-        return AlertDialog(
-          title: const Text('Remover card?'),
-          content: const Text(
-            'O card e o progresso SRS serão apagados. '
-            'A palavra continua no Caderno.',
-          ),
-          actions: _dangerDialogActions(
-            dialogContext,
-            cancelKey: NotebookWordKeys.deleteCardCancel,
-            confirmKey: NotebookWordKeys.deleteCardConfirm,
+        return EnterConfirms(
+          onConfirm: () => Navigator.of(dialogContext).pop(true),
+          child: AlertDialog(
+            title: const Text('Remover card?'),
+            content: const Text(
+              'O card e o progresso SRS serão apagados. '
+              'A palavra continua no Caderno.',
+            ),
+            actions: _dangerDialogActions(
+              dialogContext,
+              cancelKey: NotebookWordKeys.deleteCardCancel,
+              confirmKey: NotebookWordKeys.deleteCardConfirm,
+            ),
           ),
         );
       },
@@ -410,13 +414,16 @@ class _NotebookWordBody extends ConsumerWidget {
     final first = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
-        return AlertDialog(
-          title: const Text('Remover do Caderno?'),
-          content: const Text('A palavra será apagada do Caderno.'),
-          actions: _dangerDialogActions(
-            dialogContext,
-            cancelKey: NotebookWordKeys.removeFromNotebookCancel,
-            confirmKey: NotebookWordKeys.removeFromNotebookConfirm,
+        return EnterConfirms(
+          onConfirm: () => Navigator.of(dialogContext).pop(true),
+          child: AlertDialog(
+            title: const Text('Remover do Caderno?'),
+            content: const Text('A palavra será apagada do Caderno.'),
+            actions: _dangerDialogActions(
+              dialogContext,
+              cancelKey: NotebookWordKeys.removeFromNotebookCancel,
+              confirmKey: NotebookWordKeys.removeFromNotebookConfirm,
+            ),
           ),
         );
       },
@@ -429,16 +436,19 @@ class _NotebookWordBody extends ConsumerWidget {
       final second = await showDialog<bool>(
         context: context,
         builder: (dialogContext) {
-          return AlertDialog(
-            title: const Text('Apagar o card também?'),
-            content: const Text(
-              'O card, o progresso SRS e o histórico de revisão '
-              'também serão apagados.',
-            ),
-            actions: _dangerDialogActions(
-              dialogContext,
-              cancelKey: NotebookWordKeys.removeFromNotebookCardCancel,
-              confirmKey: NotebookWordKeys.removeFromNotebookCardConfirm,
+          return EnterConfirms(
+            onConfirm: () => Navigator.of(dialogContext).pop(true),
+            child: AlertDialog(
+              title: const Text('Apagar o card também?'),
+              content: const Text(
+                'O card, o progresso SRS e o histórico de revisão '
+                'também serão apagados.',
+              ),
+              actions: _dangerDialogActions(
+                dialogContext,
+                cancelKey: NotebookWordKeys.removeFromNotebookCardCancel,
+                confirmKey: NotebookWordKeys.removeFromNotebookCardConfirm,
+              ),
             ),
           );
         },
@@ -489,6 +499,7 @@ List<Widget> _dangerDialogActions(
     ),
     FilledButton(
       key: confirmKey,
+      autofocus: true,
       style: FilledButton.styleFrom(
         backgroundColor: tokens.danger,
         foregroundColor: tokens.onCoral,

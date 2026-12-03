@@ -21,7 +21,7 @@ Fora de escopo do mock: data, avatar, «3/7 dias», «Revisados 42», logo, kbd 
 
 `/pages` é o histórico completo (F21). Capturas recentes na Home não substituem essa lista. Header **Ver todas** abre `/pages`. Paleta Ctrl+K: **Páginas**.
 
-Mobile (< 900 px): 4 nav cards **Início · Caderno · Deck · Ajustes**. Desktop (≥ 900 px): rail (Biblioteca, Leitor, Revisar com badge due, Caderno, Deck, Ajustes no rodapé) + barra flutuante + paleta Ctrl+K / ⌘K. Atalhos não engolem teclas enquanto o usuário digita.
+Mobile (< 900 px): 4 nav cards **Início · Caderno · Deck · Ajustes**. Desktop (≥ 900 px): rail (Biblioteca, Leitor, Revisar com badge due, Caderno, Deck, Ajustes no rodapé) + barra flutuante + paleta Ctrl+K / ⌘K. No wide, a paleta não repete o que a barra já mostra (**Revisar**, **Abrir galeria**). No celular, **Abrir galeria** continua na paleta. Atalhos não engolem teclas enquanto o usuário digita. O aviso flutuante sobe acima da barra, do dock ou do indicador.
 
 ## Critérios de aceite
 

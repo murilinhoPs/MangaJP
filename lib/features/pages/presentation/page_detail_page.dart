@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/copy/recortes_label.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/shell/shell_dialog.dart';
 import '../../../core/shell/shell_layout.dart';
+import '../../../core/shell/shell_snackbar.dart';
 import '../../../core/shell/shell_nav.dart';
 import '../../../core/shell/shell_registry.dart';
 import '../../../core/shell/task_dock.dart';
@@ -780,9 +782,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
           _session = null;
         });
         if (!ShellLayout.isWide(context)) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Nenhuma entrada no dicionário.')),
-          );
+          showShellSnackBar(context, 'Nenhuma entrada no dicionário.');
         } else {
           setState(() => _lookupError = 'Nenhuma entrada no dicionário.');
         }
@@ -846,10 +846,9 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
         _lookupError = '$error';
       });
       if (!ShellLayout.isWide(context)) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('${PageLabels.dicionarioIndisponivel}: $error'),
-          ),
+        showShellSnackBar(
+          context,
+          '${PageLabels.dicionarioIndisponivel}: $error',
         );
       }
     }
@@ -967,42 +966,45 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
     final saved = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
-        return AlertDialog(
-          key: PageDetailKeys.ocrEditor,
-          title: const Text(PageLabels.editarOcrTitulo),
-          content: SizedBox(
-            width: 420,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (var i = 0; i < crops.length; i++) ...[
-                    if (i > 0) const SizedBox(height: 12),
-                    TextField(
-                      controller: controllers[i],
-                      minLines: 2,
-                      maxLines: 6,
-                      decoration: InputDecoration(
-                        labelText: '${PageLabels.recorteN} ${i + 1}',
-                        border: const OutlineInputBorder(),
+        return EnterConfirms(
+          onConfirm: () => Navigator.of(dialogContext).pop(true),
+          child: AlertDialog(
+            key: PageDetailKeys.ocrEditor,
+            title: const Text(PageLabels.editarOcrTitulo),
+            content: SizedBox(
+              width: 420,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < crops.length; i++) ...[
+                      if (i > 0) const SizedBox(height: 12),
+                      TextField(
+                        controller: controllers[i],
+                        minLines: 2,
+                        maxLines: 6,
+                        decoration: InputDecoration(
+                          labelText: '${PageLabels.recorteN} ${i + 1}',
+                          border: const OutlineInputBorder(),
+                        ),
                       ),
-                    ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: const Text('Cancelar'),
+              ),
+              TextButton(
+                key: PageDetailKeys.ocrEditorSave,
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: const Text(PageLabels.salvarOcr),
+              ),
+            ],
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text('Cancelar'),
-            ),
-            TextButton(
-              key: PageDetailKeys.ocrEditorSave,
-              onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text(PageLabels.salvarOcr),
-            ),
-          ],
         );
       },
     );

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/router/routes.dart';
+import '../../../core/shell/shell_dialog.dart';
 import '../../../core/shell/shell_layout.dart';
 import '../../../core/shell/shell_nav.dart';
 import '../../../core/theme/app_theme.dart';
@@ -282,34 +283,38 @@ class _NotebookKanjiBody extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
-        return AlertDialog(
-          title: const Text('Remover do Caderno?'),
-          content: const Text(NotebookLabels.kanjiRemoveBody),
-          actions: [
-            TextButton(
-              key: NotebookKanjiKeys.removeCancel,
-              style: TextButton.styleFrom(
-                foregroundColor: dialogContext.tokens.text2,
-                backgroundColor: Colors.transparent,
-                surfaceTintColor: Colors.transparent,
-                shadowColor: Colors.transparent,
-                side: BorderSide.none,
+        return EnterConfirms(
+          onConfirm: () => Navigator.of(dialogContext).pop(true),
+          child: AlertDialog(
+            title: const Text('Remover do Caderno?'),
+            content: const Text(NotebookLabels.kanjiRemoveBody),
+            actions: [
+              TextButton(
+                key: NotebookKanjiKeys.removeCancel,
+                style: TextButton.styleFrom(
+                  foregroundColor: dialogContext.tokens.text2,
+                  backgroundColor: Colors.transparent,
+                  surfaceTintColor: Colors.transparent,
+                  shadowColor: Colors.transparent,
+                  side: BorderSide.none,
+                ),
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: const Text('Cancelar'),
               ),
-              onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text('Cancelar'),
-            ),
-            FilledButton(
-              key: NotebookKanjiKeys.removeConfirm,
-              style: FilledButton.styleFrom(
-                backgroundColor: dialogContext.tokens.danger,
-                foregroundColor: dialogContext.tokens.onCoral,
-                surfaceTintColor: Colors.transparent,
-                side: BorderSide(color: dialogContext.tokens.danger),
+              FilledButton(
+                key: NotebookKanjiKeys.removeConfirm,
+                autofocus: true,
+                style: FilledButton.styleFrom(
+                  backgroundColor: dialogContext.tokens.danger,
+                  foregroundColor: dialogContext.tokens.onCoral,
+                  surfaceTintColor: Colors.transparent,
+                  side: BorderSide(color: dialogContext.tokens.danger),
+                ),
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: const Text('Remover'),
               ),
-              onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text('Remover'),
-            ),
-          ],
+            ],
+          ),
         );
       },
     );
