@@ -132,7 +132,7 @@ Verificação: teste do conversor com amostra; widget dos controles, reduzir mov
 - **AC-strokes-motion** (#153): com reduzir movimento, não há animação e o passo a passo funciona.
 - **AC-strokes-miss** (#153): sem dados, sem erro e sem espaço vazio.
 - **AC-strokes-offline** (#153): nenhuma chamada de rede no app.
-- **AC-strokes-attr** (#153): Sobre / Fontes mostra "KanjiVG © Ulrich Apel, CC BY-SA 3.0" com link para https://kanjivg.tagaini.net.
+- **AC-strokes-attr** (#153): Sobre / Fontes mostra «KanjiVG © Ulrich Apel, CC BY-SA 3.0», link do projeto (https://kanjivg.tagaini.net), link da licença (https://creativecommons.org/licenses/by-sa/3.0/) e o aviso «Dados convertidos de SVG para SQLite.»
 
 ## Como verificar
 

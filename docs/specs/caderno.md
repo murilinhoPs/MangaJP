@@ -78,8 +78,8 @@ Não há segmentação de frase: o campo é para um termo.
 - Sem resultado: "Nenhuma entrada no dicionário." + **Criar entrada custom**. Nota obrigatória; mesma deduplicação de hoje (`lemma_key`, notas somadas).
 - Campo vazio: dica "Digite uma palavra ou um kanji em japonês."
 - Dicionário indisponível: mensagem em português, sem crash e sem oferecer custom.
-- Palavra sem página, no Caderno: sem bloco Frase, sem miniatura, sem "Ver página", sem tag. "Ver no Jisho" continua.
-- Card: frente = palavra; verso = leitura, até 3 glosses, nota; sem frase.
+- Palavra sem página, no Caderno: sem miniatura, sem "Ver página", sem tag. "Ver no Jisho" continua. O bloco Frase só some quando não há frase (nem de recorte, nem em `words.context_sentence`).
+- Card: frente = palavra; verso = leitura, até 3 glosses, nota e a frase, quando houver. Origem manual ou falta de página não escondem uma frase existente (#133, ou palavra vinculada depois a um balão).
 - Backup: palavra manual entra como as outras. Pela estrutura atual não precisa de migração.
 
 - A entrada fica no Caderno (botão **Adicionar** nas abas Palavras e Kanji); a Home continua com Revisar como única ação principal.
@@ -109,7 +109,8 @@ Verificação: teste de repositório (salvar sem recorte, duplicata, custom, bac
 - **AC-manual-kanji** (#139): `先` permite abrir a ficha e salvar o kanji com `origin_page_id = null`.
 - **AC-manual-dup** (#139): salvar de novo não duplica nem rebaixa.
 - **AC-manual-custom** (#139): sem resultado, custom só salva com nota não vazia.
-- **AC-manual-nopage** (#139): detalhe e verso do card sem página não mostram bloco vazio nem erro.
+- **AC-manual-nopage** (#139): detalhe e verso do card sem página e sem frase não mostram bloco vazio nem erro.
+- **AC-manual-context** (#139): palavra com frase (preservada ao apagar a página, #133, ou ganha ao ser vinculada a um balão) continua mostrando a frase no detalhe e no verso, inclusive depois de exportar e restaurar o backup.
 - **AC-manual-offline** (#139): nenhuma chamada de rede.
 - **AC-delete:** deletar card remove card, SRS e logs; a palavra volta a `saved` e continua no Caderno. Confirmação na UI.
 

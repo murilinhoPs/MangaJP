@@ -15,7 +15,7 @@ A ficha do kanji mostra só o número de traços. Mostrar a ordem offline exige 
 
 ## Consequências
 
-- Sobre / Fontes em `/settings` mostra o crédito do KanjiVG com link.
+- Sobre / Fontes em `/settings` mostra o crédito do KanjiVG, o link do projeto, o link da [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) e o aviso de que os dados foram convertidos de SVG para SQLite.
 - Tamanho instalado estimado em cerca de 7 MB; o app final não foi medido. Medir antes e depois na implementação.
 - Considerar a distribuição conjunta como «mera agregação» é interpretação do projeto, não conferida na GNU, e não é parecer jurídico. Conferir antes de publicar em loja.
 - Comportamento em [kanji](../specs/kanji.md#ordem-dos-traços-153).
