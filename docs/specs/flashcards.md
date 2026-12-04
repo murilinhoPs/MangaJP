@@ -10,6 +10,7 @@ No máximo 1 card vocab por `word_id`. Template derivado. Deck ≠ Caderno (Q-N6
 
 - **F11:** CRUD vocab. `kind = vocab`. `UNIQUE(word_id, kind)`. F25 / [#118](https://github.com/murilinhoPs/MangaJP/pull/118): o backup JSON leva `cards`, `card_srs` e `review_logs`; restore **substitui** o SRS — [backup](backup.md).
 - Frente = `dict_form` (kanji/lemma; se só kana, kana). Verso = `reading` · até 3 glosses EN · `user_note` · `context_sentence` (tipo menor). Sem colunas `front`/`back`.
+- Palavra adicionada sem print (#139, planejada): verso sem frase só enquanto não houver uma — [caderno](caderno.md#adicionar-sem-print-139).
 - **F30 Could:** toggle «mostrar reading na frente» (default off) — [settings](settings.md).
 - Criação: ação **Aprendendo** / **Aprender**. Segundo Aprendendo no mesmo `word_id` não duplica; reativa ou no-op **sem** reset SRS (AC-card).
 - **F23 Should:** suspender no Deck → `suspend_reason = 'user'`; reativar → `null` e `word_states = learning`. Não deleta card, SRS nem logs. Suspender **não** muda `word_states`, só a razão. Sem migração Drift: `cards.suspend_reason` já existe no schema 9; F23 só passa a gravar `'user'`. Ação na lista do Deck (botão **Suspender** / **Reativar**); confirmação só para suspender. Lista (`listDeck`): todo card vocab, mais recentes primeiro; cards suspensos permanecem. API: `listDeck`, `suspendByUser`, `reactivate`; domínio: `isEligibleForReview`, `applyUserSuspend`, `applyReactivate`. Badge **Suspenso** tem prioridade sobre o estado do Caderno.
