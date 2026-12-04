@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/shell/shell_layout.dart';
+import '../../../core/shell/shell_dialog.dart';
+import '../../../core/shell/shell_snackbar.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/backup_file_port.dart';
 import '../data/backup_repository.dart';
@@ -198,58 +199,55 @@ class _BackupSectionState extends ConsumerState<BackupSection> {
     return showDialog<bool>(
       context: context,
       builder: (dialogContext) {
-        return AlertDialog(
-          key: BackupKeys.confirmDialog,
-          title: const Text(BackupLabels.confirmTitle),
-          content: const Text(BackupLabels.confirmBody),
-          actions: [
-            TextButton(
-              key: BackupKeys.confirmCancel,
-              style: TextButton.styleFrom(
-                foregroundColor: dialogContext.tokens.text2,
-                backgroundColor: Colors.transparent,
-                surfaceTintColor: Colors.transparent,
-                shadowColor: Colors.transparent,
-                side: BorderSide.none,
+        return EnterConfirms(
+          onConfirm: () => Navigator.of(dialogContext).pop(true),
+          child: AlertDialog(
+            key: BackupKeys.confirmDialog,
+            title: const Text(BackupLabels.confirmTitle),
+            content: const Text(BackupLabels.confirmBody),
+            actions: [
+              TextButton(
+                key: BackupKeys.confirmCancel,
+                autofocus: true,
+                style: TextButton.styleFrom(
+                  foregroundColor: dialogContext.tokens.text2,
+                  backgroundColor: Colors.transparent,
+                  surfaceTintColor: Colors.transparent,
+                  shadowColor: Colors.transparent,
+                  side: BorderSide.none,
+                ),
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: const Text(BackupLabels.cancel),
               ),
-              onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text(BackupLabels.cancel),
-            ),
-            FilledButton(
-              key: BackupKeys.confirmRestore,
-              style: FilledButton.styleFrom(
-                backgroundColor: dialogContext.tokens.danger,
-                foregroundColor: dialogContext.tokens.onCoral,
-                surfaceTintColor: Colors.transparent,
-                side: BorderSide(color: dialogContext.tokens.danger),
+              FilledButton(
+                key: BackupKeys.confirmRestore,
+                style: FilledButton.styleFrom(
+                  backgroundColor: dialogContext.tokens.danger,
+                  foregroundColor: dialogContext.tokens.onCoral,
+                  surfaceTintColor: Colors.transparent,
+                  side: BorderSide(color: dialogContext.tokens.danger),
+                ),
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: const Text(BackupLabels.confirmAction),
               ),
-              onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text(BackupLabels.confirmAction),
-            ),
-          ],
+            ],
+          ),
         );
       },
     );
   }
 
   void _snack(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        behavior: SnackBarBehavior.floating,
-        margin: EdgeInsets.fromLTRB(
-          16,
-          0,
-          16,
-          ShellLayout.commandBarPaddingOf(context) + 8,
-        ),
-        duration: kBackupShotRejected ||
-                kBackupShotOk ||
-                kBackupShotSkipped ||
-                kBackupShotExportFailed
-            ? const Duration(minutes: 5)
-            : const Duration(seconds: 4),
-      ),
+    showShellSnackBar(
+      context,
+      message,
+      duration:
+          kBackupShotRejected ||
+              kBackupShotOk ||
+              kBackupShotSkipped ||
+              kBackupShotExportFailed
+          ? const Duration(minutes: 5)
+          : const Duration(seconds: 4),
     );
   }
 }

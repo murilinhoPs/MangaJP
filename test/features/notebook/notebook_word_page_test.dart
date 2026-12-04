@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart' show InsertMode, Value;
 import 'package:drift/native.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -1393,6 +1394,74 @@ void main() {
         expect(find.byType(NotebookPage), findsOneWidget);
         expect(find.byKey(NotebookKeys.row(env.wordId)), findsNothing);
         expect(await env.db.select(env.db.userWords).get(), isEmpty);
+      },
+    );
+
+    testWidgets(
+      'double Enter within 40 ms or held Enter does not confirm Apagar o card também at $label',
+      (tester) async {
+        final env = await _openWord(
+          tester,
+          jmdictPath: jmdictPath,
+          size: size,
+          state: WordState.learning,
+          card: true,
+        );
+        final before = await _persistSnapshot(env.db);
+
+        await tester.scrollUntilVisible(
+          find.byKey(NotebookWordKeys.removeFromNotebook),
+          80,
+          scrollable: find.descendant(
+            of: find.byType(NotebookWordPage),
+            matching: find.byType(Scrollable),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // Case 1: Enter, release, then Enter again ~40 ms later.
+        await tester.tap(find.byKey(NotebookWordKeys.removeFromNotebook));
+        await tester.pumpAndSettle();
+        expect(find.text('Remover do Caderno?'), findsOneWidget);
+
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.enter);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.enter);
+        await tester.pump(const Duration(milliseconds: 40));
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.enter);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+
+        expect(find.text('Apagar o card também?'), findsOneWidget);
+        expect(await _persistSnapshot(env.db), before);
+
+        await tester.tap(
+          find.byKey(NotebookWordKeys.removeFromNotebookCardCancel),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(AlertDialog), findsNothing);
+        expect(await _persistSnapshot(env.db), before);
+
+        // Case 2: Held Enter (KeyRepeatEvent) across the transition.
+        await tester.tap(find.byKey(NotebookWordKeys.removeFromNotebook));
+        await tester.pumpAndSettle();
+        expect(find.text('Remover do Caderno?'), findsOneWidget);
+
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.enter);
+        await tester.pump(const Duration(milliseconds: 40));
+        await tester.sendKeyRepeatEvent(LogicalKeyboardKey.enter);
+        await tester.pump(const Duration(milliseconds: 40));
+        await tester.sendKeyRepeatEvent(LogicalKeyboardKey.enter);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+
+        expect(find.text('Apagar o card também?'), findsOneWidget);
+        expect(await _persistSnapshot(env.db), before);
+
+        await tester.tap(
+          find.byKey(NotebookWordKeys.removeFromNotebookCardCancel),
+        );
+        await tester.pumpAndSettle();
+        expect(await _persistSnapshot(env.db), before);
       },
     );
   }

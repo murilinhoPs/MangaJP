@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/shell/shell_dialog.dart';
 import '../../../core/shell/shell_layout.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../notebook/presentation/notebook_controller.dart';
@@ -173,29 +174,33 @@ class _DeckRow extends ConsumerWidget {
       context: context,
       builder: (dialogContext) {
         final tokens = dialogContext.tokens;
-        return AlertDialog(
-          key: DeckKeys.suspendDialog,
-          title: const Text(DeckLabels.suspenderTitulo),
-          content: const Text(DeckLabels.suspenderBody),
-          actions: [
-            TextButton(
-              key: DeckKeys.suspendCancel,
-              style: TextButton.styleFrom(
-                foregroundColor: tokens.text2,
-                backgroundColor: Colors.transparent,
-                surfaceTintColor: Colors.transparent,
-                shadowColor: Colors.transparent,
-                side: BorderSide.none,
+        return EnterConfirms(
+          onConfirm: () => Navigator.of(dialogContext).pop(true),
+          child: AlertDialog(
+            key: DeckKeys.suspendDialog,
+            title: const Text(DeckLabels.suspenderTitulo),
+            content: const Text(DeckLabels.suspenderBody),
+            actions: [
+              TextButton(
+                key: DeckKeys.suspendCancel,
+                style: TextButton.styleFrom(
+                  foregroundColor: tokens.text2,
+                  backgroundColor: Colors.transparent,
+                  surfaceTintColor: Colors.transparent,
+                  shadowColor: Colors.transparent,
+                  side: BorderSide.none,
+                ),
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: const Text(DeckLabels.cancelar),
               ),
-              onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text(DeckLabels.cancelar),
-            ),
-            FilledButton(
-              key: DeckKeys.suspendConfirm,
-              onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text(DeckLabels.suspender),
-            ),
-          ],
+              FilledButton(
+                key: DeckKeys.suspendConfirm,
+                autofocus: true,
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: const Text(DeckLabels.suspender),
+              ),
+            ],
+          ),
         );
       },
     );

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/shell/shell_snackbar.dart';
 import '../../../core/utils/graphemes.dart';
 import '../../../core/theme/app_theme.dart';
 
@@ -54,9 +55,7 @@ class JishoLink extends ConsumerWidget {
         // The system may be unable to launch a browser.
       }
       if (!opened && context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Não foi possível abrir o Jisho.')),
-        );
+        showShellSnackBar(context, 'Não foi possível abrir o Jisho.');
       }
     },
     child: const Text('Ver no Jisho'),

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/router/opaque_cupertino_page.dart';
 import '../../../core/shell/kbd_chip.dart';
+import '../../../core/shell/shell_dialog.dart';
 import '../../../core/shell/shell_layout.dart';
 import '../../../core/shell/shell_nav.dart';
 import '../../../core/shell/shell_registry.dart';
@@ -75,25 +76,29 @@ Future<bool> confirmLeaveReview(BuildContext context) async {
       context: context,
       builder: (dialogContext) {
         final tokens = dialogContext.tokens;
-        return AlertDialog(
-          key: ReviewKeys.leaveDialog,
-          title: const Text(ReviewLabels.sairTitulo),
-          actions: [
-            TextButton(
-              key: ReviewKeys.leaveCancel,
-              style: TextButton.styleFrom(foregroundColor: tokens.text2),
-              onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text(ReviewLabels.cancelar),
-            ),
-            TextButton(
-              key: ReviewKeys.leaveConfirm,
-              onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: Text(
-                ReviewLabels.sair,
-                style: TextStyle(color: tokens.coral),
+        return EnterConfirms(
+          onConfirm: () => Navigator.of(dialogContext).pop(true),
+          child: AlertDialog(
+            key: ReviewKeys.leaveDialog,
+            title: const Text(ReviewLabels.sairTitulo),
+            actions: [
+              TextButton(
+                key: ReviewKeys.leaveCancel,
+                style: TextButton.styleFrom(foregroundColor: tokens.text2),
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: const Text(ReviewLabels.cancelar),
               ),
-            ),
-          ],
+              TextButton(
+                key: ReviewKeys.leaveConfirm,
+                autofocus: true,
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: Text(
+                  ReviewLabels.sair,
+                  style: TextStyle(color: tokens.coral),
+                ),
+              ),
+            ],
+          ),
         );
       },
     );
@@ -389,25 +394,42 @@ class _ReviewCardBodyState extends ConsumerState<_ReviewCardBody> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Expanded(
-                    child: Center(
-                      child: ConstrainedBox(
-                        // Desktop card max width. Deck / not in tokens.json.
-                        constraints: const BoxConstraints(maxWidth: 640),
-                        child: _ReviewCard(
-                          lemma: card.lemma,
-                          remaining: remaining,
-                          contextSentence: _shownSentence(card.contextSentence),
-                          reading: showKana ? kana : null,
-                          gloss: _revealed && gloss.isNotEmpty ? gloss : null,
-                          note:
-                              _revealed &&
-                                  card.userNote != null &&
-                                  card.userNote!.isNotEmpty
-                              ? card.userNote
-                              : null,
-                          wide: wide,
-                        ),
-                      ),
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        return SingleChildScrollView(
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              minHeight: constraints.maxHeight,
+                            ),
+                            child: Center(
+                              child: ConstrainedBox(
+                                // Desktop card max width. Deck / not in tokens.json.
+                                constraints: const BoxConstraints(
+                                  maxWidth: 640,
+                                ),
+                                child: _ReviewCard(
+                                  lemma: card.lemma,
+                                  remaining: remaining,
+                                  contextSentence: _shownSentence(
+                                    card.contextSentence,
+                                  ),
+                                  reading: showKana ? kana : null,
+                                  gloss: _revealed && gloss.isNotEmpty
+                                      ? gloss
+                                      : null,
+                                  note:
+                                      _revealed &&
+                                          card.userNote != null &&
+                                          card.userNote!.isNotEmpty
+                                      ? card.userNote
+                                      : null,
+                                  wide: wide,
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ),
                   const SizedBox(height: 16),

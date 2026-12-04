@@ -6,7 +6,9 @@ import 'package:image/image.dart' as img;
 import 'package:image_picker/image_picker.dart';
 
 import '../../../core/router/routes.dart';
+import '../../../core/shell/shell_dialog.dart';
 import '../../../core/shell/shell_layout.dart';
+import '../../../core/shell/shell_snackbar.dart';
 import '../../../core/shell/shell_nav.dart';
 import '../../../core/shell/shell_registry.dart';
 import '../../../core/shell/task_dock.dart';
@@ -99,6 +101,9 @@ class _CapturePageState extends ConsumerState<CapturePage> {
       if (!mounted) {
         return;
       }
+      final messenger = ScaffoldMessenger.maybeOf(context);
+      messenger?.clearSnackBars();
+      messenger?.removeCurrentSnackBar();
       if (kCaptureShotShareDenied) {
         setState(() {
           _error = CaptureLabels.sharePermissionDenied;
@@ -244,26 +249,30 @@ class _CapturePageState extends ConsumerState<CapturePage> {
       context: context,
       builder: (dialogContext) {
         final tokens = dialogContext.tokens;
-        return AlertDialog(
-          key: CaptureKeys.discardDialog,
-          title: const Text(CaptureLabels.descartarTitulo),
-          content: const Text(CaptureLabels.descartarCorpo),
-          actions: [
-            TextButton(
-              key: CaptureKeys.discardCancel,
-              style: TextButton.styleFrom(foregroundColor: tokens.text2),
-              onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text(CaptureLabels.cancelar),
-            ),
-            TextButton(
-              key: CaptureKeys.discardConfirm,
-              onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: Text(
-                CaptureLabels.descartar,
-                style: TextStyle(color: tokens.coral),
+        return EnterConfirms(
+          onConfirm: () => Navigator.of(dialogContext).pop(true),
+          child: AlertDialog(
+            key: CaptureKeys.discardDialog,
+            title: const Text(CaptureLabels.descartarTitulo),
+            content: const Text(CaptureLabels.descartarCorpo),
+            actions: [
+              TextButton(
+                key: CaptureKeys.discardCancel,
+                style: TextButton.styleFrom(foregroundColor: tokens.text2),
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: const Text(CaptureLabels.cancelar),
               ),
-            ),
-          ],
+              TextButton(
+                key: CaptureKeys.discardConfirm,
+                autofocus: true,
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: Text(
+                  CaptureLabels.descartar,
+                  style: TextStyle(color: tokens.coral),
+                ),
+              ),
+            ],
+          ),
         );
       },
     );
@@ -390,17 +399,12 @@ class _CapturePageState extends ConsumerState<CapturePage> {
     if (!mounted || fallbacks.isEmpty) {
       return;
     }
-    final messenger = ScaffoldMessenger.maybeOf(context);
-    if (messenger == null) {
-      return;
-    }
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(fallbacks.join('\n')),
-        duration: kCloudVisionShotFallbackNotice
-            ? const Duration(minutes: 5)
-            : const Duration(seconds: 4),
-      ),
+    showShellSnackBar(
+      context,
+      fallbacks.join('\n'),
+      duration: kCloudVisionShotFallbackNotice
+          ? const Duration(minutes: 5)
+          : const Duration(seconds: 4),
     );
   }
 

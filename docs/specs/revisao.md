@@ -18,6 +18,7 @@ Revisar vocab 100% offline com SM-2 clássico `sm2-jr@1`. Sem learning steps em 
 - Sessão termina com resumo (due restantes, novos, lapses, drills).
 - **F18 / AC-offline:** review + dict já baixado funcionam em airplane mode.
 - Tela de tarefa: dock próprio; esconde nav cards.
+- O cartão rola quando a frase, a glosa ou a nota não cabem. **Mostrar** e os quatro botões ficam fixos embaixo, em 390×844 e em 1280×800. Enter no diálogo «Sair da revisão?» confirma a saída.
 
 **Saída (F17):** a sessão **não** sai direto por swipe da borda (iOS) nem pelo back (Android). Saída explícita = **Fechar**. Swipe/back passam pelo `PopScope`: se **≥1 card respondido**, confirmação «Sair da revisão?»; se **nenhum**, sai direto. **Continuar lendo** na Home só abre o Leitor (swipe-back normal).
 
