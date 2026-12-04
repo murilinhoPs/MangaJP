@@ -1093,6 +1093,67 @@ void main() {
     expect(find.byKey(ReviewKeys.done), findsNothing);
     expect(tester.widget<Text>(find.byKey(ReviewKeys.lemma)).data, '食べる');
   });
+
+  testWidgets('a long revealed card scrolls and the ratings stay on screen', (
+    tester,
+  ) async {
+    final overflows = <String>[];
+    final previous = FlutterError.onError;
+    FlutterError.onError = (details) {
+      final text = details.exceptionAsString();
+      if (text.contains('overflowed')) {
+        overflows.add(text);
+      } else {
+        previous?.call(details);
+      }
+    };
+    addTearDown(() => FlutterError.onError = previous);
+
+    for (final size in [_phone, _desktop]) {
+      await _openReview(
+        tester,
+        jmdictPath: jmdictPath,
+        cards: [_taberuCard],
+        size: size,
+        customizeDb: (db) async {
+          await db
+              .update(db.userWords)
+              .write(
+                UserWordsCompanion(
+                  contextSentence: Value('${'猫を食べた。' * 8}\n'),
+                  userNote: Value('nota longa ' * 40),
+                ),
+              );
+        },
+      );
+      await tester.tap(find.byKey(ReviewKeys.reveal));
+      await tester.pumpAndSettle();
+      expect(find.byKey(ReviewKeys.rating(ReviewRating.good)), findsOneWidget);
+      expect(find.byKey(ReviewKeys.contextSentence), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    }
+    expect(overflows, isEmpty);
+  });
+
+  testWidgets('Enter confirms leaving an open review', (tester) async {
+    await _openReview(
+      tester,
+      jmdictPath: jmdictPath,
+      cards: [_taberuCard, _hayaiCard],
+      size: _phone,
+    );
+    await tester.tap(find.byKey(ReviewKeys.reveal));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(ReviewKeys.rating(ReviewRating.again)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(ShellKeys.dockAction('close')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(ReviewKeys.leaveDialog), findsOneWidget);
+    expect(await tester.sendKeyEvent(LogicalKeyboardKey.enter), isTrue);
+    await tester.pumpAndSettle();
+    expect(find.byType(ReviewPage), findsNothing);
+  });
 }
 
 const _phone = Size(390, 844);

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../../core/shell/kbd_chip.dart';
 import '../../../core/shell/shell_layout.dart';
+import '../../../core/shell/shell_snackbar.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../pages/domain/page_labels.dart';
 import '../../pages/presentation/clickable_phrase.dart';
@@ -327,8 +328,7 @@ class _LookupSheetState extends State<LookupSheet> {
         return;
       }
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Falha ao salvar: $error')));
+      showShellSnackBar(context, 'Falha ao salvar: $error');
     }
   }
 

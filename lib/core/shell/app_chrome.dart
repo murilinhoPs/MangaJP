@@ -138,14 +138,21 @@ class _AppChromeState extends ConsumerState<AppChrome> {
   Future<void> _openPalette(BuildContext context) async {
     _paletteOpen = true;
     final recentPageId = _recentPageId;
+    final nav = ShellPaletteNav.items(recentPageId: recentPageId);
+    final seen = {for (final item in nav) item.label};
+    final wide = ShellLayout.isWide(context);
     final items = <PaletteAction>[
-      ...ShellPaletteNav.items(recentPageId: recentPageId),
-      for (final action in _barActions(context))
-        PaletteAction(
-          id: 'bar-${action.id}',
-          label: action.label,
-          run: (_) => action.onPressed(),
-        ),
+      ...nav,
+      // On a wide window the command bar already shows these. Adding them
+      // again made "Revisar" and "Abrir galeria" appear twice at 1280.
+      if (!wide)
+        for (final action in _barActions(context))
+          if (seen.add(action.label))
+            PaletteAction(
+              id: 'bar-${action.id}',
+              label: action.label,
+              run: (_) => action.onPressed(),
+            ),
     ];
     try {
       await showCommandPalette(context, items: items);

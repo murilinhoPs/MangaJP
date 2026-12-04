@@ -14,6 +14,7 @@ import 'package:manga_jp/core/database/app_database.dart';
 import 'package:manga_jp/core/database/app_database_provider.dart';
 import 'package:manga_jp/core/router/routes.dart';
 import 'package:manga_jp/core/shell/shell_layout.dart';
+import 'package:manga_jp/core/shell/shell_snackbar.dart';
 import 'package:manga_jp/core/theme/app_theme.dart';
 import 'package:manga_jp/features/capture/data/image_source_service.dart';
 import 'package:manga_jp/features/capture/domain/capture_labels.dart';
@@ -56,6 +57,59 @@ void main() {
   setUp(() {
     png = fixturePng();
   });
+
+  testWidgets(
+    'normal notice is cleared when opening capture within 4 seconds',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: _harness(db: db),
+          child: MaterialApp(
+            theme: AppTheme.dark,
+            home: Scaffold(
+              body: Builder(
+                builder: (context) {
+                  return Column(
+                    children: [
+                      TextButton(
+                        onPressed: () =>
+                            showShellSnackBar(context, 'Aviso anterior'),
+                        child: const Text('Avisar'),
+                      ),
+                      TextButton(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) =>
+                                CapturePage(image: IncomingImage(bytes: png)),
+                          ),
+                        ),
+                        child: const Text('Abrir captura'),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Avisar'));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('Aviso anterior'), findsOneWidget);
+      await tester.tap(find.text('Abrir captura'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('Confirmar crop'), findsOneWidget);
+      expect(find.text('Aviso anterior'), findsNothing);
+    },
+  );
 
   testWidgets('fixture image → crop screen → 1 rect → non-empty PNG bytes', (
     tester,

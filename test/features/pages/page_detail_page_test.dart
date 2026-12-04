@@ -79,6 +79,35 @@ void main() {
     );
   }
 
+  testWidgets('Enter in the OCR editor does not save', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final db = await _openPage(
+      tester,
+      jmdictPath: jmdictPath,
+      pageId: 'ocr-editor-enter',
+      ocrText: '元の文章',
+    );
+    await tester.tap(find.byKey(PageDetailKeys.edit));
+    await tester.pumpAndSettle();
+    expect(find.byKey(PageDetailKeys.ocrEditor), findsOneWidget);
+    await tester.enterText(
+      find
+          .descendant(
+            of: find.byKey(PageDetailKeys.ocrEditor),
+            matching: find.byType(TextField),
+          )
+          .first,
+      '新しい文章',
+    );
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pump();
+    expect(find.byKey(PageDetailKeys.ocrEditor), findsOneWidget);
+    expect((await db.select(db.capturedCrops).get()).single.ocrText, '元の文章');
+  });
+
   testWidgets('/pages/:id shows ocr_text already persisted in Drift', (
     tester,
   ) async {

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/shell/shell_layout.dart';
+import '../../../core/shell/shell_snackbar.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/kanji.dart';
 import '../../notebook/data/notebook_repository.dart';
@@ -116,8 +117,7 @@ class _KanjiSheetState extends ConsumerState<KanjiSheet> {
         return;
       }
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Falha ao salvar: $error')));
+      showShellSnackBar(context, 'Falha ao salvar: $error');
     }
   }
 

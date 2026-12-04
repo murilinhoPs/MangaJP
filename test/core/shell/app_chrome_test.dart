@@ -368,6 +368,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(ShellKeys.palette), findsOneWidget);
+    expect(find.byKey(ShellKeys.paletteItem('revisar')), findsOneWidget);
+    expect(find.byKey(ShellKeys.paletteItem('bar-revisar')), findsNothing);
+    expect(find.byKey(ShellKeys.paletteItem('bar-galeria')), findsNothing);
+    expect(find.text('Abrir galeria'), findsOneWidget);
     expect(find.byKey(ShellKeys.paletteItem('caderno')), findsOneWidget);
     expect(find.byKey(ShellKeys.paletteItem('more')), findsNothing);
     expect(find.byKey(ShellKeys.paletteItem('paginas')), findsOneWidget);

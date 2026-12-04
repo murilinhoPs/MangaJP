@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/shell/shell_layout.dart';
+import '../../../core/shell/shell_dialog.dart';
+import '../../../core/shell/shell_snackbar.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/cloud_vision_shot.dart';
 import '../data/cloud_vision_store.dart';
@@ -230,22 +231,26 @@ class _CloudVisionSettingsSectionState
     return showDialog<bool>(
       context: context,
       builder: (dialogContext) {
-        return AlertDialog(
-          key: CloudVisionKeys.privacyDialog,
-          title: const Text(CloudVisionLabels.privacyTitle),
-          content: const Text(CloudVisionLabels.privacyBody),
-          actions: [
-            TextButton(
-              key: CloudVisionKeys.privacyDecline,
-              onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text(CloudVisionLabels.privacyDecline),
-            ),
-            TextButton(
-              key: CloudVisionKeys.privacyAccept,
-              onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text(CloudVisionLabels.privacyAccept),
-            ),
-          ],
+        return EnterConfirms(
+          onConfirm: () => Navigator.of(dialogContext).pop(true),
+          child: AlertDialog(
+            key: CloudVisionKeys.privacyDialog,
+            title: const Text(CloudVisionLabels.privacyTitle),
+            content: const Text(CloudVisionLabels.privacyBody),
+            actions: [
+              TextButton(
+                key: CloudVisionKeys.privacyDecline,
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: const Text(CloudVisionLabels.privacyDecline),
+              ),
+              TextButton(
+                key: CloudVisionKeys.privacyAccept,
+                autofocus: true,
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: const Text(CloudVisionLabels.privacyAccept),
+              ),
+            ],
+          ),
         );
       },
     );
@@ -320,20 +325,12 @@ class _CloudVisionSettingsSectionState
   }
 
   void _snack(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        behavior: SnackBarBehavior.floating,
-        margin: EdgeInsets.fromLTRB(
-          16,
-          0,
-          16,
-          ShellLayout.commandBarPaddingOf(context) + 8,
-        ),
-        duration: kCloudVisionShotErrorBanner
-            ? const Duration(minutes: 5)
-            : const Duration(seconds: 4),
-      ),
+    showShellSnackBar(
+      context,
+      message,
+      duration: kCloudVisionShotErrorBanner
+          ? const Duration(minutes: 5)
+          : const Duration(seconds: 4),
     );
   }
 }

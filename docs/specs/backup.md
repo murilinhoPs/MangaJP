@@ -89,7 +89,7 @@ Schema **mais antigo** que o app (ex. 8 no app 10) **é aceito**. Enums válidos
 | Restore ok com kanji pulado | «Backup restaurado. 1 kanji ignorado (literal inválido).» / «Backup restaurado. N kanji ignorados (literal inválido).» |
 | Falha no meio da transação (já revertida) | «Falha ao restaurar. Nada foi gravado.» |
 
-Snackbar flutuante; margem inferior = `ShellLayout.commandBarPaddingOf` + 8 (sobe o dock). Sobre / Fontes, se estiver na dobra de baixo, ainda pode ficar atrás do snackbar.
+Snackbar flutuante (`showShellSnackBar`): no wide sobe a command bar; no celular sobe o dock da tela de tarefa. Sobre / Fontes, se estiver na dobra de baixo, ainda pode ficar atrás do aviso enquanto ele está na tela.
 
 ### Plataformas
 
