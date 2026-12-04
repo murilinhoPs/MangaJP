@@ -141,6 +141,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
   String? _sizedImagePath;
   String? _resolvedImagePath;
   Size? _imageSize;
+  int _imageOrientation = 1;
   bool _imageResolved = true;
   int _imageLoadGen = 0;
   int _lookupGeneration = 0;
@@ -213,7 +214,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
     final overlayOn = ref.watch(readerOcrOverlayProvider);
     final wide = ShellLayout.isWide(context);
     final items = crops.asData?.value ?? const <PageCrop>[];
-    final boxes = overlayBoxesFor(items);
+    final boxes = overlayBoxesFor(items, orientation: _imageOrientation);
     final imagePath = page?.imagePath;
     _scheduleImageSize(imagePath);
     final imageSize = _imageSize;
@@ -529,22 +530,28 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
     if (imagePath == null || imagePath.isEmpty) {
       _resolvedImagePath = null;
       _imageSize = null;
+      _imageOrientation = 1;
       _imageResolved = true;
       return;
     }
     _resolvedImagePath = null;
     _imageSize = null;
+    _imageOrientation = 1;
     _imageResolved = false;
     ref.read(pageImageStoreProvider).resolvePageImagePath(imagePath).then((
       resolved,
     ) async {
       final size = resolved == null ? null : await pageImagePixelSize(resolved);
+      final orientation = resolved == null
+          ? 1
+          : await pageImageExifOrientation(resolved);
       if (!mounted || gen != _imageLoadGen) {
         return;
       }
       setState(() {
         _resolvedImagePath = resolved;
         _imageSize = size;
+        _imageOrientation = orientation;
         _imageResolved = true;
       });
     });
@@ -841,16 +848,16 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
       if (!mounted || generation != _lookupGeneration) {
         return;
       }
+      final message = error is DictionaryUnavailable
+          ? PageLabels.dicionarioIndisponivel
+          : PageLabels.consultaIndisponivel;
       setState(() {
         _lookupLoading = false;
-        _lookupError = '$error';
+        _lookupError = message;
       });
       if (!ShellLayout.isWide(context)) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('${PageLabels.dicionarioIndisponivel}: $error'),
-          ),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(message)));
       }
     }
   }

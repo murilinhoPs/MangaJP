@@ -1,3 +1,4 @@
+import 'package:manga_jp/features/capture/domain/off_ui.dart';
 import 'dart:io';
 
 import 'package:drift/native.dart';
@@ -46,6 +47,8 @@ List<Override> _harness({
 }
 
 void main() {
+  setUpAll(() => debugOffUiRunInline = true);
+  tearDownAll(() => debugOffUiRunInline = false);
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late Uint8List png;

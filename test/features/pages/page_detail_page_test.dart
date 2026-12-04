@@ -55,6 +55,30 @@ void main() {
     }
   });
 
+  for (final size in [const Size(1280, 800)]) {
+    testWidgets(
+      'missing dictionary shows a localized lookup message at $size',
+      (tester) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await _openPage(
+          tester,
+          jmdictPath: jmdictPath,
+          pageId: 'dictionary-missing',
+          ocrText: '猫',
+          dictionaryUnavailable: true,
+        );
+        final offset = tester.getTopLeft(find.byKey(PageDetailKeys.ocrText));
+        await tester.tapAt(offset + const Offset(8, 10));
+        await tester.pumpAndSettle();
+        expect(find.text(PageLabels.dicionarioIndisponivel), findsOneWidget);
+        expect(find.textContaining('assets/dict/jmdict.sqlite'), findsNothing);
+      },
+    );
+  }
+
   testWidgets('/pages/:id shows ocr_text already persisted in Drift', (
     tester,
   ) async {
@@ -1555,6 +1579,7 @@ Future<AppDatabase> _openPage(
   int extraCrops = 0,
   Future<void> Function(AppDatabase db, String cropId)? seed,
   MecabSegmenter? segmenter,
+  bool dictionaryUnavailable = false,
 }) async {
   final db = AppDatabase(NativeDatabase.memory());
   addTearDown(db.close);
@@ -1593,6 +1618,11 @@ Future<AppDatabase> _openPage(
         appDatabaseProvider.overrideWith((ref) => db),
         if (segmenter != null)
           mecabSegmenterProvider.overrideWith((ref) => segmenter),
+        if (dictionaryUnavailable)
+          dictionaryLookupProvider.overrideWith(
+            (ref) async =>
+                throw const DictionaryUnavailable('assets/dict/jmdict.sqlite'),
+          ),
         jmdictServiceProvider.overrideWith((ref) async {
           final service = JmdictService()..openFile(jmdictPath);
           ref.onDispose(service.close);

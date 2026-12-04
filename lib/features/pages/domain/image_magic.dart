@@ -123,6 +123,35 @@ Size? jpegSizeFromHeader(List<int> header) {
   return null;
 }
 
+/// EXIF orientation in the JPEG metadata prefix, or 1 if none is present.
+int jpegOrientationFromHeader(List<int> header) {
+  if (detectImageMagic(header) != ImageMagic.jpeg) return 1;
+  var i = 2;
+  while (i + 3 < header.length) {
+    if (header[i++] != 0xff) return 1;
+    while (i < header.length && header[i] == 0xff) {
+      i++;
+    }
+    if (i >= header.length) return 1;
+    final marker = header[i++];
+    if (marker == 0xd9 || marker == 0xda) return 1;
+    if ((marker >= 0xd0 && marker <= 0xd8) || marker == 0x01) continue;
+    if (i + 1 >= header.length) return 1;
+    final length = (header[i] << 8) | header[i + 1];
+    final end = i + length;
+    if (length < 2 || end > header.length) return 1;
+    if (marker == 0xe1) {
+      final orientation = _jpegExifOrientation(header, i + 2, end);
+      if (orientation != null && orientation >= 1 && orientation <= 8) {
+        return orientation;
+      }
+    }
+    if (_isSof(marker)) return 1;
+    i = end;
+  }
+  return 1;
+}
+
 /// VP8 / VP8L / VP8X canvas size from a RIFF/WEBP prefix.
 ///
 /// Simple WebP (no VP8X) stores the whole bitstream in one `VP8 `/`VP8L`

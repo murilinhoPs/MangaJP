@@ -1,3 +1,4 @@
+import 'package:manga_jp/features/capture/domain/off_ui.dart';
 import 'dart:io';
 
 import 'package:drift/drift.dart' show Value;
@@ -47,6 +48,8 @@ class _Clock {
 }
 
 void main() {
+  setUpAll(() => debugOffUiRunInline = true);
+  tearDownAll(() => debugOffUiRunInline = false);
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late Directory tmp;

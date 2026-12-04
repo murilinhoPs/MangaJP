@@ -102,6 +102,19 @@ void main() {
     _expectNoOutOfScopeControls(tester);
   });
 
+  testWidgets(
+    'missing dictionary shows localized error without raw asset details',
+    (tester) async {
+      await _openReview(
+        tester,
+        jmdictPath: jmdictPath,
+        dictionaryUnavailable: true,
+      );
+      expect(find.text(ReviewLabels.dictionaryUnavailable), findsOneWidget);
+      expect(find.textContaining('assets/dict/jmdict.sqlite'), findsNothing);
+    },
+  );
+
   testWidgets('suspended card is skipped and the queue stays empty', (
     tester,
   ) async {
@@ -1166,6 +1179,7 @@ Future<_Env> _openReview(
   Size size = const Size(390, 844),
   Future<void> Function(ReviewRepository review)? prepare,
   Future<void> Function(AppDatabase db)? customizeDb,
+  bool dictionaryUnavailable = false,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -1236,6 +1250,9 @@ Future<_Env> _openReview(
         appDatabaseProvider.overrideWith((ref) => db),
         reviewRepositoryProvider.overrideWith((ref) => review),
         jmdictServiceProvider.overrideWith((ref) async {
+          if (dictionaryUnavailable) {
+            throw const DictionaryUnavailable('assets/dict/jmdict.sqlite');
+          }
           final service = JmdictService()..openFile(jmdictPath);
           ref.onDispose(service.close);
           return service;
