@@ -12,12 +12,13 @@ Uma decisão por arquivo. ADR aceito é imutável: para reverter, ADR novo + sta
 | [ADR-0004](0004-nav-design-system.md) | Nav do Design System | Q-N8 | Aceita | 2026-10-08 |
 | [ADR-0005](0005-saida-revisao.md) | Saída da revisão | F17 | Aceita | 2026-10-14 |
 | [ADR-0006](0006-segmentador-mecab.md) | Segmentador = MeCab + IPADIC | #142 | Aceita | 2026-11-30 |
+| [ADR-0007](0007-ordem-de-tracos-kanjivg.md) | Ordem dos traços = KanjiVG | #153 | Aceita | 2026-12-04 |
 
 Outras decisões fechadas no PRD (Q-B2 imagens, Q-N2 gloss EN, Q-N5 furigana, Q-N6 Deck×Caderno, Q-N7 tags) ainda não têm ADR — estão nas [specs](../README.md#specs).
 
 ## Template
 
-Copiar para `NNNN-titulo-curto.md`. Próximo número livre: **0007**.
+Copiar para `NNNN-titulo-curto.md`. Próximo número livre: **0008**.
 
 ```markdown
 # ADR-NNNN — Título

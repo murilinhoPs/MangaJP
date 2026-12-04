@@ -64,6 +64,7 @@ Templates GitHub (fora de `/docs`): [`.github/pull_request_template.md`](../.git
 - [ADR-0004](adr/0004-nav-design-system.md) — Q-N8 nav
 - [ADR-0005](adr/0005-saida-revisao.md) — saída da revisão
 - [ADR-0006](adr/0006-segmentador-mecab.md) — segmentador MeCab + IPADIC ([#142](https://github.com/murilinhoPs/MangaJP/issues/142))
+- [ADR-0007](adr/0007-ordem-de-tracos-kanjivg.md) — ordem dos traços KanjiVG ([#153](https://github.com/murilinhoPs/MangaJP/issues/153))
 
 Outras decisões já fechadas no PRD (Q-B2, Q-N2, Q-N5, Q-N6, Q-N7) ficam nas specs até virarem ADR.
 
