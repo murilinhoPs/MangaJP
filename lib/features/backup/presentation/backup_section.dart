@@ -208,6 +208,7 @@ class _BackupSectionState extends ConsumerState<BackupSection> {
             actions: [
               TextButton(
                 key: BackupKeys.confirmCancel,
+                autofocus: true,
                 style: TextButton.styleFrom(
                   foregroundColor: dialogContext.tokens.text2,
                   backgroundColor: Colors.transparent,
@@ -220,7 +221,6 @@ class _BackupSectionState extends ConsumerState<BackupSection> {
               ),
               FilledButton(
                 key: BackupKeys.confirmRestore,
-                autofocus: true,
                 style: FilledButton.styleFrom(
                   backgroundColor: dialogContext.tokens.danger,
                   foregroundColor: dialogContext.tokens.onCoral,

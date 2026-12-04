@@ -101,6 +101,9 @@ class _CapturePageState extends ConsumerState<CapturePage> {
       if (!mounted) {
         return;
       }
+      final messenger = ScaffoldMessenger.maybeOf(context);
+      messenger?.clearSnackBars();
+      messenger?.removeCurrentSnackBar();
       if (kCaptureShotShareDenied) {
         setState(() {
           _error = CaptureLabels.sharePermissionDenied;

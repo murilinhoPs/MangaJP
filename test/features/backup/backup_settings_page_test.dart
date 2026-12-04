@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:manga_jp/app.dart';
 import 'package:manga_jp/core/database/app_database.dart';
@@ -129,6 +130,30 @@ void main() {
       expect(
         (await env.db.select(env.db.savedKanji).get()).single.literal,
         '食',
+      );
+    });
+
+    testWidgets('restore defaults to Cancelar and Enter keeps data at $label', (
+      tester,
+    ) async {
+      final files = MemoryBackupFilePort(importJson: sampleJson());
+      final env = await _openSettings(tester, files: files, size: size);
+      await _seedLocalWord(env.db);
+      await tester.ensureVisible(find.byKey(BackupKeys.restore));
+      await tester.tap(find.byKey(BackupKeys.restore));
+      await tester.pumpAndSettle();
+      expect(
+        FocusManager.instance.primaryFocus!.context!
+            .findAncestorWidgetOfExactType<TextButton>()
+            ?.key,
+        BackupKeys.confirmCancel,
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(find.byKey(BackupKeys.confirmDialog), findsNothing);
+      expect(
+        (await env.db.select(env.db.userWords).get()).single.id,
+        'keep-me',
       );
     });
 
