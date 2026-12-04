@@ -39,7 +39,7 @@ final class ReviewSessionProvider
     : super(
         from: null,
         argument: null,
-        retry: null,
+        retry: noDictionaryRetry,
         name: r'reviewSessionProvider',
         isAutoDispose: true,
         dependencies: null,
@@ -54,7 +54,7 @@ final class ReviewSessionProvider
   ReviewSession create() => ReviewSession();
 }
 
-String _$reviewSessionHash() => r'41fa776c2bc5f8d318e195882f104243103a7721';
+String _$reviewSessionHash() => r'23dc9b80189cd7122822d5d1507625737fbdb079';
 
 /// `/review` session: order is an in-memory snapshot of
 /// [ReviewRepository.dueQueue] (already capped to leftover new-per-day

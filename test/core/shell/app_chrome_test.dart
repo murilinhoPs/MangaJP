@@ -1,3 +1,4 @@
+import 'package:manga_jp/features/capture/domain/off_ui.dart';
 import 'package:drift/native.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -30,6 +31,8 @@ import '../../features/capture/fake_image_source_service.dart';
 import '../../features/capture/fixture_png.dart';
 
 void main() {
+  setUpAll(() => debugOffUiRunInline = true);
+  tearDownAll(() => debugOffUiRunInline = false);
   TestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('mobile shows 4 nav cards with labels and Início active', (

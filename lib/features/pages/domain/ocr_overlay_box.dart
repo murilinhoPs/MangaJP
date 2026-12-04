@@ -43,7 +43,10 @@ class OcrOverlayBox {
 }
 
 /// Maps persisted crops + optional engine blocks onto page-normalized boxes.
-List<OcrOverlayBox> overlayBoxesFor(List<PageCrop> crops) {
+List<OcrOverlayBox> overlayBoxesFor(
+  List<PageCrop> crops, {
+  int orientation = 1,
+}) {
   final out = <OcrOverlayBox>[];
   var number = 1;
   for (final crop in crops) {
@@ -72,7 +75,29 @@ List<OcrOverlayBox> overlayBoxesFor(List<PageCrop> crops) {
       );
     }
   }
-  return out;
+  if (orientation < 5 || orientation > 8) return out;
+  return [for (final box in out) _orientBox(box, orientation)];
+}
+
+OcrOverlayBox _orientBox(OcrOverlayBox box, int orientation) {
+  final (left, top) = switch (orientation) {
+    5 => (box.top, box.left),
+    6 => (1 - box.top - box.height, box.left),
+    7 => (1 - box.top - box.height, 1 - box.left - box.width),
+    8 => (box.top, 1 - box.left - box.width),
+    _ => (box.left, box.top),
+  };
+  return OcrOverlayBox(
+    id: box.id,
+    cropId: box.cropId,
+    number: box.number,
+    left: left,
+    top: top,
+    width: box.height,
+    height: box.width,
+    text: box.text,
+    confidence: box.confidence,
+  );
 }
 
 OcrOverlayBox _mapBlock({

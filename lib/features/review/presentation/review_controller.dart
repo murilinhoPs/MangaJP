@@ -60,7 +60,7 @@ class ReviewView {
 /// snapshot runs out, the done state reports how many are still due now;
 /// [reloadQueue] refetches `dueQueue` and continues. Persistence
 /// (study-day / drill vs SRS) lives in [ReviewRepository.answer].
-@riverpod
+@Riverpod(retry: noDictionaryRetry)
 class ReviewSession extends _$ReviewSession {
   List<ReviewCard>? _remaining;
   int _startedWith = 0;

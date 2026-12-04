@@ -28,7 +28,7 @@ final class JmdictServiceProvider
     : super(
         from: null,
         argument: null,
-        retry: null,
+        retry: noDictionaryRetry,
         name: r'jmdictServiceProvider',
         isAutoDispose: false,
         dependencies: null,
@@ -50,7 +50,7 @@ final class JmdictServiceProvider
   }
 }
 
-String _$jmdictServiceHash() => r'bab3a8d9a01d78fcf8ad2e495a2f820796ccb839';
+String _$jmdictServiceHash() => r'303f106abf62a6a782f33edfd7b54500a1b4ade9';
 
 @ProviderFor(dictionaryLookup)
 final dictionaryLookupProvider = DictionaryLookupProvider._();
@@ -67,7 +67,7 @@ final class DictionaryLookupProvider
     : super(
         from: null,
         argument: null,
-        retry: null,
+        retry: noDictionaryRetry,
         name: r'dictionaryLookupProvider',
         isAutoDispose: false,
         dependencies: null,
@@ -89,4 +89,4 @@ final class DictionaryLookupProvider
   }
 }
 
-String _$dictionaryLookupHash() => r'b2416d7429b1e52fadb8f0388667711e34867d11';
+String _$dictionaryLookupHash() => r'1c5536587d368e78b8744da7e666760b7c4bebba';
