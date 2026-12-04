@@ -71,4 +71,62 @@ void main() {
     await tester.pumpAndSettle();
     expect(result, isFalse);
   });
+
+  testWidgets('holding Enter does not repeat confirmation on a second dialog', (
+    tester,
+  ) async {
+    bool? firstResult;
+    bool? secondResult;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () async {
+                firstResult = await showDialog<bool>(
+                  context: context,
+                  builder: (dialogContext) => EnterConfirms(
+                    onConfirm: () => Navigator.pop(dialogContext, true),
+                    child: const Focus(
+                      autofocus: true,
+                      child: AlertDialog(title: Text('Primeiro?')),
+                    ),
+                  ),
+                );
+                if (!context.mounted || firstResult != true) {
+                  return;
+                }
+                secondResult = await showDialog<bool>(
+                  context: context,
+                  builder: (dialogContext) => EnterConfirms(
+                    onConfirm: () => Navigator.pop(dialogContext, true),
+                    child: const Focus(
+                      autofocus: true,
+                      child: AlertDialog(title: Text('Segundo?')),
+                    ),
+                  ),
+                );
+              },
+              child: const Text('Abrir'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Abrir'));
+    await tester.pumpAndSettle();
+
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(firstResult, isTrue);
+    expect(find.text('Segundo?'), findsOneWidget);
+
+    await tester.sendKeyRepeatEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+
+    expect(secondResult, isNull);
+    expect(find.text('Segundo?'), findsOneWidget);
+  });
 }

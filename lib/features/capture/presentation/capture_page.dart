@@ -399,10 +399,6 @@ class _CapturePageState extends ConsumerState<CapturePage> {
     if (!mounted || fallbacks.isEmpty) {
       return;
     }
-    final messenger = ScaffoldMessenger.maybeOf(context);
-    if (messenger == null) {
-      return;
-    }
     showShellSnackBar(
       context,
       fallbacks.join('\n'),

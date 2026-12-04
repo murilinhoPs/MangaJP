@@ -448,6 +448,7 @@ class _NotebookWordBody extends ConsumerWidget {
                 dialogContext,
                 cancelKey: NotebookWordKeys.removeFromNotebookCardCancel,
                 confirmKey: NotebookWordKeys.removeFromNotebookCardConfirm,
+                autofocusConfirm: false,
               ),
             ),
           );
@@ -482,6 +483,7 @@ List<Widget> _dangerDialogActions(
   BuildContext context, {
   required Key cancelKey,
   required Key confirmKey,
+  bool autofocusConfirm = true,
 }) {
   final tokens = context.tokens;
   return [
@@ -499,7 +501,7 @@ List<Widget> _dangerDialogActions(
     ),
     FilledButton(
       key: confirmKey,
-      autofocus: true,
+      autofocus: autofocusConfirm,
       style: FilledButton.styleFrom(
         backgroundColor: tokens.danger,
         foregroundColor: tokens.onCoral,

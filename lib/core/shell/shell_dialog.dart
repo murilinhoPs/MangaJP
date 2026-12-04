@@ -22,8 +22,10 @@ class EnterConfirms extends StatelessWidget {
   Widget build(BuildContext context) {
     return Shortcuts(
       shortcuts: const <ShortcutActivator, Intent>{
-        SingleActivator(LogicalKeyboardKey.enter): _ConfirmDialogIntent(),
-        SingleActivator(LogicalKeyboardKey.numpadEnter): _ConfirmDialogIntent(),
+        SingleActivator(LogicalKeyboardKey.enter, includeRepeats: false):
+            _ConfirmDialogIntent(),
+        SingleActivator(LogicalKeyboardKey.numpadEnter, includeRepeats: false):
+            _ConfirmDialogIntent(),
       },
       child: Actions(
         actions: <Type, Action<Intent>>{
