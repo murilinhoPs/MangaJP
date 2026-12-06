@@ -1,3 +1,4 @@
+import 'package:manga_jp/features/capture/domain/off_ui.dart';
 import 'package:drift/native.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -36,6 +37,8 @@ class _SeedPage {
 }
 
 void main() {
+  setUpAll(() => debugOffUiRunInline = true);
+  tearDownAll(() => debugOffUiRunInline = false);
   TestWidgetsFlutterBinding.ensureInitialized();
 
   for (final size in [_phone, _desktop]) {

@@ -13,7 +13,10 @@ abstract final class PageLabels {
   static const adicionar = 'Captura';
   static const nenhumOcr = 'Nenhum texto OCR nesta página.';
   static const toquePalavra = 'Toque uma palavra no texto.';
-  static const dicionarioIndisponivel = 'Dicionário indisponível';
+  static const dicionarioIndisponivel =
+      'Dicionário indisponível. Verifique a instalação do app e tente novamente.';
+  static const consultaIndisponivel =
+      'Não foi possível consultar o dicionário. Tente novamente.';
   static const aprendendo = 'Aprendendo';
   static const conhecido = 'Conhecido';
   static const ignorar = 'Ignorar';

@@ -11,6 +11,7 @@ import '../../../core/shell/shell_registry.dart';
 import '../../../core/shell/task_dock.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../home/presentation/home_controller.dart';
+import '../../dictionary/data/jmdict_provider.dart';
 import '../domain/review_labels.dart';
 import '../domain/review_rating.dart';
 import 'review_controller.dart';
@@ -197,7 +198,9 @@ class ReviewPage extends ConsumerWidget {
               child: Padding(
                 padding: const EdgeInsets.all(24),
                 child: Text(
-                  '$error',
+                  error is DictionaryUnavailable
+                      ? ReviewLabels.dictionaryUnavailable
+                      : ReviewLabels.reviewUnavailable,
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),

@@ -27,6 +27,32 @@ PageCrop _crop({
 }
 
 void main() {
+  test('legacy JPEG orientation transforms crop and OCR block coordinates', () {
+    final crop = _crop(
+      id: 'legacy',
+      left: .1,
+      top: .2,
+      width: .3,
+      height: .4,
+      ocrBlocks: const [
+        OcrBlockGeometry(text: '猫', left: .2, top: .25, width: .5, height: .5),
+      ],
+    );
+    final expectations = {
+      5: (.3, .16),
+      6: (.5, .16),
+      7: (.5, .69),
+      8: (.3, .69),
+    };
+    for (final entry in expectations.entries) {
+      final box = overlayBoxesFor([crop], orientation: entry.key).single;
+      expect(box.left, closeTo(entry.value.$1, 1e-9));
+      expect(box.top, closeTo(entry.value.$2, 1e-9));
+      expect(box.width, closeTo(.2, 1e-9));
+      expect(box.height, closeTo(.15, 1e-9));
+      expect(box.cropId, 'legacy');
+    }
+  });
   test('no Rect falls back to the crop rectangle, not dashed', () {
     final boxes = overlayBoxesFor([
       _crop(

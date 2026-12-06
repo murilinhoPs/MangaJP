@@ -1,3 +1,4 @@
+import 'package:manga_jp/features/capture/domain/off_ui.dart';
 import 'package:drift/native.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -30,6 +31,8 @@ const _desktop = Size(1280, 800);
 const _fallbackNotice = 'Chave inválida. Recorte lido com manga-ocr.';
 
 void main() {
+  setUpAll(() => debugOffUiRunInline = true);
+  tearDownAll(() => debugOffUiRunInline = false);
   TestWidgetsFlutterBinding.ensureInitialized();
 
   for (final size in [_phone, _desktop]) {

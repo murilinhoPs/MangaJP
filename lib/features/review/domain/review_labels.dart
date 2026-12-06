@@ -5,6 +5,10 @@ abstract final class ReviewLabels {
   static const sessao = 'Sessão';
   static const mostrar = 'Mostrar';
   static const fechar = 'Fechar';
+  static const dictionaryUnavailable =
+      'Dicionário indisponível. Verifique a instalação do app e tente novamente.';
+  static const reviewUnavailable =
+      'Não foi possível carregar a revisão. Tente novamente.';
   static const empty = 'Nenhum card para revisar.';
   static const emptyHint = 'A fila de hoje está vazia.';
   static const done = 'Sessão concluída';

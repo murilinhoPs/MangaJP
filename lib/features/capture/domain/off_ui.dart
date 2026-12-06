@@ -1,15 +1,14 @@
-import 'dart:async';
-
 import 'package:flutter/foundation.dart';
 
 /// Runs [callback] off the UI isolate in production.
 ///
-/// [AutomatedTestWidgetsFlutterBinding] does not pump isolate completions as
-/// frames, so widget tests (and the `test` package zone) run the work in a
-/// later event instead. The caller still `await`s, so `_confirm` is not
-/// synchronous on the tap. Production uses [compute] / `Isolate.run`.
+/// Widget tests that cannot pump isolate completions may explicitly opt into
+/// inline execution. Ordinary tests exercise the production [compute] path.
+@visibleForTesting
+bool debugOffUiRunInline = false;
+
 Future<R> offUiCompute<Q, R>(ComputeCallback<Q, R> callback, Q message) {
-  if (Zone.current[#test.declarer] != null) {
+  if (debugOffUiRunInline) {
     return Future<R>(() => callback(message));
   }
   return compute(callback, message);

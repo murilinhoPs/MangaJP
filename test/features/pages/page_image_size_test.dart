@@ -45,6 +45,30 @@ void main() {
     expect(await pageImagePixelSize('/no-such-overlay.png'), isNull);
   });
 
+  test('JPEG with large metadata before SOF keeps EXIF orientation', () async {
+    final dir = await Directory.systemTemp.createTemp('page-jpeg-metadata-');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final jpeg = fixtureJpeg(width: 80, height: 40, orientation: 6);
+    final largeSegment = <int>[
+      0xff,
+      0xe2,
+      0xff,
+      0xff,
+      ...List.filled(65533, 0),
+    ];
+    final file = File('${dir.path}/legacy.png');
+    file.writeAsBytesSync([
+      jpeg[0],
+      jpeg[1],
+      ...largeSegment,
+      ...largeSegment,
+      ...largeSegment,
+      ...jpeg.skip(2),
+    ]);
+    expect(await pageImagePixelSize(file.path), const Size(40, 80));
+    expect(await pageImageExifOrientation(file.path), 6);
+  });
+
   test(
     'pageImagePixelSize reads a real PNG header without full decode',
     () async {

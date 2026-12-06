@@ -12,6 +12,9 @@ bool debugPageImageUsePlaceholder = false;
 /// True when [path] points at a readable file (native). Always false on web.
 bool pageImageFileExists(String? path) => impl.pageImageFileExists(path);
 
+Future<int> pageImageExifOrientation(String? path) =>
+    Future<int>.microtask(() => impl.pageImageExifOrientation(path));
+
 /// Pixel size of a page image at [path], or null if missing / unreadable / web.
 ///
 /// Completes in a later microtask so callers can kick this off from `build`
