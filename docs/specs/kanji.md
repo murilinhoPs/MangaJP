@@ -81,6 +81,30 @@ Follow-up [#91](https://github.com/murilinhoPs/MangaJP/issues/91): no layout lar
 
 Em `/notebook/kanji/:char`, **Ver no Jisho** (`TextButton`, `text2`, à esquerda) fica abaixo dos dados do kanji (ou de «sem dados do dicionário») e antes das palavras do Caderno. Abre `https://jisho.org/search/<literal>%23kanji` (ex.: `先` → `.../search/%E5%85%88%23kanji`). Abertura, falha e privacidade: iguais a [caderno](caderno.md#detalhe-da-palavra-remover-e-jisho-152). A ficha em bottom sheet não ganha o botão nesta entrega.
 
+### Ordem dos traços (#153)
+
+> Planejado em [#153](https://github.com/murilinhoPs/MangaJP/issues/153), **ainda não implementado**. Dados, formato e licença: [ADR-0007](../adr/0007-ordem-de-tracos-kanjivg.md).
+
+- Botão **play** ao lado do kanji, no detalhe `/notebook/kanji/:char` e na ficha em bottom sheet (rótulo "Ver ordem dos traços", alvo de 44 px ou mais).
+- O kanji principal **nunca anima**. Ao tocar no play, abre ao lado dele um **segundo widget**, um quadro quadrado com o kanji desenhado traço a traço, e a animação começa. Antes do toque, esse widget não aparece.
+- Sem largura para os dois lado a lado, o segundo widget desce para a linha de baixo, sem corte.
+- No widget: **Reproduzir / Pausar**, **Anterior**, **Próximo**, **Repetir** e contador "3 / 6". Alvos de 44 px ou mais.
+- Traço atual em destaque; traços feitos na cor do texto; os que faltam, esmaecidos.
+- Velocidade fixa. Ponto de partida a ajustar no aparelho: cerca de 0,6 s por traço e 0,2 s de pausa.
+- Anterior / Próximo pausam a animação. No fim, fica o kanji completo.
+- Trocar de kanji ou sair da tela zera e para.
+- Reduzir movimento ligado no sistema: o play abre o mesmo widget ao lado, sem animação, com o kanji completo; Reproduzir some; Anterior / Próximo mostram cada traço pronto.
+- Leitor de tela: botões rotulados e "traço 3 de 6".
+- Caractere sem dados: o botão play e o widget não aparecem; o resto da ficha fica como hoje.
+- Contagem: o contador usa os traços do KanjiVG. O número "Traços" continua vindo do KANJIDIC2; os dois podem divergir em alguns kanji.
+- Ficha em bottom sheet: o widget entra na área que rola; "Salvar kanji" continua fixo.
+
+Fora desta entrega: desenhar com o dedo, correção de traços, cards de kanji (F38), controle de velocidade, números nos traços, variantes.
+
+Verificação: teste do conversor com amostra; widget dos controles, reduzir movimento e falta de dados; um aparelho ou simulador para ver a animação; prints 390×844 e 1280×800; medir o tamanho do app antes e depois.
+
+> Planejado em [#139](https://github.com/murilinhoPs/MangaJP/issues/139), ainda não implementado: **Adicionar** na aba Kanji busca um kanji digitado e abre a ficha; salvar grava `origin_page_id = null` — [caderno](caderno.md#adicionar-sem-print-139).
+
 ### Fora de escopo
 
 - Flashcards de kanji e SRS de kanji nesta entrega (F45 «fora do SRS»). F38 sai do Won't: [M2b](../roadmap.md#m2b--kanji-no-srs).
@@ -101,6 +125,14 @@ Em `/notebook/kanji/:char`, **Ver no Jisho** (`TextButton`, `text2`, à esquerda
 - **AC-kanji-no-srs:** kanji salvo não entra na fila de revisão e não cria `kind = kanji`.
 - **AC-kanjidic-attr:** a seção Sobre / Fontes **dentro de `/settings`** (sem rota nova) mostra «KANJIDIC2 © EDRDG, CC BY-SA 4.0» com link para https://www.edrdg.org/wiki/index.php/KANJIDIC_Project.
 - **AC-jisho-kanji** (#152): no detalhe de `先`, **Ver no Jisho** abre a página do kanji, também sem linha na tabela `kanji`.
+- **AC-strokes-play** (#153): antes do toque só há o kanji e o play; ao tocar, o segundo widget abre ao lado e anima; o kanji principal não muda.
+- **AC-strokes-order** (#153): em `先`, 6 traços na ordem do KanjiVG; contador 1/6 a 6/6.
+- **AC-strokes-controls** (#153): reproduzir, pausar, anterior, próximo e repetir funcionam.
+- **AC-strokes-where** (#153): aparece no detalhe e na ficha em bottom sheet; "Salvar kanji" segue alcançável.
+- **AC-strokes-motion** (#153): com reduzir movimento, não há animação e o passo a passo funciona.
+- **AC-strokes-miss** (#153): sem dados, sem erro e sem espaço vazio.
+- **AC-strokes-offline** (#153): nenhuma chamada de rede no app.
+- **AC-strokes-attr** (#153): Sobre / Fontes mostra «KanjiVG © Ulrich Apel, CC BY-SA 3.0», link do projeto (https://kanjivg.tagaini.net), link da licença (https://creativecommons.org/licenses/by-sa/3.0/) e o aviso «Dados convertidos de SVG para SQLite.»
 
 ## Como verificar
 

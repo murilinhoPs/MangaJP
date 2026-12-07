@@ -55,6 +55,42 @@ Ordem do detalhe: palavra, leitura, estado, glosa e nota (se houver), frase, lin
 - Sem internet: o navegador mostra o próprio erro. O app não testa a conexão.
 - Privacidade: só o termo vai na URL, e só no toque. Nada de frase, nota ou imagem; nada é carregado antes. Ver no Jisho não grava nada nem muda estado.
 
+## Adicionar sem print (#139)
+
+> Planejado em [#139](https://github.com/murilinhoPs/MangaJP/issues/139), **ainda não implementado**.
+
+Digitar uma palavra ou um kanji, consultar o JMdict / KANJIDIC2 offline e salvar, sem página, recorte ou OCR.
+
+1. Caderno → botão **Adicionar** → tela de busca com campo de texto.
+2. Digitar em japonês (kanji ou kana). A busca roda offline.
+3. Resultados:
+   - **Palavra:** forma exata; se não houver, deinflexão (`食べた` → 食べる, como F7). Homógrafos em lista, ordem por prioridade JMdict.
+   - **Kanji:** se o texto tiver kanji, cada um aparece numa seção "Kanji"; tocar abre a ficha atual.
+4. Tocar na palavra abre o lookup atual: Salvar / Aprendendo / Conhecido / Ignorar.
+5. Salvar kanji usa a ficha atual (`origin_page_id = null`).
+
+Não há segmentação de frase: o campo é para um termo.
+
+- Buscar ou abrir resultado não grava nada.
+- Ações iguais às do balão (`caderno.md`): Salvar nunca rebaixa; Aprendendo cria no máximo 1 card.
+- Palavra já salva: mostra o estado atual; não duplica. Se depois aparecer num balão, ganha o vínculo com o recorte e passa a ter frase e página.
+- Palavra manual não cria linha em `crop_words`, `crops` nem `pages`.
+- Sem resultado: "Nenhuma entrada no dicionário." + **Criar entrada custom**. Nota obrigatória; mesma deduplicação de hoje (`lemma_key`, notas somadas).
+- Campo vazio: dica "Digite uma palavra ou um kanji em japonês."
+- Dicionário indisponível: mensagem em português, sem crash e sem oferecer custom.
+- Palavra sem página, no Caderno: sem miniatura, sem "Ver página", sem tag. "Ver no Jisho" continua. O bloco Frase só some quando não há frase (nem de recorte, nem em `words.context_sentence`).
+- Card: frente = palavra; verso = leitura, até 3 glosses, nota e a frase, quando houver. Origem manual ou falta de página não escondem uma frase existente (#133, ou palavra vinculada depois a um balão).
+- Backup: palavra manual entra como as outras. Pela estrutura atual não precisa de migração.
+
+- A entrada fica no Caderno (botão **Adicionar** nas abas Palavras e Kanji); a Home continua com Revisar como única ação principal.
+- Entrada custom: a leitura fica igual ao texto digitado; sem campo de leitura nesta entrega.
+- Termo sem página não ganha selo «manual» nem campo de frase de exemplo.
+- Kanji salvo assim não entra na revisão (F38 à parte). Palavra de um kanji só, com Aprendendo, entra na revisão normalmente.
+
+Fora desta entrega: busca por romaji ou por significado, frase inteira, escrita à mão, importar lista, editar nota depois (Caderno é consulta), cards de kanji (F38).
+
+Verificação: teste de repositório (salvar sem recorte, duplicata, custom, backup ida e volta); widget nos dois tamanhos; prints conforme [`print-rules.md`](../qa/print-rules.md).
+
 ## Critérios de aceite
 
 - **AC-save:** Salvar grava `words` + `word_states = saved` + `crop_words`, sem card; salvar de novo é no-op e nunca rebaixa.
@@ -67,6 +103,15 @@ Ordem do detalhe: palavra, leitura, estado, glosa e nota (se houver), frase, lin
 - **AC-jisho-word** (#152): em `高い`, **Ver no Jisho** abre `https://jisho.org/search/%E9%AB%98%E3%81%84`, com ou sem página de origem.
 - **AC-jisho-open** (#152): Android/iOS abrem dentro do app e fechar volta ao mesmo detalhe; macOS/Linux abrem o navegador padrão.
 - **AC-jisho-fail** (#152): falha ao abrir mostra o SnackBar e não altera dados.
+- **AC-manual-entry** (#139): **Adicionar** no Caderno abre a busca em 390×844 e 1280×800.
+- **AC-manual-word** (#139): `猫` mostra a entrada; Salvar grava `words` + estado `saved`, sem `crop_words`.
+- **AC-manual-deinflect** (#139): `食べた` oferece 食べる.
+- **AC-manual-kanji** (#139): `先` permite abrir a ficha e salvar o kanji com `origin_page_id = null`.
+- **AC-manual-dup** (#139): salvar de novo não duplica nem rebaixa.
+- **AC-manual-custom** (#139): sem resultado, custom só salva com nota não vazia.
+- **AC-manual-nopage** (#139): detalhe e verso do card sem página e sem frase não mostram bloco vazio nem erro.
+- **AC-manual-context** (#139): palavra com frase (preservada ao apagar a página, #133, ou ganha ao ser vinculada a um balão) continua mostrando a frase no detalhe e no verso, inclusive depois de exportar e restaurar o backup.
+- **AC-manual-offline** (#139): nenhuma chamada de rede.
 - **AC-delete:** deletar card remove card, SRS e logs; a palavra volta a `saved` e continua no Caderno. Confirmação na UI.
 
 > Pendente: copy dos diálogos de Remover card / Remover do Caderno.
