@@ -31,6 +31,11 @@ RouteBase get $appChromeRoute => ShellRouteData.$route(
               factory: $NotebookRoute._fromState,
               routes: [
                 GoRouteData.$route(
+                  path: 'add',
+                  hasOverriddenOnExit: false,
+                  factory: $NotebookAddRoute._fromState,
+                ),
+                GoRouteData.$route(
                   path: 'word/:id',
                   hasOverriddenOnExit: false,
                   factory: $NotebookWordRoute._fromState,
@@ -118,6 +123,27 @@ mixin $NotebookRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/notebook');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $NotebookAddRoute on GoRouteData {
+  static NotebookAddRoute _fromState(GoRouterState state) =>
+      const NotebookAddRoute();
+
+  @override
+  String get location => GoRouteData.$location('/notebook/add');
 
   @override
   void go(BuildContext context) => context.go(location);

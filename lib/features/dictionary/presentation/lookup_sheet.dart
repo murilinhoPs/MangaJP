@@ -367,16 +367,17 @@ class _LookupSheetState extends State<LookupSheet> {
             key: LookupSheetKeys.sheet,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                child: _PhraseHeader(
-                  sentence: widget.sentence,
-                  start: widget.highlightStart,
-                  end: widget.highlightEnd,
-                  wide: wide,
-                  onTapCharacter: widget.onSentenceTap,
+              if (widget.sentence.trim().isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  child: _PhraseHeader(
+                    sentence: widget.sentence,
+                    start: widget.highlightStart,
+                    end: widget.highlightEnd,
+                    wide: wide,
+                    onTapCharacter: widget.onSentenceTap,
+                  ),
                 ),
-              ),
               Expanded(
                 child: SingleChildScrollView(
                   padding: EdgeInsets.fromLTRB(

@@ -20,6 +20,22 @@ bool isSingleCjkIdeograph(String text) {
   return runes.length == 1 && isCjkIdeograph(runes.single);
 }
 
+/// Distinct CJK ideographs in [text], in first-seen order.
+List<String> cjkIdeographsIn(String text) {
+  final seen = <String>{};
+  final out = <String>[];
+  for (final rune in text.runes) {
+    if (!isCjkIdeograph(rune)) {
+      continue;
+    }
+    final literal = String.fromCharCodes([rune]);
+    if (seen.add(literal)) {
+      out.add(literal);
+    }
+  }
+  return out;
+}
+
 /// Identity for `saved_kanji.literal` and `/notebook/kanji/:char`.
 ///
 /// Drops IVS (U+E0100–U+E01EF) and VS1–VS16 (U+FE00–U+FE0F) via

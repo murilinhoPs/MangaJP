@@ -1,7 +1,9 @@
-import 'package:drift/drift.dart' show InsertMode;
+import 'package:drift/drift.dart' show InsertMode, Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:manga_jp/core/database/app_database.dart';
+import 'package:manga_jp/features/backup/data/backup_repository.dart';
+import 'package:manga_jp/features/backup/domain/backup_codec.dart';
 import 'package:manga_jp/features/notebook/data/notebook_repository.dart';
 import 'package:manga_jp/features/words/domain/word_state.dart';
 
@@ -234,6 +236,55 @@ void main() {
     final env = await _openRepo();
     addTearDown(env.db.close);
     expect(await env.notebook.byId('missing'), isNull);
+  });
+
+  test('a word with no page has no sentence and no page link', () async {
+    final env = await _openRepo();
+    addTearDown(env.db.close);
+    await _seedWord(
+      env.db,
+      id: 'cat',
+      seq: 1583470,
+      lemma: '猫',
+      reading: 'ねこ',
+      state: WordState.saved,
+      createdAt: DateTime.utc(2026, 4, 1),
+    );
+
+    final detail = await env.notebook.byId('cat');
+    expect(detail, isNotNull);
+    expect(detail!.sentence, isNull);
+    expect(detail.pageId, isNull);
+    expect(await env.db.select(env.db.cropWords).get(), isEmpty);
+  });
+
+  test('a kept sentence shows without a page and survives backup', () async {
+    final env = await _openRepo();
+    addTearDown(env.db.close);
+    await _seedWord(
+      env.db,
+      id: 'kept',
+      seq: 1358280,
+      lemma: '食べる',
+      reading: 'たべる',
+      state: WordState.learning,
+      createdAt: DateTime.utc(2026, 4, 2),
+    );
+    await (env.db.update(env.db.userWords)..where((t) => t.id.equals('kept')))
+        .write(const UserWordsCompanion(contextSentence: Value('猫を食べた')));
+
+    final detail = await env.notebook.byId('kept');
+    expect(detail!.sentence, '猫を食べた');
+    expect(detail.pageId, isNull);
+
+    final json = encodeBackupJson(await BackupRepository(env.db).export());
+    final other = AppDatabase(NativeDatabase.memory());
+    addTearDown(other.close);
+    await BackupRepository(other).restoreJson(json);
+    final restored = await NotebookRepository(other).byId('kept');
+    expect(restored!.sentence, '猫を食べた');
+    expect(restored.pageId, isNull);
+    expect(await other.select(other.cropWords).get(), isEmpty);
   });
 }
 
