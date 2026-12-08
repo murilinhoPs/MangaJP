@@ -194,6 +194,19 @@ void main() {
       expect(find.text(BackupLabels.kanjidic), findsOneWidget);
       expect(find.text(BackupLabels.mecab), findsOneWidget);
       expect(find.text('KANJIDIC2 © EDRDG, CC BY-SA 4.0'), findsOneWidget);
+      // AC-strokes-attr (#153).
+      expect(find.text('KanjiVG © Ulrich Apel, CC BY-SA 3.0'), findsOneWidget);
+      expect(find.byKey(BackupKeys.kanjivgAttr), findsOneWidget);
+      expect(find.byKey(BackupKeys.kanjivgLicense), findsOneWidget);
+      expect(
+        find.text('Dados convertidos de SVG para SQLite.'),
+        findsOneWidget,
+      );
+      expect(BackupLabels.kanjivgUrl, 'https://kanjivg.tagaini.net');
+      expect(
+        BackupLabels.kanjivgLicenseUrl,
+        'https://creativecommons.org/licenses/by-sa/3.0/',
+      );
       expect(find.byType(BackupSection), findsOneWidget);
     });
   }

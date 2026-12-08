@@ -83,14 +83,14 @@ Em `/notebook/kanji/:char`, **Ver no Jisho** (`TextButton`, `text2`, à esquerda
 
 ### Ordem dos traços (#153)
 
-> Planejado em [#153](https://github.com/murilinhoPs/MangaJP/issues/153), **ainda não implementado**. Dados, formato e licença: [ADR-0007](../adr/0007-ordem-de-tracos-kanjivg.md).
+> Implementado na [#153](https://github.com/murilinhoPs/MangaJP/issues/153). Dados, formato e licença: [ADR-0007](../adr/0007-ordem-de-tracos-kanjivg.md); bake em [`tools/build_kanjivg_sqlite`](../../tools/build_kanjivg_sqlite/README.md). Sem `kanjivg.sqlite` no build, o play não aparece (mesmo caso de «caractere sem dados»).
 
 - Botão **play** ao lado do kanji, no detalhe `/notebook/kanji/:char` e na ficha em bottom sheet (rótulo "Ver ordem dos traços", alvo de 44 px ou mais).
 - O kanji principal **nunca anima**. Ao tocar no play, abre ao lado dele um **segundo widget**, um quadro quadrado com o kanji desenhado traço a traço, e a animação começa. Antes do toque, esse widget não aparece.
 - Sem largura para os dois lado a lado, o segundo widget desce para a linha de baixo, sem corte.
 - No widget: **Reproduzir / Pausar**, **Anterior**, **Próximo**, **Repetir** e contador "3 / 6". Alvos de 44 px ou mais.
 - Traço atual em destaque; traços feitos na cor do texto; os que faltam, esmaecidos.
-- Velocidade fixa. Ponto de partida a ajustar no aparelho: cerca de 0,6 s por traço e 0,2 s de pausa.
+- Velocidade fixa: 0,6 s por traço e 0,2 s de pausa (ponto de partida; ajustar no aparelho se precisar).
 - Anterior / Próximo pausam a animação. No fim, fica o kanji completo.
 - Trocar de kanji ou sair da tela zera e para.
 - Reduzir movimento ligado no sistema: o play abre o mesmo widget ao lado, sem animação, com o kanji completo; Reproduzir some; Anterior / Próximo mostram cada traço pronto.

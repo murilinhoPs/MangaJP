@@ -12,6 +12,7 @@ import '../../notebook/presentation/notebook_labels.dart';
 import '../../pages/domain/page_labels.dart';
 import '../data/jmdict_provider.dart';
 import '../domain/kanji_entry.dart';
+import 'kanji_stroke_order.dart';
 import 'lookup_sheet.dart';
 
 /// Keys for the kanji ficha (KANJIDIC2 fields + Salvar kanji).
@@ -215,12 +216,16 @@ class _KanjiFields extends StatelessWidget {
           ? CrossAxisAlignment.center
           : CrossAxisAlignment.start,
       children: [
-        Text(
-          literal,
-          key: KanjiSheetKeys.literal,
-          style: wide
-              ? AppTypeScale.detalheDesktopJp
-              : AppTypeScale.detalheMobileJp,
+        KanjiLiteralWithStrokeOrder(
+          literal: literal,
+          center: wide,
+          literalText: Text(
+            literal,
+            key: KanjiSheetKeys.literal,
+            style: wide
+                ? AppTypeScale.detalheDesktopJp
+                : AppTypeScale.detalheMobileJp,
+          ),
         ),
         if (hasKanjidic) ...[
           if (lookup!.onReadings.isNotEmpty) ...[

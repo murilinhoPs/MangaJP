@@ -16,6 +16,6 @@ A ficha do kanji mostra só o número de traços. Mostrar a ordem offline exige 
 ## Consequências
 
 - Sobre / Fontes em `/settings` mostra o crédito do KanjiVG, o link do projeto, o link da [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) e o aviso de que os dados foram convertidos de SVG para SQLite.
-- Tamanho instalado estimado em cerca de 7 MB; o app final não foi medido. Medir antes e depois na implementação.
+- Tamanho medido na implementação (2026-12-08, release `r20260714`): `kanjivg.sqlite` com 6 703 caracteres e 7 831 552 bytes. APK release arm64 de 75 690 878 para 78 424 712 bytes (+2 733 834). Como o `jmdict.sqlite`, o app copia o asset para o disco na primeira abertura da ficha, então o espaço instalado cresce cerca de 7,8 MB a mais.
 - Considerar a distribuição conjunta como «mera agregação» é interpretação do projeto, não conferida na GNU, e não é parecer jurídico. Conferir antes de publicar em loja.
 - Comportamento em [kanji](../specs/kanji.md#ordem-dos-traços-153).

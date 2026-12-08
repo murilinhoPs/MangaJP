@@ -6,6 +6,7 @@ import '../../../core/shell/shell_dialog.dart';
 import '../../../core/shell/shell_layout.dart';
 import '../../../core/shell/shell_nav.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../dictionary/presentation/kanji_stroke_order.dart';
 import '../data/notebook_repository.dart';
 import '../domain/notebook_kanji.dart';
 import 'jisho_link.dart';
@@ -172,10 +173,13 @@ class _NotebookKanjiBody extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                view.literal,
-                key: NotebookKanjiKeys.literal,
-                style: lemmaStyle,
+              KanjiLiteralWithStrokeOrder(
+                literal: view.literal,
+                literalText: Text(
+                  view.literal,
+                  key: NotebookKanjiKeys.literal,
+                  style: lemmaStyle,
+                ),
               ),
               if (view.hasKanjidic) ...[
                 if (lookup != null && lookup.onReadings.isNotEmpty) ...[

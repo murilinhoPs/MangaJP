@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture in the KanjiVG file layout. The paths are invented
+     test shapes, not KanjiVG data. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="109" height="109" viewBox="0 0 109 109" xmlns:kvg="https://kanjivg.tagaini.net/">
+<g id="kvg:StrokePaths_05148" style="fill:none;stroke:#000000;stroke-width:3;">
+<g id="kvg:05148" kvg:element="先">
+  <g id="kvg:05148-g1">
+    <path id="kvg:05148-s2" d="M20,20c10,0,20,0,30,0"/>
+    <path id="kvg:05148-s1" d="M10,10C20,20,30,30,40,40"/>
+    <path id="kvg:05148-s3" d="M50,10c0,10,0,20,0,30"/>
+    <path id="kvg:05148-s4" d="M10,50c20,0,40,0,80,0"/>
+  </g>
+  <g id="kvg:05148-g2">
+    <g id="kvg:05148-g3">
+      <path id="kvg:05148-s5" d="M40,55c0,10-10,20-20,40"/>
+    </g>
+    <path id="kvg:05148-s6" d="M60,55c0,10,0,20,0,30s10,10,30,0"/>
+  </g>
+</g>
+</g>
+<g id="kvg:StrokeNumbers_05148"><text>1</text></g>
+</svg>
