@@ -47,3 +47,18 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+// The full dictionary is gitignored. Bake it before Flutter snapshots assets
+// so an emulator or APK build is not the "Dicionário indisponível" case.
+val repoRoot = rootProject.projectDir.parentFile
+val ensureJmdict = tasks.register<Exec>("ensureJmdict") {
+    group = "build"
+    description = "Bake assets/dict/jmdict.sqlite when the full dictionary is missing."
+    commandLine("/bin/bash", repoRoot.resolve("tools/ensure_jmdict.sh").absolutePath)
+}
+
+tasks.configureEach {
+    if (name.startsWith("compileFlutterBuild")) {
+        dependsOn(ensureJmdict)
+    }
+}

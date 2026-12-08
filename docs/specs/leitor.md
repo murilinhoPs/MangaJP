@@ -48,6 +48,5 @@ Não-objetivo: reader completo tipo Mokuro.
 
 > Pendente: meta do dock (o que a pílula mostra).
 > Pendente (follow-up, não bloqueia F22): teste geral de Esc no `AppChrome` (hoje o Esc do overlay está no widget da página + action `close-lookup`; não há teste de shell que cubra o encaminhamento).
-> Pendente (follow-up): build de emulador sem `jmdict.sqlite` mostra SnackBar «Dicionário indisponível».
 > Pendente (follow-up): com o teclado aberto o sheet desconta `viewInsets` e a imagem fica pequena.
 > Pendente (follow-up de código): em páginas JPEG antigas com EXIF 5–8 o overlay pode desalinhar — o header agora troca w×h (certo pro display), mas crops/boxes foram salvos no espaço sem rotação.

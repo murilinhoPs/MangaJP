@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import gzip
 import sqlite3
 import sys
 import tempfile
@@ -116,6 +117,45 @@ class JmdictSqliteSmoke(unittest.TestCase):
         self.assertIn("ショク", readings)
         self.assertIn("eat", meanings)
         self.assertNotIn("nourriture", meanings)
+
+
+class IncompleteDownloadCache(unittest.TestCase):
+    def test_truncated_gzip_is_not_complete(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "JMdict_e.gz"
+            raw = gzip.compress(b"<JMdict></JMdict>")
+            path.write_bytes(raw[:8])
+            self.assertFalse(builder.gzip_is_complete(path))
+            path.write_bytes(raw)
+            self.assertTrue(builder.gzip_is_complete(path))
+
+    def test_incomplete_cache_is_not_reused(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            dest = cache / "JMdict_e.gz"
+            dest.write_bytes(gzip.compress(b"<JMdict></JMdict>")[:8])
+            fresh = gzip.compress(b"<ok/>")
+            calls: list[str] = []
+
+            def fake_download(url: str, target: Path) -> Path:
+                calls.append(url)
+                target.write_bytes(fresh)
+                return target
+
+            original = builder.download
+            builder.download = fake_download
+            try:
+                got = builder.resolve_input(
+                    None,
+                    "http://example.invalid/JMdict_e.gz",
+                    cache,
+                    True,
+                )
+            finally:
+                builder.download = original
+            self.assertEqual(calls, ["http://example.invalid/JMdict_e.gz"])
+            self.assertEqual(got, dest)
+            self.assertTrue(builder.gzip_is_complete(got))
 
 
 if __name__ == "__main__":

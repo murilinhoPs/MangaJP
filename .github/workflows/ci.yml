@@ -15,6 +15,7 @@ jobs:
       - name: Fetch pr-assets (blobless)
         run: git fetch --filter=blob:none origin pr-assets:refs/remotes/origin/pr-assets
       - run: python3 tools/build_jmdict_sqlite/test_smoke.py
+      - run: bash tools/ensure_jmdict_test.sh
       - run: python3 tools/build_kanjivg_sqlite/test_smoke.py
       - run: python3 tools/cer_bakeoff/test_cer.py
       - uses: subosito/flutter-action@v2
@@ -66,6 +67,12 @@ jobs:
         with:
           path: assets/dict/ipadic.zip
           key: ipadic-d2.0.0-bdc75127
+      - uses: actions/cache@v4
+        with:
+          path: |
+            assets/dict/jmdict.sqlite
+            tools/build_jmdict_sqlite/.cache
+          key: jmdict-full-${{ hashFiles('tools/build_jmdict_sqlite/**/*.py', 'tools/ensure_jmdict.sh') }}
       - run: test -f assets/dict/ipadic.zip || bash tools/fetch_ipadic.sh
       - if: matrix.platform == 'linux'
         run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev libjsoncpp-dev
@@ -95,6 +102,12 @@ jobs:
         with:
           path: assets/dict/ipadic.zip
           key: ipadic-d2.0.0-bdc75127
+      - uses: actions/cache@v4
+        with:
+          path: |
+            assets/dict/jmdict.sqlite
+            tools/build_jmdict_sqlite/.cache
+          key: jmdict-full-${{ hashFiles('tools/build_jmdict_sqlite/**/*.py', 'tools/ensure_jmdict.sh') }}
       - run: test -f assets/dict/ipadic.zip || bash tools/fetch_ipadic.sh
       - run: flutter pub get
       - run: flutter build macos --debug

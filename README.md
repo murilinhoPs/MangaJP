@@ -178,7 +178,13 @@ Override the sidecar URL with `--dart-define=MANGA_OCR_URL=http://127.0.0.1:8765
 
 ## Dictionary (`jmdict.sqlite`)
 
-Bake the read-only JMdict DB (PRD §9.2: `entries` / `forms` / `sense_pos` / `kanji`):
+Android, iOS, macOS and Linux builds bake the full read-only JMdict DB (JMdict_e + KANJIDIC2; PRD §9.2: `entries` / `forms` / `sense_pos` / `kanji`) when `assets/dict/jmdict.sqlite` is missing or smaller than a full bake. The file stays gitignored. Chrome does not run that step: bake once before `flutter run -d chrome`.
+
+```bash
+bash tools/ensure_jmdict.sh
+```
+
+That calls:
 
 ```bash
 python3 tools/build_jmdict_sqlite/build_jmdict_sqlite.py \
@@ -186,7 +192,7 @@ python3 tools/build_jmdict_sqlite/build_jmdict_sqlite.py \
   --with-kanji
 ```
 
-The full DB is gitignored. The app copies `assets/dict/jmdict.sqlite` out of the Flutter bundle on first lookup (sqlite needs a real filesystem path). Fixture smoke (no download):
+The app copies `assets/dict/jmdict.sqlite` out of the Flutter bundle on first lookup (sqlite needs a real filesystem path). Without the asset, Revisar and the reader show «Dicionário indisponível» instead of a raw asset error. Fixture smoke (no download):
 
 ```bash
 python3 tools/build_jmdict_sqlite/test_smoke.py
@@ -209,12 +215,13 @@ See `tools/cer_bakeoff/README.md` and `docs/m0.3-cer-bakeoff.md`.
 
 ```bash
 python3 tools/build_jmdict_sqlite/test_smoke.py
+bash tools/ensure_jmdict_test.sh
 python3 tools/cer_bakeoff/test_cer.py
 flutter analyze
 flutter test
 ```
 
-CI (GitHub Actions) pins Flutter **3.50.1** (`channel: stable`) and runs the JMdict fixture smoke, the CER-protocol unit tests (no OCR models), then `build_runner`, `flutter analyze`, and `flutter test` on Ubuntu (no iOS compile job). `analysis_options.yaml` excludes generated `*.g.dart` / `*.freezed.dart` plus `android/**`, `ios/**`, `linux/**`, `web/**`, `lib/**/*_web.dart`, and `build/**`.
+CI (GitHub Actions) pins Flutter **3.50.1** (`channel: stable`) and runs the JMdict fixture smoke, the ensure-jmdict skip/rebuild test, the CER-protocol unit tests (no OCR models), then `build_runner`, `flutter analyze`, and `flutter test` on Ubuntu (no iOS compile job). Native build jobs cache the full `jmdict.sqlite` and bake it when the cache is cold. `analysis_options.yaml` excludes generated `*.g.dart` / `*.freezed.dart` plus `android/**`, `ios/**`, `linux/**`, `web/**`, `lib/**/*_web.dart`, and `build/**`.
 
 ## Cloud Agents environment
 

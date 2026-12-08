@@ -2,12 +2,11 @@
 
 Read-only JMdict asset for lookup (PRD §9.2). **Not committed** — `*.sqlite` is gitignored.
 
-Generate it:
+Android, iOS, macOS and Linux builds generate it when the file is missing
+(`tools/ensure_jmdict.sh`). Chrome does not. To bake by hand:
 
 ```bash
-python3 tools/build_jmdict_sqlite/build_jmdict_sqlite.py \
-  --output assets/dict/jmdict.sqlite \
-  --with-kanji
+bash tools/ensure_jmdict.sh
 ```
 
 See `tools/build_jmdict_sqlite/README.md` for flags, schema, fixtures, and EDRDG attribution.

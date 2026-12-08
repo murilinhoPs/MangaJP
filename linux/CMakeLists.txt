@@ -50,6 +50,15 @@ endfunction()
 set(FLUTTER_MANAGED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/flutter")
 add_subdirectory(${FLUTTER_MANAGED_DIR})
 
+# The full dictionary is gitignored. Bake it before Flutter copies assets so a
+# fresh Linux build is not the "Dicionário indisponível" case.
+add_custom_target(ensure_jmdict
+  COMMAND /bin/bash "${CMAKE_CURRENT_SOURCE_DIR}/../tools/ensure_jmdict.sh"
+  COMMENT "Bake full JMdict when the bundled sqlite is missing"
+  VERBATIM
+)
+add_dependencies(flutter_assemble ensure_jmdict)
+
 # System-level dependencies.
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(GTK REQUIRED IMPORTED_TARGET gtk+-3.0)
