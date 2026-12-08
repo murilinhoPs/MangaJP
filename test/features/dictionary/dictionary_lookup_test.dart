@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:manga_jp/core/utils/kanji.dart';
 import 'package:manga_jp/features/dictionary/data/dictionary_lookup.dart';
 import 'package:manga_jp/features/dictionary/data/jmdict_service.dart';
 import 'package:manga_jp/features/words/domain/word_state_index.dart';
@@ -65,6 +66,30 @@ void main() {
         reason: path,
       );
     }
+  });
+
+  test('lookupTerm is exact, else deinflected, and does not split a sentence', () {
+    final cat = lookup.lookupTerm('  猫  ');
+    expect(cat, isNotNull);
+    expect(cat!.surface, '猫');
+    expect(cat.selected.lemma, '猫');
+
+    final ate = lookup.lookupTerm('食べた');
+    expect(ate, isNotNull);
+    expect(ate!.surface, '食べた');
+    expect(ate.selected.lemma, '食べる');
+    expect(ate.selected.glosses, contains('to eat'));
+
+    expect(lookup.lookupTerm('猫を食べた'), isNull);
+    expect(lookup.lookupTerm('   '), isNull);
+    expect(lookup.lookupTerm('ぴよ'), isNull);
+  });
+
+  test('cjkIdeographsIn lists each kanji once, in order', () {
+    expect(cjkIdeographsIn('猫を食べた猫'), ['猫', '食']);
+    expect(cjkIdeographsIn('食べた'), ['食']);
+    expect(cjkIdeographsIn('ぴよ'), isEmpty);
+    expect(cjkIdeographsIn('先'), ['先']);
   });
 
   test('conjugated 食べた resolves to 食べる gloss from JMdict data_json', () {

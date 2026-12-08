@@ -32,13 +32,14 @@ class WordsRepository {
     return (await _db.cardsDao.cardForWord(wordId)) != null;
   }
 
-  /// Persist the chosen JMdict entry against [cropId].
+  /// Persist the chosen JMdict entry.
   ///
-  /// Writes `words` (keyed by `seq`), `word_states=saved` when missing, and
-  /// `crop_words`. A second save is a no-op. Existing learning / known /
-  /// ignored states are left as-is. Returns the word id.
+  /// Writes `words` (keyed by `seq`) and `word_states=saved` when missing.
+  /// [cropId] also writes `crop_words`. Omit it for a Caderno entry with no
+  /// page (#139). A second save does not duplicate the word and does not
+  /// rewrite a protected state. Returns the word id.
   Future<String> saveFromLookup({
-    required String cropId,
+    String? cropId,
     required int seq,
     required String lemma,
     required String reading,
@@ -60,13 +61,15 @@ class WordsRepository {
       }
 
       await _ensureSavedState(wordId);
-      await _db.wordsDao.insertCropWord(
-        CropWordsCompanion.insert(
-          cropId: cropId,
-          wordId: wordId,
-          createdAt: DateTime.now().toUtc(),
-        ),
-      );
+      if (cropId != null) {
+        await _db.wordsDao.insertCropWord(
+          CropWordsCompanion.insert(
+            cropId: cropId,
+            wordId: wordId,
+            createdAt: DateTime.now().toUtc(),
+          ),
+        );
+      }
       return wordId;
     });
   }
@@ -80,9 +83,9 @@ class WordsRepository {
   /// (M1.26) via indexed [UserWords.lemmaKey]. The stored lemma keeps the
   /// first-saved form, selectors included. A second save merges [userNote]
   /// into the existing note (survivor first, distinct lines). Returns the
-  /// word id.
+  /// word id. [cropId] links a balloon; omit it for a manual entry (#139).
   Future<String> saveCustomFromLookup({
-    required String cropId,
+    String? cropId,
     required String surface,
     required String userNote,
   }) {
@@ -117,13 +120,15 @@ class WordsRepository {
         }
       }
       await _ensureSavedState(wordId);
-      await _db.wordsDao.insertCropWord(
-        CropWordsCompanion.insert(
-          cropId: cropId,
-          wordId: wordId,
-          createdAt: DateTime.now().toUtc(),
-        ),
-      );
+      if (cropId != null) {
+        await _db.wordsDao.insertCropWord(
+          CropWordsCompanion.insert(
+            cropId: cropId,
+            wordId: wordId,
+            createdAt: DateTime.now().toUtc(),
+          ),
+        );
+      }
       return wordId;
     });
   }

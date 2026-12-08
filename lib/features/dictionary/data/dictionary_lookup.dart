@@ -20,6 +20,26 @@ class DictionaryLookup {
   final JmdictService _jmdict;
   final Deinflector deinflector;
 
+  /// Whole typed term. No substring scan and no sentence split.
+  ///
+  /// An exact `forms` hit wins. Otherwise Yomitan deinflection
+  /// (`食べた` → 食べる). Homographs stay in JMdict priority order.
+  LookupResult? lookupTerm(String raw) {
+    final typed = raw.trim();
+    final query = stripVariationSelectors(typed);
+    if (query.isEmpty) {
+      return null;
+    }
+    final exact = _matchEntries([DeinflectedText(text: query, conditions: 0)]);
+    final entries = exact.isNotEmpty
+        ? exact
+        : _matchEntries(deinflector.transform(query));
+    if (entries.isEmpty) {
+      return null;
+    }
+    return LookupResult(surface: typed, entries: entries);
+  }
+
   /// Look up the complete MeCab term without searching neighbouring words.
   LookupResult? findTerm(MorphTerm term) {
     var entries = _entriesForSurface(term.lookup);
@@ -264,7 +284,13 @@ class DictionaryLookup {
     if (query.isEmpty) {
       return const [];
     }
-    final transformed = deinflector.transform(query);
+    return _matchEntries(deinflector.transform(query));
+  }
+
+  List<DictEntry> _matchEntries(List<DeinflectedText> transformed) {
+    if (transformed.isEmpty) {
+      return const [];
+    }
     final byText = <String, List<DeinflectedText>>{};
     for (final item in transformed) {
       byText.putIfAbsent(item.text, () => []).add(item);

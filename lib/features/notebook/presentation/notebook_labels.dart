@@ -5,7 +5,8 @@ abstract final class NotebookLabels {
   static const todos = 'Todos';
   static const searchHint = 'Lema ou leitura';
   static const empty = 'Nenhuma palavra.';
-  static const emptyHint = 'Salve uma palavra no lookup para vê-la aqui.';
+  static const emptyHint =
+      'Toque em Adicionar, ou salve uma palavra no lookup.';
   static const noResults = 'Nenhum resultado.';
   static const noResultsHint = 'Tente outro lema, leitura ou filtro.';
   static const watermark = '単語';
@@ -21,7 +22,11 @@ abstract final class NotebookLabels {
   static const kanjiSearchHint = 'Kanji, leitura ou significado';
   static const kanjiEmpty = 'Nenhum kanji.';
   static const kanjiEmptyHint =
-      'Abra uma palavra no Caderno, toque em um kanji e salve-o aqui.';
+      'Toque em Adicionar, ou salve um kanji pela ficha.';
+  static const adicionar = 'Adicionar';
+  static const addHint = 'Digite uma palavra ou um kanji em japonês.';
+  static const addMiss = 'Nenhuma entrada no dicionário.';
+  static const addCustom = 'Criar entrada custom';
   static const kanjiNoDict = 'sem dados do dicionário';
   static const kanjiNoResultsHint =
       'Tente outro kanji, leitura ou significado.';

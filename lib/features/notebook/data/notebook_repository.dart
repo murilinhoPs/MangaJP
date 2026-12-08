@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/database/app_database_provider.dart';
 import '../../../core/utils/kanji.dart';
+import '../../words/domain/word_sentence.dart';
 import '../../words/domain/word_state.dart';
 import '../domain/notebook_entry.dart';
 import '../domain/notebook_word_detail.dart';
@@ -20,18 +21,6 @@ class NotebookRepository {
   const NotebookRepository(this._db);
 
   final AppDatabase _db;
-
-  static String? _sentence(String? cropText, String? stored) {
-    final live = cropText?.trim();
-    if (live != null && live.isNotEmpty) {
-      return live;
-    }
-    final kept = stored?.trim();
-    if (kept != null && kept.isNotEmpty) {
-      return kept;
-    }
-    return null;
-  }
 
   /// Lemma / reading / state plus the first crop's sentence and page.
   ///
@@ -50,7 +39,10 @@ class NotebookRepository {
       reading: word.reading,
       state: WordState.fromDb(stateRow?.state ?? ''),
       userNote: word.userNote,
-      sentence: _sentence(crop?.ocrText, word.contextSentence),
+      sentence: wordSentence(
+        cropText: crop?.ocrText,
+        stored: word.contextSentence,
+      ),
       pageId: crop?.pageId,
     );
   }

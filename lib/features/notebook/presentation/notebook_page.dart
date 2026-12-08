@@ -36,6 +36,7 @@ abstract final class NotebookKeys {
   static const noResults = Key('notebook-no-results');
   static const tabWords = Key('notebook-tab-words');
   static const tabKanji = Key('notebook-tab-kanji');
+  static const add = Key('notebook-add');
   static const kanjiList = Key('notebook-kanji-list');
   static const kanjiEmpty = Key('notebook-kanji-empty');
   static const kanjiNoResults = Key('notebook-kanji-no-results');
@@ -158,21 +159,42 @@ class _NotebookPageState extends ConsumerState<NotebookPage> {
         ),
         Padding(
           padding: EdgeInsets.fromLTRB(padH, 12, padH, 0),
-          child: Wrap(
-            spacing: 8,
-            runSpacing: 8,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              _StateChip(
-                chipKey: NotebookKeys.tabWords,
-                label: NotebookLabels.tabWords,
-                selected: !onKanji,
-                onSelected: () => _onTab(NotebookTab.words),
+              Expanded(
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _StateChip(
+                      chipKey: NotebookKeys.tabWords,
+                      label: NotebookLabels.tabWords,
+                      selected: !onKanji,
+                      onSelected: () => _onTab(NotebookTab.words),
+                    ),
+                    _StateChip(
+                      chipKey: NotebookKeys.tabKanji,
+                      label: NotebookLabels.tabKanji,
+                      selected: onKanji,
+                      onSelected: () => _onTab(NotebookTab.kanji),
+                    ),
+                  ],
+                ),
               ),
-              _StateChip(
-                chipKey: NotebookKeys.tabKanji,
-                label: NotebookLabels.tabKanji,
-                selected: onKanji,
-                onSelected: () => _onTab(NotebookTab.kanji),
+              const SizedBox(width: 8),
+              OutlinedButton(
+                key: NotebookKeys.add,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: context.tokens.text,
+                  backgroundColor: context.tokens.surface,
+                  side: BorderSide(color: context.tokens.border),
+                  minimumSize: const Size(44, 44),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                onPressed: () => const NotebookAddRoute().push<void>(context),
+                child: const Text(NotebookLabels.adicionar),
               ),
             ],
           ),

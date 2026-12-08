@@ -7,6 +7,7 @@ import '../../../core/srs/card_srs_state.dart';
 import '../../../core/srs/sm2_jr.dart';
 import '../../../core/srs/srs_engine.dart';
 import '../../../core/utils/ids.dart';
+import '../../words/domain/word_sentence.dart';
 import '../domain/home_review_counts.dart';
 import '../domain/new_per_day.dart';
 import '../domain/review_card.dart';
@@ -113,14 +114,23 @@ class ReviewRepository {
     final latestRatedAt = await _latestRatedAt([
       for (final row in rows) row.$1.id,
     ]);
-    final queue = applyNewPerDayLimit(
-      [
-        for (final row in rows)
-          _toCard(
-            row,
-            isDrill: StudyDay.isDrill(now, latestRatedAt[row.$1.id]),
+    final built = <ReviewCard>[];
+    for (final row in rows) {
+      final word = row.$3;
+      final crop = await _db.wordsDao.firstCropFor(word.id);
+      built.add(
+        _toCard(
+          row,
+          isDrill: StudyDay.isDrill(now, latestRatedAt[row.$1.id]),
+          sentence: wordSentence(
+            cropText: crop?.ocrText,
+            stored: word.contextSentence,
           ),
-      ],
+        ),
+      );
+    }
+    final queue = applyNewPerDayLimit(
+      built,
       introduced: introduced,
       isNew: (card) => card.srs.phase == CardPhase.neu,
     );
@@ -201,6 +211,7 @@ class ReviewRepository {
   ReviewCard _toCard(
     (UserCard, CardSrsRow, UserWord) row, {
     required bool isDrill,
+    String? sentence,
   }) {
     final (card, srs, word) = row;
     return ReviewCard(
@@ -211,7 +222,7 @@ class ReviewRepository {
       reading: word.reading,
       srs: _srsFromRow(srs),
       userNote: word.userNote,
-      contextSentence: word.contextSentence,
+      contextSentence: sentence,
       isDrill: isDrill,
     );
   }

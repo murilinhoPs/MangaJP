@@ -103,7 +103,7 @@ Fora desta entrega: desenhar com o dedo, correção de traços, cards de kanji (
 
 Verificação: teste do conversor com amostra; widget dos controles, reduzir movimento e falta de dados; um aparelho ou simulador para ver a animação; prints 390×844 e 1280×800; medir o tamanho do app antes e depois.
 
-> Planejado em [#139](https://github.com/murilinhoPs/MangaJP/issues/139), ainda não implementado: **Adicionar** na aba Kanji busca um kanji digitado e abre a ficha; salvar grava `origin_page_id = null` — [caderno](caderno.md#adicionar-sem-print-139).
+> **Adicionar** na aba Kanji (#139) busca um kanji digitado e abre a ficha; salvar grava `origin_page_id = null` — [caderno](caderno.md#adicionar-sem-print-139).
 
 ### Fora de escopo
 

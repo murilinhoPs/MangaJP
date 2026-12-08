@@ -682,6 +682,90 @@ void main() {
     await _seedCardAndLog(env.db, wordId: wordId);
     expect(await env.words.hasCard(wordId), isTrue);
   });
+
+  test(
+    'manual save writes the word, skips crop_words, and does not downgrade',
+    () async {
+      final env = await _openRepo();
+      addTearDown(env.db.close);
+
+      final id = await env.words.saveFromLookup(
+        seq: _taberuSeq,
+        lemma: '食べる',
+        reading: 'たべる',
+      );
+
+      expect(await env.db.select(env.db.cropWords).get(), isEmpty);
+      final words = await env.db.select(env.db.userWords).get();
+      expect(words, hasLength(1));
+      expect(words.single.id, id);
+      expect(
+        (await env.db.select(env.db.userWordStates).get()).single.state,
+        'saved',
+      );
+
+      await FlashcardsRepository(env.db).learn(id);
+      final again = await env.words.saveFromLookup(
+        seq: _taberuSeq,
+        lemma: '食べる',
+        reading: 'たべる',
+      );
+      expect(again, id);
+      expect(await env.db.select(env.db.userWords).get(), hasLength(1));
+      expect(await env.db.select(env.db.cropWords).get(), isEmpty);
+      expect(
+        (await env.db.select(env.db.userWordStates).get()).single.state,
+        WordState.learning.name,
+      );
+
+      await env.words.saveFromLookup(
+        cropId: env.cropId,
+        seq: _taberuSeq,
+        lemma: '食べる',
+        reading: 'たべる',
+      );
+      final links = await env.db.select(env.db.cropWords).get();
+      expect(links, hasLength(1));
+      expect(links.single.wordId, id);
+      expect(
+        (await env.db.select(env.db.userWordStates).get()).single.state,
+        WordState.learning.name,
+      );
+    },
+  );
+
+  test('manual custom requires a note and writes no crop_words', () async {
+    final env = await _openRepo();
+    addTearDown(env.db.close);
+
+    expect(
+      () => env.words.saveCustomFromLookup(surface: 'ぴよ', userNote: '  '),
+      throwsArgumentError,
+    );
+
+    final id = await env.words.saveCustomFromLookup(
+      surface: 'ぴよ',
+      userNote: '  nome  ',
+    );
+    expect(await env.db.select(env.db.cropWords).get(), isEmpty);
+    final word = (await env.db.select(env.db.userWords).get()).single;
+    expect(word.id, id);
+    expect(word.lemma, 'ぴよ');
+    expect(word.reading, 'ぴよ');
+    expect(word.userNote, 'nome');
+
+    final again = await env.words.saveCustomFromLookup(
+      surface: 'ぴよ',
+      userNote: 'outra',
+    );
+    expect(again, id);
+    expect(await env.db.select(env.db.userWords).get(), hasLength(1));
+    expect(
+      (await env.db.select(env.db.userWords).get()).single.userNote,
+      'nome\noutra',
+    );
+    expect(await env.db.select(env.db.cropWords).get(), isEmpty);
+  });
 }
 
 class _Env {

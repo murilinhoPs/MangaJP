@@ -862,6 +862,70 @@ void main() {
     env.clock.now = StudyDay.instant(2026, 10, 5, 4);
     expect((await env.review.homeCounts()).newToday, 0);
   });
+
+  test('card back shows a crop sentence, else the kept sentence', () async {
+    final env = await _openRepo(now);
+    addTearDown(env.db.close);
+    await _seedPair(
+      env.db,
+      id: 'kept',
+      lemma: '食べる',
+      phase: CardPhase.review,
+      dueAt: now,
+    );
+    await (env.db.update(
+      env.db.userWords,
+    )..where((t) => t.id.equals('kept'))).write(
+      const UserWordsCompanion(contextSentence: Value('frase guardada')),
+    );
+    await _seedPair(
+      env.db,
+      id: 'balloon',
+      lemma: '猫',
+      phase: CardPhase.review,
+      dueAt: now,
+    );
+    await env.db
+        .into(env.db.capturedPages)
+        .insert(
+          CapturedPagesCompanion.insert(
+            id: 'page-1',
+            sha256: 'page-1',
+            createdAt: now,
+          ),
+        );
+    await env.db
+        .into(env.db.capturedCrops)
+        .insert(
+          CapturedCropsCompanion.insert(
+            id: 'crop-1',
+            pageId: 'page-1',
+            ocrText: '  猫だ  ',
+            engineId: 'fake',
+            left: 0,
+            top: 0,
+            width: 1,
+            height: 1,
+            createdAt: now,
+          ),
+        );
+    await env.db
+        .into(env.db.cropWords)
+        .insert(
+          CropWordsCompanion.insert(
+            cropId: 'crop-1',
+            wordId: 'balloon',
+            createdAt: now,
+          ),
+        );
+
+    final queue = await env.review.dueQueue();
+    final byLemma = {
+      for (final card in queue) card.lemma: card.contextSentence,
+    };
+    expect(byLemma['食べる'], 'frase guardada');
+    expect(byLemma['猫'], '猫だ');
+  });
 }
 
 class _Clock {

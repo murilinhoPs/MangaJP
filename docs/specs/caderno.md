@@ -57,7 +57,7 @@ Ordem do detalhe: palavra, leitura, estado, glosa e nota (se houver), frase, lin
 
 ## Adicionar sem print (#139)
 
-> Planejado em [#139](https://github.com/murilinhoPs/MangaJP/issues/139), **ainda não implementado**.
+> Implementado na [#139](https://github.com/murilinhoPs/MangaJP/issues/139).
 
 Digitar uma palavra ou um kanji, consultar o JMdict / KANJIDIC2 offline e salvar, sem página, recorte ou OCR.
 

@@ -129,6 +129,19 @@ void main() {
       throwsA(isA<ArgumentError>()),
     );
   });
+
+  test('manual kanji saves once with a null origin page', () async {
+    final env = await _open();
+    addTearDown(env.db.close);
+
+    await env.notebook.saveKanji(literal: '先');
+    await env.notebook.saveKanji(literal: '先');
+
+    final listed = await env.notebook.listKanji();
+    expect(listed, hasLength(1));
+    expect(listed.single.literal, '先');
+    expect(listed.single.originPageId, isNull);
+  });
 }
 
 class _Env {
