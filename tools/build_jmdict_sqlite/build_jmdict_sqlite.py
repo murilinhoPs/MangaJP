@@ -126,16 +126,36 @@ def texts(parent: ET.Element, tag: str) -> list[str]:
     return out
 
 
+def gzip_is_complete(path: Path) -> bool:
+    """True when path is a gzip member that decompresses to the end."""
+    try:
+        with gzip.open(path, "rb") as fh:
+            while fh.read(1024 * 256):
+                pass
+    except (OSError, EOFError, gzip.BadGzipFile):
+        return False
+    try:
+        return path.stat().st_size > 0
+    except OSError:
+        return False
+
+
 def download(url: str, dest: Path) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
+    partial = dest.with_name(dest.name + ".partial")
     print(f"Downloading {url} -> {dest}", file=sys.stderr)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=120) as resp, dest.open("wb") as out:
-        while True:
-            chunk = resp.read(1024 * 256)
-            if not chunk:
-                break
-            out.write(chunk)
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp, partial.open("wb") as out:
+            while True:
+                chunk = resp.read(1024 * 256)
+                if not chunk:
+                    break
+                out.write(chunk)
+        partial.replace(dest)
+    except Exception:
+        partial.unlink(missing_ok=True)
+        raise
     return dest
 
 
@@ -428,9 +448,14 @@ def resolve_input(
         raise SystemExit("Provide --input or omit --no-download to fetch JMdict_e.")
     cache_dir.mkdir(parents=True, exist_ok=True)
     dest = cache_dir / Path(url).name
-    if dest.exists() and dest.stat().st_size > 0:
+    # A cut-off download used to stay in the cache (size > 0) and poison
+    # the next bake. Only a gzip that reads to the end is reusable.
+    if dest.exists() and gzip_is_complete(dest):
         print(f"Using cached {dest}", file=sys.stderr)
         return dest
+    if dest.exists():
+        print(f"Discarding incomplete cache {dest}", file=sys.stderr)
+        dest.unlink()
     return download(url, dest)
 
 
