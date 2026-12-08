@@ -43,13 +43,27 @@ Future<String> _assetDigest(Uint8List bytes) async {
 Future<String> ensureJmdictFile({
   Directory? directory,
   Future<ByteData> Function()? loadAsset,
+}) {
+  return ensureBundledSqliteFile(
+    fileName: 'jmdict.sqlite',
+    loadAsset: loadAsset ?? () => rootBundle.load(JmdictService.assetPath),
+    directory: directory,
+  );
+}
+
+/// Copies a read-only sqlite asset to disk (sqlite needs a real path) and
+/// returns that path. The asset loads first, so a missing asset fails before
+/// any disk access.
+Future<String> ensureBundledSqliteFile({
+  required String fileName,
+  required Future<ByteData> Function() loadAsset,
+  Directory? directory,
 }) async {
+  final data = await loadAsset();
   final dir = directory ?? await _jmdictDiskDirectory();
   await dir.create(recursive: true);
-  final file = File('${dir.path}/jmdict.sqlite');
-  final marker = File('${dir.path}/jmdict.sqlite.sha256');
-  final data =
-      await (loadAsset ?? () => rootBundle.load(JmdictService.assetPath))();
+  final file = File('${dir.path}/$fileName');
+  final marker = File('${dir.path}/$fileName.sha256');
   final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
   final digest = await _assetDigest(bytes);
   if (await file.exists() &&
@@ -60,10 +74,10 @@ Future<String> ensureJmdictFile({
 
   // Stage both files in the same directory so each rename is atomic. Commit
   // the marker last: an interruption causes a safe retry on the next open.
-  final staging = await dir.createTemp('.jmdict-update-');
+  final staging = await dir.createTemp('.$fileName-update-');
   try {
-    final stagedFile = File('${staging.path}/jmdict.sqlite');
-    final stagedMarker = File('${staging.path}/jmdict.sqlite.sha256');
+    final stagedFile = File('${staging.path}/$fileName');
+    final stagedMarker = File('${staging.path}/$fileName.sha256');
     await stagedFile.writeAsBytes(bytes, flush: true);
     await stagedMarker.writeAsString(digest, flush: true);
     await stagedFile.rename(file.path);
@@ -93,4 +107,16 @@ Future<Directory> _jmdictDiskDirectory() async {
 Future<CommonDatabase> openJmdictFromAsset() async {
   final path = await ensureJmdictFile();
   return openJmdictFile(path);
+}
+
+/// Native: copy a read-only sqlite asset out of the bundle and open it.
+Future<CommonDatabase> openBundledSqlite({
+  required String assetPath,
+  required String fileName,
+}) async {
+  final path = await ensureBundledSqliteFile(
+    fileName: fileName,
+    loadAsset: () => rootBundle.load(assetPath),
+  );
+  return sqlite3.open(path, mode: OpenMode.readOnly);
 }

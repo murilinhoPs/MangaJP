@@ -11,5 +11,8 @@ abstract final class BackupKeys {
   static const aboutSection = Key('settings-about');
   static const kanjidicAttr = Key('settings-about-kanjidic');
   static const jmdictAttr = Key('settings-about-jmdict');
+  static const kanjivgAttr = Key('settings-about-kanjivg');
+  static const kanjivgLicense = Key('settings-about-kanjivg-license');
+  static const kanjivgNotice = Key('settings-about-kanjivg-notice');
   static const yomitanAttr = Key('settings-about-yomitan');
 }

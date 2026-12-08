@@ -61,6 +61,22 @@ class _AboutSectionState extends State<AboutSection> {
             ),
             const SizedBox(height: 8),
             const _LicenseLine(
+              key: BackupKeys.kanjivgAttr,
+              label: BackupLabels.kanjivg,
+              url: BackupLabels.kanjivgUrl,
+            ),
+            const _LicenseLine(
+              key: BackupKeys.kanjivgLicense,
+              label: BackupLabels.kanjivgLicense,
+              url: BackupLabels.kanjivgLicenseUrl,
+            ),
+            Text(
+              BackupLabels.kanjivgNotice,
+              key: BackupKeys.kanjivgNotice,
+              style: AppTypeScale.ui13.copyWith(color: tokens.text3),
+            ),
+            const SizedBox(height: 8),
+            const _LicenseLine(
               key: BackupKeys.yomitanAttr,
               label: BackupLabels.yomitan,
               url: BackupLabels.yomitanUrl,

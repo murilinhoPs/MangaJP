@@ -21,6 +21,12 @@ abstract final class BackupLabels {
   static const aboutSection = 'Sobre / Fontes';
   static const jmdict = 'JMdict/EDICT © EDRDG, CC BY-SA 3.0';
   static const kanjidic = 'KANJIDIC2 © EDRDG, CC BY-SA 4.0';
+  static const kanjivg = 'KanjiVG © Ulrich Apel, CC BY-SA 3.0';
+  static const kanjivgUrl = 'https://kanjivg.tagaini.net';
+  static const kanjivgLicense = 'Licença CC BY-SA 3.0';
+  static const kanjivgLicenseUrl =
+      'https://creativecommons.org/licenses/by-sa/3.0/';
+  static const kanjivgNotice = 'Dados convertidos de SVG para SQLite.';
   static const mecab = 'MeCab (BSD) e IPADIC (NAIST)';
   static const mecabUrl = 'https://taku910.github.io/mecab/';
   static const yomitan = 'Deinflexão: Yomitan, GPL-3.0';

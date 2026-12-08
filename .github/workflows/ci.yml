@@ -15,6 +15,7 @@ jobs:
       - name: Fetch pr-assets (blobless)
         run: git fetch --filter=blob:none origin pr-assets:refs/remotes/origin/pr-assets
       - run: python3 tools/build_jmdict_sqlite/test_smoke.py
+      - run: python3 tools/build_kanjivg_sqlite/test_smoke.py
       - run: python3 tools/cer_bakeoff/test_cer.py
       - uses: subosito/flutter-action@v2
         with:
