@@ -14,6 +14,8 @@ Tiny XML fixtures used by tests live in `testdata/` (not a substitute for JMdict
 
 ## Local: full JMdict_e
 
+Native builds (Android, including the emulator, plus iOS, macOS and Linux) run `tools/ensure_jmdict.sh` before Flutter bundles assets. That script bakes this file with `--with-kanji` when it is missing or under 50 MiB, and leaves a full file in place. Chrome has no such hook.
+
 ```bash
 # from repo root — downloads JMdict_e.gz (~10 MB) into tools/build_jmdict_sqlite/.cache/
 python3 tools/build_jmdict_sqlite/build_jmdict_sqlite.py \
