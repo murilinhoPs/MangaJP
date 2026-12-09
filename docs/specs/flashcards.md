@@ -13,6 +13,7 @@ No máximo 1 card vocab por `word_id`. Template derivado. Deck ≠ Caderno (Q-N6
 - Palavra adicionada sem print (#139): verso sem frase só enquanto não houver uma — [caderno](caderno.md#adicionar-sem-print-139).
 - **F30 Could:** toggle «mostrar reading na frente» (default off) — [settings](settings.md).
 - Criação: ação **Aprendendo** / **Aprender**. Segundo Aprendendo no mesmo `word_id` não duplica; reativa ou no-op **sem** reset SRS (AC-card).
+- Nome próprio do JMnedict (`name:<seq>`) não vira card — [caderno](caderno.md#nomes-próprios-168).
 - **F23 Should:** suspender no Deck → `suspend_reason = 'user'`; reativar → `null` e `word_states = learning`. Não deleta card, SRS nem logs. Suspender **não** muda `word_states`, só a razão. Sem migração Drift: `cards.suspend_reason` já existe no schema 9; F23 só passa a gravar `'user'`. Ação na lista do Deck (botão **Suspender** / **Reativar**); confirmação só para suspender. Lista (`listDeck`): todo card vocab, mais recentes primeiro; cards suspensos permanecem. API: `listDeck`, `suspendByUser`, `reactivate`; domínio: `isEligibleForReview`, `applyUserSuspend`, `applyReactivate`. Badge **Suspenso** tem prioridade sobre o estado do Caderno.
 - Deletar card: confirmação; CASCADE `card_srs` + `review_logs`; palavra → `saved` (AC-delete).
 - **F38:** flashcards `kind = kanji` saem do Won't. Milestone [M2b](../roadmap.md#m2b--kanji-no-srs) entre M2 e M3; proposta em revisão, sem implementação nesta spec. Cards a partir de `saved_kanji`.
