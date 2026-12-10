@@ -48,8 +48,9 @@ Dá leitura e tipo a nomes próprios, offline, sem passar na frente de palavra c
 
 - **Dados:** `assets/dict/jmnedict.sqlite` (read-only, fora do git), gerado pela ferramenta do JMdict e **empacotado junto do app**. O build nativo o gera quando falta e para se a geração falhar, como o JMdict ([#129](https://github.com/murilinhoPs/MangaJP/issues/129)). A cópia para o disco só acontece na primeira consulta de nome, não na abertura do app.
 - **Quando consulta:** (a) o JMdict não tem o termo; ou (b) o contexto indica nome (nome mesclado, ou termo seguido de `さん`/`ちゃん`/`くん`/`君`/`様`).
-- **Ordem:** JMdict `n-pr`, demais entradas do JMdict, e só então JMnedict. Com `さん`/`ちゃん`/`くん`, nomes de pessoa vêm antes de lugares; no resto, a ordem do arquivo.
+- **Ordem:** com contexto de nome (caso b): JMdict `n-pr`, demais entradas do JMdict, e só então JMnedict. Sem contexto de nome, `n-pr` não sobe e o ranking das palavras comuns não muda. Com `さん`/`ちゃん`/`くん`, nomes de pessoa vêm antes de lugares; no resto, a ordem do arquivo.
 - **Ficha:** rótulo «nome próprio», tipo (sobrenome, nome, lugar, estação, pessoa, empresa, outro) e leitura. Várias leituras aparecem em lista; a primeira não é garantia.
+- **Primeira consulta de nome:** enquanto o arquivo é copiado e preparado, a ficha mostra «Procurando nomes…», sem travar a tela. Entradas do JMdict, se houver, não esperam essa preparação.
 - **Ações no nome:** só **Salvar** ([caderno](caderno.md#nomes-próprios-168)). Sem Aprendendo, Conhecido ou Ignorar, e sem card.
 - **Busca digitada:** em **Adicionar**, o JMnedict entra quando o JMdict não tem o termo.
 - **Sem acerto:** entrada custom, como hoje. Ela também continua disponível quando os nomes achados não servem e o JMdict não tem o termo.
@@ -79,6 +80,7 @@ Fora: furigana sobre o texto, tradução de nomes, download opcional em Ajustes,
 - **AC-seg-perf:** p95 do toque < 100 ms com dicionário local; primeira inicialização não bloqueia a tela.
 - **AC-name-fallback** (#168): em `ことゆきっていいます`, tocar em `ことゆき` mostra entradas de nome com tipo e leitura.
 - **AC-name-common** (#168): palavra comum que também é sobrenome, sem contexto de nome, não consulta o JMnedict; com contexto de nome, o JMdict continua primeiro.
+- **AC-name-loading** (#168): na primeira consulta de nome, a ficha mostra «Procurando nomes…» até os resultados chegarem, e a tela continua respondendo.
 - **AC-name-miss** (#168): `千鶴屋` não quebra; os termos continuam como hoje.
 - **AC-name-actions** (#168): ficha de nome oferece só Salvar.
 - **AC-name-nodata** (#168): sem o arquivo, o lookup é igual ao atual.
