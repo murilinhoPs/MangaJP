@@ -54,6 +54,9 @@ cada comando encadeado continuam valendo.
 
 ## Em outros agentes
 
+Quem faz o quê (bots `helm`, `draft`, `dash`, `critique`, `tester`, `radar`, `motif`), a passagem de bastão
+pelo campo Dono e as quatro decisões humanas estão no `AGENTS.md`.
+
 O `AGENTS.md` aponta para este arquivo. Para agentes sem os recursos do Claude Code:
 
 - **Sem slash commands:** quando o usuário pedir `/<comando> [args]` (ou a frase equivalente da
