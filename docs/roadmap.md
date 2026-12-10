@@ -1,6 +1,6 @@
 # Roadmap
 
-Visão das milestones do MangaJP, sem lista de tasks. Fonte: recorte da PRD v1.3 §18 (fora do repo) e o estado do GitHub em 31/10/2026. Detalhe de produto: [`prd.md`](prd.md). Como planejar a próxima fase: [`processo.md`](processo.md#7-planejamento-em-duas-etapas). O plano detalhado de uma milestone, quando existir, mora em `docs/milestones/m<n>.md`, não em `specs/`. M2: [`milestones/m2.md`](milestones/m2.md).
+Visão das milestones do MangaJP. As tasks vivas ficam só na tabela de [Issues por milestone](#issues-por-milestone), no fim. Fonte: recorte da PRD v1.3 §18 (fora do repo) e o estado do GitHub em 31/10/2026. Detalhe de produto: [`prd.md`](prd.md). Como planejar a próxima fase: [`processo.md`](processo.md#7-planejamento-em-duas-etapas). O plano detalhado de uma milestone, quando existir, mora em `docs/milestones/m<n>.md`, não em `specs/`. M2: [`milestones/m2.md`](milestones/m2.md).
 
 ## M0 — Spike
 
@@ -99,3 +99,13 @@ Visão das milestones do MangaJP, sem lista de tasks. Fonte: recorte da PRD v1.3
 **Tamanho.** G.
 
 **Status.** Não existe milestone no GitHub. Não abrir issues desta fase enquanto a M2 for a atual.
+
+## Issues por milestone
+
+Só as issues que os comandos do processo ([`CLAUDE.md`](../CLAUDE.md)) precisam ordenar: a tabela é lida pelos scripts (`next-task.sh`, `task-status.sh`, `open-pr.sh`, `sync-board.sh`), então mantenha o cabeçalho e as colunas. Status: `todo` · `doing` · `done`; a ordem das linhas é a ordem de execução. Mexa nela pelos scripts (`new-issue.sh`, `task-status.sh`), nunca arrastando no board. Issues antigas, já fechadas, não voltam para cá; o histórico delas continua na prosa de cada milestone acima. O backlog sem linha (follow-ups `prio:low`, #128, #143) entra aqui no próximo `/planejar`.
+
+### M2 — Pós-M1: iOS, kanji e Cloud OCR
+
+| Ordem | Issue | Título | Status | Spec | PR |
+|---|---|---|---|---|---|
+| 1 | #168 | Dicionário: nomes próprios com JMnedict (fallback do lookup) | doing | specs/dicionario.md | #177 |

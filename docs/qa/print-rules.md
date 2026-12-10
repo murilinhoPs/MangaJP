@@ -1,12 +1,15 @@
 # Regras de print
 
-Prints de QA **não** entram em `docs/assets/`. Vão para a branch `pr-assets`:
+Prints de QA **não** entram em `docs/assets/`. Vão para a branch `pr-assets`, na raiz dela:
 
 ```text
-docs/pr-assets/pr-N/<head>/<plataforma>/
+issue-<N>/<sha7>/<plataforma>/<arquivo>.png
+issue-<N>/<sha7>/print_sizes.txt
 ```
 
-Branch `pr-assets`. `N` = número do PR. `<head>` = SHA-1 **curto** do **head final** do PR. `<plataforma>` = `android` | `ios` | `desktop` | `macos`. A print de celular vai **sempre** em `android/`, venha do emulador ou da janela Linux. `linux/` e `desktop/` o `gen_telas` trata como desktop (`tool/telas/telas_index.dart`): uma 390×844 nessas pastas sai **fora da regra**.
+`N` = número da **issue** da task (o QA roda antes de existir PR, então o número do PR não serve de chave). `<sha7>` = SHA-1 **curto** do **head final** da branch da task. `<plataforma>` = `android` | `ios` | `desktop` | `macos`. A print de celular vai **sempre** em `android/`, venha do emulador ou da janela Linux. `linux/` e `desktop/` o `gen_telas` trata como desktop (`tool/telas/telas_index.dart`): uma 390×844 nessas pastas sai **fora da regra**.
+
+> Mudança de layout (2026-12-10, decisão do dono do projeto): antes, os prints ficavam em `docs/pr-assets/pr-<N>/<head>/<plataforma>/`. Essas pastas continuam na `pr-assets` como histórico e **não** se escreve mais nelas. Enquanto o `gen_telas` não ler as pastas `issue-<N>/`, o índice [`telas.md`](telas.md) só mostra as antigas (pode ficar atrás, não é erro).
 
 `docs/assets/` no `main` só recebe prints **oficiais e finais**.
 
@@ -73,7 +76,7 @@ A checagem vale para os **elementos que aparecem no print**, iguais a [`lib/core
 
 ## `print_sizes.txt`
 
-No mesmo diretório do PR/head. Uma linha `head:` com o **SHA-1 completo do commit** (40 caracteres hex). Em cada print, o **sha256 do arquivo final** (64 caracteres hex) — o PNG já editado, se houve borrão ou recorte. Não é o hash do commit.
+Em `issue-<N>/<sha7>/`. Uma linha `head:` com o **SHA-1 completo do commit** (40 caracteres hex). Em cada print, o **sha256 do arquivo final** (64 caracteres hex) — o PNG já editado, se houve borrão ou recorte. Não é o hash do commit.
 
 ```text
 head: <SHA-1 completo do commit, 40 caracteres>

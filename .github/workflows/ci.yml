@@ -14,6 +14,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch pr-assets (blobless)
         run: git fetch --filter=blob:none origin pr-assets:refs/remotes/origin/pr-assets
+      - name: Scripts do processo (docs-lite)
+        run: ./scripts/test/run.sh
       - run: python3 tools/build_jmdict_sqlite/test_smoke.py
       - run: bash tools/ensure_jmdict_test.sh
       - run: python3 tools/build_kanjivg_sqlite/test_smoke.py
