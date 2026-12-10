@@ -387,6 +387,15 @@ class _LookupSheetState extends State<LookupSheet> {
 
   bool get _isNameOnly => widget.result != null && _selected.isName;
 
+  /// JMdict missed and every row is a name. The custom note stays available.
+  bool get _namesOnlyMiss =>
+      widget.result != null &&
+      widget.onCustomAction != null &&
+      widget.result!.entries.every((entry) => entry.isName);
+
+  /// A filled note on a name-only miss saves a custom entry, not the name.
+  bool get _writingCustom => _namesOnlyMiss && _note.text.trim().isNotEmpty;
+
   bool get _isCustom => widget.result == null && !widget.namesPending;
 
   DictEntry get _selected {
@@ -403,7 +412,7 @@ class _LookupSheetState extends State<LookupSheet> {
     if (_saving || _isSearchingMiss) {
       return false;
     }
-    if (_isCustom) {
+    if (_isCustom || _writingCustom) {
       return _note.text.trim().isNotEmpty;
     }
     return true;
@@ -415,12 +424,12 @@ class _LookupSheetState extends State<LookupSheet> {
     if (!_canAct) {
       return;
     }
-    if (_isNameOnly && action != LookupAction.save) {
+    if (_isNameOnly && !_writingCustom && action != LookupAction.save) {
       return;
     }
     setState(() => _saving = true);
     try {
-      if (_isCustom) {
+      if (_isCustom || _writingCustom) {
         await widget.onCustomAction!(action, _note.text.trim());
       } else {
         await widget.onAction!(action, _selected);
@@ -465,7 +474,9 @@ class _LookupSheetState extends State<LookupSheet> {
         actions: {
           _LookupIntent: _LookupPassthroughAction(
             onInvoke: (intent) {
-              if (_isNameOnly && intent.action != LookupAction.save) {
+              if (_isNameOnly &&
+                  !_writingCustom &&
+                  intent.action != LookupAction.save) {
                 return null;
               }
               _run(intent.action);
@@ -575,6 +586,21 @@ class _LookupSheetState extends State<LookupSheet> {
                             style: AppTypeScale.definicao,
                           ),
                         ],
+                        if (_namesOnlyMiss) ...[
+                          const SizedBox(height: 12),
+                          TextField(
+                            key: LookupSheetKeys.note,
+                            controller: _note,
+                            minLines: 2,
+                            maxLines: 4,
+                            textInputAction: TextInputAction.newline,
+                            decoration: const InputDecoration(
+                              labelText: 'Nota',
+                              hintText: 'Obrigatória',
+                              border: OutlineInputBorder(),
+                            ),
+                          ),
+                        ],
                       ] else if (widget.namesPending) ...[
                         const SizedBox(height: 12),
                         const Text(
@@ -608,7 +634,7 @@ class _LookupSheetState extends State<LookupSheet> {
                         _ActionRow(
                           canAct: _canAct,
                           active: _activeState,
-                          onlySave: _isNameOnly,
+                          onlySave: _isNameOnly && !_writingCustom,
                           onPressed: _run,
                         ),
                       ],

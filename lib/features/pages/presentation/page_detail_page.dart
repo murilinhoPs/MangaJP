@@ -1585,6 +1585,7 @@ class _LookupDrawer extends StatelessWidget {
           : (index) => onSentenceTap!(session, index),
       onTermTap: onTermTap == null ? null : (term) => onTermTap!(session, term),
       onAction: (action, entry) => onAction(session, action, entry),
+      onCustomAction: (action, note) => onCustomAction(session, action, note),
     );
   }
 }
