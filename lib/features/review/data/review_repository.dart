@@ -114,10 +114,13 @@ class ReviewRepository {
     final latestRatedAt = await _latestRatedAt([
       for (final row in rows) row.$1.id,
     ]);
+    final crops = await _db.wordsDao.firstCropsFor([
+      for (final row in rows) row.$3.id,
+    ]);
     final built = <ReviewCard>[];
     for (final row in rows) {
       final word = row.$3;
-      final crop = await _db.wordsDao.firstCropFor(word.id);
+      final crop = crops[word.id];
       built.add(
         _toCard(
           row,

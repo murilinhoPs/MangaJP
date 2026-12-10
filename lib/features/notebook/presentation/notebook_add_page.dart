@@ -119,6 +119,7 @@ class _NotebookAddPageState extends ConsumerState<NotebookAddPage> {
       context,
       result: focused,
       sentence: '',
+      onKanjiTap: (literal) => showKanjiSheet(context, literal: literal),
       wordState: _states.ofSeq(entry.seq),
       onAction: (action, selected) => _applyDict(action, selected),
     );
