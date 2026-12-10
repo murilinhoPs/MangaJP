@@ -28,7 +28,6 @@ import 'package:manga_jp/features/notebook/presentation/notebook_page.dart';
 import 'package:manga_jp/features/pages/data/pages_repository.dart';
 import 'package:manga_jp/features/pages/presentation/page_detail_page.dart';
 import 'package:manga_jp/features/pages/presentation/pages_list_page.dart';
-import 'package:manga_jp/features/review/domain/review_rating.dart';
 import 'package:manga_jp/features/review/presentation/review_page.dart';
 import 'package:manga_jp/features/words/domain/word_state.dart';
 
@@ -494,7 +493,6 @@ void main() {
     // Process.run does not finish inside the test's fake clock.
     final jmdictPath = await tester.runAsync(
       () => bakeJmdictFixture(tmp, withKanji: false),
-      additionalTime: const Duration(seconds: 20),
     );
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
