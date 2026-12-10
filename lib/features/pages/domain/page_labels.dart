@@ -46,6 +46,11 @@ abstract final class PageLayout {
   /// Mobile lookup is a half-screen sheet (`radius.sheet-review` 24).
   static const double lookupSheetFraction = 0.5;
 
+  /// Page column kept above the lookup sheet. 96 is enough with the
+  /// keyboard closed. With it open, 96 left a portrait page as a thin strip.
+  static const double overlayImageMin = 96;
+  static const double overlayImageMinWithKeyboard = 220;
+
   /// Wide kanji ficha. 0.5 plus command-bar inset hid "eat; food" behind
   /// Salvar kanji; 0.5 without the inset fits 食 with no scroll. 0.45 keeps
   /// 食 meanings at full contrast above the fade; TRAÇOS peeks through the

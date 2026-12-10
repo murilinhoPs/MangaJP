@@ -10,6 +10,7 @@ import 'package:manga_jp/core/router/routes.dart';
 import 'package:manga_jp/core/shell/shell_layout.dart';
 import 'package:manga_jp/core/srs/card_srs_state.dart';
 import 'package:manga_jp/core/srs/sm2_jr.dart';
+import 'package:manga_jp/core/theme/app_targets.dart';
 import 'package:manga_jp/core/theme/app_theme.dart';
 import 'package:manga_jp/features/flashcards/domain/flashcard.dart';
 import 'package:manga_jp/features/flashcards/presentation/deck_labels.dart';
@@ -111,6 +112,9 @@ void main() {
               findsOneWidget,
             );
             expect(find.byKey(DeckKeys.suspend('eat')), findsOneWidget);
+            final suspend = tester.getSize(find.byKey(DeckKeys.suspend('eat')));
+            expect(suspend.width, greaterThanOrEqualTo(AppTargets.min));
+            expect(suspend.height, greaterThanOrEqualTo(AppTargets.min));
             expect(find.byKey(DeckKeys.reactivate('eat')), findsNothing);
             expect(find.byKey(DeckKeys.suspend('known')), findsNothing);
             expect(find.byKey(DeckKeys.reactivate('known')), findsNothing);
@@ -132,6 +136,14 @@ void main() {
             await tester.tap(find.byKey(DeckKeys.suspend('eat')));
             await tester.pumpAndSettle();
             expect(find.byKey(DeckKeys.suspendDialog), findsOneWidget);
+            for (final key in [
+              DeckKeys.suspendCancel,
+              DeckKeys.suspendConfirm,
+            ]) {
+              final box = tester.getSize(find.byKey(key));
+              expect(box.width, greaterThanOrEqualTo(AppTargets.min));
+              expect(box.height, greaterThanOrEqualTo(AppTargets.min));
+            }
             expect(find.text(DeckLabels.suspenderTitulo), findsOneWidget);
             expect(find.text(DeckLabels.suspenderBody), findsOneWidget);
 

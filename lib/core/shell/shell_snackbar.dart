@@ -5,7 +5,8 @@ import '../theme/app_targets.dart';
 import 'shell_layout.dart';
 
 /// Floating notice that sits above the command bar, the phone dock, or the
-/// home indicator. A fixed snackbar paints over that chrome.
+/// nav cards, and stays out of the desktop rail. A fixed snackbar paints
+/// over that chrome.
 void showShellSnackBar(
   BuildContext context,
   String message, {
@@ -19,10 +20,19 @@ void showShellSnackBar(
     SnackBar(
       content: Text(message),
       behavior: SnackBarBehavior.floating,
-      margin: EdgeInsets.fromLTRB(16, 0, 16, shellSnackBarBottom(context)),
+      margin: shellSnackBarMargin(context),
       duration: duration,
     ),
   );
+}
+
+/// Insets so the notice clears the rail, the command bar, the dock, or the
+/// phone nav cards. [ShellLayout.commandBarPaddingOf] wins when the bar
+/// published a clearance.
+EdgeInsets shellSnackBarMargin(BuildContext context) {
+  final wide = ShellLayout.isWide(context);
+  final left = wide ? ShellLayout.railWidth + 16 : 16.0;
+  return EdgeInsets.fromLTRB(left, 0, 16, shellSnackBarBottom(context));
 }
 
 /// Bottom margin so the notice clears whatever owns the bottom edge.
@@ -32,9 +42,12 @@ double shellSnackBarBottom(BuildContext context) {
   if (command > 0) {
     return command + 8;
   }
-  final path = GoRouter.maybeOf(context)?.state.uri.path ?? '';
-  if (!ShellLayout.isWide(context) && ShellLayout.isTask(path)) {
-    return 8 + AppTargets.dockTela + 8 + safe + 8;
+  if (ShellLayout.isWide(context)) {
+    return 8 + safe;
   }
-  return 8 + safe;
+  final path = GoRouter.maybeOf(context)?.state.uri.path ?? '';
+  final chrome = ShellLayout.isTask(path)
+      ? AppTargets.dockTela
+      : AppTargets.navCards;
+  return 8 + chrome + 8 + safe + 8;
 }

@@ -353,32 +353,28 @@ class _ReviewCardBodyState extends ConsumerState<_ReviewCardBody> {
 
     return Shortcuts(
       shortcuts: const {
-        SingleActivator(LogicalKeyboardKey.space): ShellShortcutIntent('space'),
-        SingleActivator(LogicalKeyboardKey.digit1): ShellShortcutIntent('1'),
-        SingleActivator(LogicalKeyboardKey.digit2): ShellShortcutIntent('2'),
-        SingleActivator(LogicalKeyboardKey.digit3): ShellShortcutIntent('3'),
-        SingleActivator(LogicalKeyboardKey.digit4): ShellShortcutIntent('4'),
+        SingleActivator(LogicalKeyboardKey.space): _CardIntent('space'),
+        SingleActivator(LogicalKeyboardKey.digit1): _CardIntent('1'),
+        SingleActivator(LogicalKeyboardKey.digit2): _CardIntent('2'),
+        SingleActivator(LogicalKeyboardKey.digit3): _CardIntent('3'),
+        SingleActivator(LogicalKeyboardKey.digit4): _CardIntent('4'),
       },
       child: Actions(
         actions: {
-          ShellShortcutIntent: ShellPassthroughAction(
-            shouldPassThrough: () => ShellShortcuts.isTyping,
-            onInvoke: (intent) {
-              switch (intent.id) {
-                case 'space':
-                  _reveal();
-                case '1':
-                  _rate(ReviewRating.again);
-                case '2':
-                  _rate(ReviewRating.hard);
-                case '3':
-                  _rate(ReviewRating.good);
-                case '4':
-                  _rate(ReviewRating.easy);
-              }
-              return null;
-            },
-          ),
+          _CardIntent: _ReviewKeyAction((intent) {
+            switch (intent.id) {
+              case 'space':
+                _reveal();
+              case '1':
+                _rate(ReviewRating.again);
+              case '2':
+                _rate(ReviewRating.hard);
+              case '3':
+                _rate(ReviewRating.good);
+              case '4':
+                _rate(ReviewRating.easy);
+            }
+          }),
         },
         child: Focus(
           autofocus: true,
@@ -663,21 +659,16 @@ class _ReviewStatus extends StatelessWidget {
     }
     return Shortcuts(
       shortcuts: const {
-        SingleActivator(LogicalKeyboardKey.enter): ShellShortcutIntent('enter'),
-        SingleActivator(LogicalKeyboardKey.numpadEnter): ShellShortcutIntent(
-          'enter',
-        ),
+        SingleActivator(LogicalKeyboardKey.enter): _CardIntent('enter'),
+        SingleActivator(LogicalKeyboardKey.numpadEnter): _CardIntent('enter'),
       },
       child: Actions(
         actions: {
-          ShellShortcutIntent: CallbackAction<ShellShortcutIntent>(
-            onInvoke: (intent) {
-              if (intent.id == 'enter') {
-                onReload!();
-              }
-              return null;
-            },
-          ),
+          _CardIntent: _ReviewKeyAction((intent) {
+            if (intent.id == 'enter') {
+              onReload!();
+            }
+          }),
         },
         child: Focus(autofocus: true, child: body),
       ),
@@ -782,5 +773,30 @@ class _RatingButtonLabel extends StatelessWidget {
         ],
       ],
     );
+  }
+}
+
+/// Card keys only. Using [ShellShortcutIntent] here stopped the search at
+/// this widget, so Esc never reached [AppChrome]'s Fechar action.
+class _CardIntent extends Intent {
+  const _CardIntent(this.id);
+  final String id;
+}
+
+class _ReviewKeyAction extends Action<_CardIntent> {
+  _ReviewKeyAction(this._onInvoke);
+
+  final void Function(_CardIntent intent) _onInvoke;
+
+  @override
+  bool isEnabled(_CardIntent intent) => !ShellShortcuts.isTyping;
+
+  @override
+  bool consumesKey(_CardIntent intent) => !ShellShortcuts.isTyping;
+
+  @override
+  Object? invoke(_CardIntent intent) {
+    _onInvoke(intent);
+    return null;
   }
 }

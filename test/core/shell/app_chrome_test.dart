@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:manga_jp/features/capture/domain/off_ui.dart';
 import 'package:drift/native.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,16 +21,20 @@ import 'package:manga_jp/features/capture/data/image_source_service.dart';
 import 'package:manga_jp/features/capture/domain/incoming_image.dart';
 import 'package:manga_jp/features/capture/presentation/capture_page.dart';
 import 'package:manga_jp/features/flashcards/domain/flashcard.dart';
+import 'package:manga_jp/features/dictionary/data/jmdict_provider.dart';
+import 'package:manga_jp/features/dictionary/data/jmdict_service.dart';
 import 'package:manga_jp/features/home/presentation/home_page.dart';
 import 'package:manga_jp/features/notebook/presentation/notebook_page.dart';
 import 'package:manga_jp/features/pages/data/pages_repository.dart';
 import 'package:manga_jp/features/pages/presentation/page_detail_page.dart';
 import 'package:manga_jp/features/pages/presentation/pages_list_page.dart';
+import 'package:manga_jp/features/review/domain/review_rating.dart';
 import 'package:manga_jp/features/review/presentation/review_page.dart';
 import 'package:manga_jp/features/words/domain/word_state.dart';
 
 import '../../features/capture/fake_image_source_service.dart';
 import '../../features/capture/fixture_png.dart';
+import '../../features/dictionary/bake_jmdict_fixture.dart';
 
 void main() {
   setUpAll(() => debugOffUiRunInline = true);
@@ -479,6 +485,46 @@ void main() {
     );
     expect(find.byType(ReviewPage), findsNothing);
   });
+
+  testWidgets('Esc runs the current screen action instead of leaving', (
+    tester,
+  ) async {
+    final tmp = Directory.systemTemp.createTempSync('mangajp-esc-');
+    addTearDown(() => tmp.deleteSync(recursive: true));
+    // Process.run does not finish inside the test's fake clock.
+    final jmdictPath = await tester.runAsync(
+      () => bakeJmdictFixture(tmp, withKanji: false),
+      additionalTime: const Duration(seconds: 20),
+    );
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    await _seedDue(db, count: 2);
+    await _pumpShell(tester, size: _mobile, db: db, jmdictPath: jmdictPath);
+    await tester.tap(find.byType(HomePage));
+    await tester.pump();
+
+    expect(await tester.sendKeyEvent(LogicalKeyboardKey.keyR), isTrue);
+    await tester.pumpAndSettle();
+    expect(find.byType(ReviewPage), findsOneWidget);
+
+    await tester.tap(find.byKey(ReviewKeys.reveal));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(ReviewKeys.rating(ReviewRating.again)));
+    await tester.pumpAndSettle();
+
+    expect(await tester.sendKeyEvent(LogicalKeyboardKey.escape), isTrue);
+    await tester.pumpAndSettle();
+    expect(find.byKey(ReviewKeys.leaveDialog), findsOneWidget);
+    expect(find.byType(ReviewPage), findsOneWidget);
+
+    await tester.tap(find.byKey(ReviewKeys.leaveCancel));
+    await tester.pumpAndSettle();
+    expect(find.byKey(ReviewKeys.leaveDialog), findsNothing);
+    expect(
+      GoRouter.of(tester.element(find.byType(ReviewPage))).state.uri.path,
+      '/review',
+    );
+  });
 }
 
 void _noop() {}
@@ -515,6 +561,7 @@ Future<void> _pumpShell(
   required Size size,
   AppDatabase? db,
   ImageSourceService? source,
+  String? jmdictPath,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -532,6 +579,12 @@ Future<void> _pumpShell(
         appDatabaseProvider.overrideWith((ref) => database),
         if (source != null)
           imageSourceServiceProvider.overrideWith((ref) => source),
+        if (jmdictPath != null)
+          jmdictServiceProvider.overrideWith((ref) async {
+            final service = JmdictService()..openFile(jmdictPath);
+            ref.onDispose(service.close);
+            return service;
+          }),
       ],
     ),
   );
