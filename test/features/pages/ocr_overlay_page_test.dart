@@ -733,7 +733,14 @@ void main() {
     final sheetBottom = tester
         .getBottomLeft(find.byKey(LookupSheetKeys.sheet))
         .dy;
-    expect(sheetBottom - handleTop, closeTo((844 - 300) * 0.5, 1));
+    expect(sheetBottom - handleTop, lessThanOrEqualTo((844 - 300) * 0.5 + 1));
+    expect(
+      tester.getSize(find.byKey(PageDetailKeys.image)).height,
+      greaterThanOrEqualTo(150),
+    );
+    final close = tester.getSize(find.byKey(LookupSheetKeys.close));
+    expect(close.width, greaterThanOrEqualTo(AppTargets.min));
+    expect(close.height, greaterThanOrEqualTo(AppTargets.min));
   });
 
   testWidgets('reader.ocrOverlay persists across rebuilds', (tester) async {

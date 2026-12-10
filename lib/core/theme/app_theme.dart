@@ -150,6 +150,12 @@ abstract final class AppTheme {
           textStyle: AppTypeScale.ui14,
         ),
       ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          minimumSize: const Size(AppTargets.min, AppTargets.min),
+          tapTargetSize: MaterialTapTargetSize.padded,
+        ),
+      ),
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.surface,
         selectedColor: AppColors.overlayPrimaria,

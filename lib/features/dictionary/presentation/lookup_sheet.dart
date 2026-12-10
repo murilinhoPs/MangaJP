@@ -62,11 +62,15 @@ class LookupSnapshot {
 /// this also reads the [View] insets. Callers should still depend on
 /// [MediaQuery] (or a [LayoutBuilder] under a resizing [Scaffold]) so the
 /// widget rebuilds when the keyboard opens.
-double lookupSheetHeightOf(BuildContext context) {
-  final size = MediaQuery.sizeOf(context);
+double keyboardInsetOf(BuildContext context) {
   final inherited = MediaQuery.viewInsetsOf(context).bottom;
   final fromView = MediaQueryData.fromView(View.of(context)).viewInsets.bottom;
-  final keyboard = inherited > fromView ? inherited : fromView;
+  return inherited > fromView ? inherited : fromView;
+}
+
+double lookupSheetHeightOf(BuildContext context) {
+  final size = MediaQuery.sizeOf(context);
+  final keyboard = keyboardInsetOf(context);
   return (size.height - keyboard) * PageLayout.lookupSheetFraction;
 }
 

@@ -414,10 +414,12 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
                     Expanded(
                       child: LayoutBuilder(
                         builder: (context, constraints) {
-                          final maxSheet = (constraints.maxHeight - 96).clamp(
-                            0.0,
-                            double.infinity,
-                          );
+                          final keyboard = keyboardInsetOf(context);
+                          final imageMin = keyboard > 0
+                              ? PageLayout.overlayImageMinWithKeyboard
+                              : PageLayout.overlayImageMin;
+                          final maxSheet = (constraints.maxHeight - imageMin)
+                              .clamp(0.0, double.infinity);
                           final sheetHeight = overlaySheetOpen
                               ? lookupSheetHeightOf(context)
                                     .clamp(0.0, maxSheet)
@@ -1444,6 +1446,10 @@ class _OverlayLookupPanel extends StatelessWidget {
                   IconButton(
                     key: LookupSheetKeys.close,
                     tooltip: PageLabels.fechar,
+                    constraints: const BoxConstraints(
+                      minWidth: AppTargets.min,
+                      minHeight: AppTargets.min,
+                    ),
                     onPressed: onClose,
                     icon: const Icon(Icons.close),
                   ),
