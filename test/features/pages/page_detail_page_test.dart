@@ -17,6 +17,7 @@ import 'package:manga_jp/core/shell/shell_layout.dart';
 import 'package:manga_jp/core/theme/app_theme.dart';
 import 'package:manga_jp/core/utils/hashing.dart';
 import 'package:manga_jp/features/dictionary/data/jmdict_provider.dart';
+import 'package:manga_jp/features/dictionary/data/jmnedict_provider.dart';
 import 'package:manga_jp/features/dictionary/data/jmdict_service.dart';
 import 'package:manga_jp/features/dictionary/data/mecab_provider.dart';
 import 'package:manga_jp/features/dictionary/data/mecab_segmenter.dart';
@@ -1657,6 +1658,9 @@ Future<AppDatabase> _openPage(
           ref.onDispose(service.close);
           return service;
         }),
+        // The bundled name file is not part of this fixture. Opening it
+        // leaves «Procurando nomes…» up, and pumpAndSettle does not wait.
+        jmnedictServiceProvider.overrideWith((ref) async => null),
       ],
     ),
   );
