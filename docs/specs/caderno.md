@@ -96,7 +96,7 @@ Verificação: teste de repositório (salvar sem recorte, duplicata, custom, bac
 > Aprovado em 2026-12-08; ainda não implementado. Busca e ficha: [dicionario](dicionario.md#nomes-próprios-jmnedict-168).
 
 - Nome do JMnedict pode ser **salvo** para consulta: `word_states = saved`, sem card.
-- Gravação: `words.id = name:<seq do JMnedict>`, `words.seq = -<seq>` (negativo, não colide com o JMdict), `lemma` = escrita, `reading` = leitura da entrada escolhida. Salvar de novo não duplica.
+- Gravação: `words.id = name:<seq do JMnedict>`, `words.seq = -<seq>` (negativo, não colide com o JMdict), `lemma` = escrita como está no mangá (nome em kana fica em kana, ex.: `ことゆき`, sem trocar por um kanji do dicionário), `reading` = leitura da entrada escolhida. Salvar de novo não duplica.
 - Sem migração Drift: o schema continua **11**. O backup leva a palavra como as outras ([backup](backup.md)).
 - Detalhe: nome, leitura, rótulo «nome próprio» e tipo, frase e página quando houver, **Ver no Jisho** e **Remover do Caderno**. Sem **Aprender** nem mudança de estado.
 - Sem o arquivo do JMnedict, o detalhe mostra o que está gravado (nome e leitura) e o rótulo, sem o tipo.
@@ -123,7 +123,7 @@ Verificação: teste de repositório (salvar sem recorte, duplicata, custom, bac
 - **AC-manual-context** (#139): palavra com frase (preservada ao apagar a página, #133, ou ganha ao ser vinculada a um balão) continua mostrando a frase no detalhe e no verso, inclusive depois de exportar e restaurar o backup.
 - **AC-manual-offline** (#139): nenhuma chamada de rede.
 - **AC-delete:** deletar card remove card, SRS e logs; a palavra volta a `saved` e continua no Caderno. Confirmação na UI.
-- **AC-name-save** (#168): salvar um nome grava `words` + estado `saved`, sem card; salvar de novo não duplica.
+- **AC-name-save** (#168): salvar um nome grava `words` + estado `saved`, sem card; salvar de novo não duplica; `ことゆき` salvo continua `ことゆき` no Caderno.
 - **AC-name-backup** (#168): exportar e restaurar mantém o nome salvo, sem card.
 
 > Pendente: copy dos diálogos de Remover card / Remover do Caderno.
