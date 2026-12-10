@@ -31,7 +31,7 @@ Estado: Etapa 1 na `main` (#158). Etapa 2 (ranking) na `main` (#160). Toque em p
 - **Substantivo + する (Etapa 1):** 名詞 `サ変接続` seguido de token com `基本形` = `する` (comparar o `基本形`, não a superfície) absorve esse token e as terminações dele, conforme a regra de composição acima, em um termo só (`勉強している`, `勉強した`, `お願いします`). Lema e POS do termo vêm do substantivo.
 - **Chips:** só termo de conteúdo, pelo token principal — 名詞, 動詞, 形容詞, 形容動詞, 副詞, 接続詞, 連体詞, 感動詞. Fora: 助詞, 助動詞, 記号, 接尾, 非自立 que não tenham sido absorvidos nem mesclados. O chip mostra a superfície do termo; o lookup usa o lema (`基本形`) em verbo e adjetivo, e a superfície em substantivo (em substantivo + する, só a do substantivo). Sem pedaço de palavra: os limites são os dos termos.
 - **Nome próprio (Etapa 1):** sequência de ≥ 2 名詞 (sem 接尾; `非自立` conta, como o `こと` de `ことゆき`) seguida de `って`/`っていう` ou de `さん`/`ちゃん`/`くん`/`君`/`様` vira **um** termo com a superfície inteira (`ことゆき`). `と` e `や` não disparam a mescla, porque também ligam substantivos comuns. A mescla acontece antes do filtro de chips. Sem acerto no JMdict → fluxo de entrada custom.
-- **Nomes desconhecidos (Etapa 1):** só a regra de vizinho acima; sem tabela JMnedict. Reavaliar se a regra falhar em casos reais.
+- **Nomes desconhecidos:** a regra de vizinho acima continua definindo os termos; leitura e tipo vêm do [JMnedict](#nomes-próprios-jmnedict-168).
 - **Interjeições:** 感動詞 entra nos chips. Expressão que o IPADIC trata como um token só (`そうですね`) aparece inteira, sem divisão.
 - **Toque:** qualquer ponto em `[start, end)` abre o termo, inclusive nas terminações (`てる` em `食べてる` abre 食べる) e no nome mesclado. 助詞/助動詞 fora de um termo composto, e o `ん` 名詞 `非自立` que não foi mesclado, andam para o termo de conteúdo à esquerda; sem termo à esquerda, longest match naquele toque. Outro `名詞` `非自立` (`こと` em `行くことがある`) não vira chip: `tapTerms` cria um termo só de toque (sem chip) para essa superfície entrar no ranking. O #137 passa a usar o termo, não o longest-prefix.
 - **Toque em pontuação (#161):** se o caractere tocado não é kana nem kanji (。、！？「」… espaço, dois-pontos etc.), o lookup vai para o kana/kanji mais próximo **à direita**; se não houver, **à esquerda**. `ー` e `ｰ` não são pontuação (entram na faixa de kana/kanji): o toque no ー de ラーメン abre 拉麺. Texto só de pontuação mostra «Nenhuma entrada no dicionário.» (SnackBar no phone, erro no drawer), sem crash.
@@ -39,6 +39,25 @@ Estado: Etapa 1 na `main` (#158). Etapa 2 (ranking) na `main` (#160). Toque em p
 - **Ranking (Etapa 2):** define a ordem das entradas e, portanto, o default. Ordem no código: POS do termo × `sense_pos`, pistas do vizinho, `priority` do JMdict, e só então `uk`, forma exata e leitura do MeCab. (1) POS: classe do token principal contra `sense_pos`; `名詞` com subtipo `形容動詞語幹` também casa com `adj-na`, então `大切な日` abre 大切, não 大切り, e o mesmo vale para 静か. (2) Vizinho: 助詞/助動詞 imediatamente depois prefere o que não é `n-pr`; nome mesclado prefere `n-pr`. (3) `priority` JMdict. Desempates, nesta ordem: (4) `uk` só com superfície só kana (`こと` gramatical → **事**, não 琴, os dois com a mesma prioridade); (5) forma exata, comparada com o termo de consulta (`term.lookup` / forma de dicionário, **não** a superfície flexionada) quando essa forma tem kanji; (6) leitura do MeCab só em termo sem flexão (`surface == lookup`; katakana comparado como hiragana); ignorada em nome mesclado, termo composto e termo flexionado. O `こと` gramatical (名詞 `非自立`) entra nesse ranking pelo termo só de toque, sem chip. `uk` e leitura não passam na frente de POS, vizinho nem de uma `priority` maior, então いい, 帰る, 橋, 玉 e 琴 (`こと`) não perdem para 謂, 蛙, 嘴, 偶 e 琴 (`きん`). As outras entradas continuam listadas na sheet.
 - **Cache (Etapa 1, cobre a [#141](https://github.com/murilinhoPs/MangaJP/issues/141)):** guarda por texto de crop só a análise e o lookup (tokens, termos, offsets, lema, entradas candidatas); invalida quando o texto muda. O estado do Caderno (salvo, aprendendo, conhecido, ignorado) não entra no cache: é reaplicado ao mostrar os chips. Resultado do fallback não é guardado.
 - **Latência:** segmentar balão de 60 caracteres ≤ 5 ms com o segmentador quente. NF3 (p95 < 100 ms) conta o toque inteiro.
+
+## Nomes próprios: JMnedict (#168)
+
+> Aprovado em 2026-12-08; ainda não implementado ([#168](https://github.com/murilinhoPs/MangaJP/issues/168)).
+
+Dá leitura e tipo a nomes próprios, offline, sem passar na frente de palavra comum.
+
+- **Dados:** `assets/dict/jmnedict.sqlite` (read-only, fora do git), gerado pela ferramenta do JMdict e **empacotado junto do app**. O build nativo o gera quando falta e para se a geração falhar, como o JMdict ([#129](https://github.com/murilinhoPs/MangaJP/issues/129)). A cópia para o disco só acontece na primeira consulta de nome, não na abertura do app.
+- **Quando consulta:** (a) o JMdict não tem o termo; ou (b) o contexto indica nome (nome mesclado, ou termo seguido de `さん`/`ちゃん`/`くん`/`君`/`様`).
+- **Ordem:** JMdict `n-pr`, demais entradas do JMdict, e só então JMnedict. Com `さん`/`ちゃん`/`くん`, nomes de pessoa vêm antes de lugares; no resto, a ordem do arquivo.
+- **Ficha:** rótulo «nome próprio», tipo (sobrenome, nome, lugar, estação, pessoa, empresa, outro) e leitura. Várias leituras aparecem em lista; a primeira não é garantia.
+- **Ações no nome:** só **Salvar** ([caderno](caderno.md#nomes-próprios-168)). Sem Aprendendo, Conhecido ou Ignorar, e sem card.
+- **Busca digitada:** em **Adicionar**, o JMnedict entra quando o JMdict não tem o termo.
+- **Sem acerto:** entrada custom, como hoje. Ela também continua disponível quando os nomes achados não servem e o JMdict não tem o termo.
+- **Arquivo ausente ou com erro:** busca segue só com o JMdict, sem crash.
+- **Limite conhecido:** `千鶴屋` não existe no JMnedict (`千鶴` existe). Esta entrega não junta o `屋` nem muda a segmentação.
+- **Tamanho:** SQLite de teste com 743.702 entradas, 68 MB (26 MB com gzip), medido em 2026-12-08. O tamanho do app final não foi medido.
+
+Fora: furigana sobre o texto, tradução de nomes, download opcional em Ajustes, seção «Também é nome» para palavra comum fora dos casos (a) e (b).
 
 ## Critérios de aceite
 
@@ -58,6 +77,13 @@ Estado: Etapa 1 na `main` (#158). Etapa 2 (ranking) na `main` (#160). Toque em p
 - **AC-seg-fallback:** sem o dicionário do MeCab, o lookup antigo responde e os chips continuam, sem crash.
 - **AC-seg-offline:** nenhuma chamada de rede no lookup nem na segmentação.
 - **AC-seg-perf:** p95 do toque < 100 ms com dicionário local; primeira inicialização não bloqueia a tela.
+- **AC-name-fallback** (#168): em `ことゆきっていいます`, tocar em `ことゆき` mostra entradas de nome com tipo e leitura.
+- **AC-name-common** (#168): palavra comum que também é sobrenome, sem contexto de nome, não consulta o JMnedict; com contexto de nome, o JMdict continua primeiro.
+- **AC-name-miss** (#168): `千鶴屋` não quebra; os termos continuam como hoje.
+- **AC-name-actions** (#168): ficha de nome oferece só Salvar.
+- **AC-name-nodata** (#168): sem o arquivo, o lookup é igual ao atual.
+- **AC-name-offline** (#168): nenhuma chamada de rede.
+- **AC-name-perf** (#168): p95 do toque < 100 ms, com o arquivo já copiado.
 
 > Pendente: copy e campos da UI «criar custom» além de `user_note` obrigatório.
 > Pendente: regra exata da preferência de reading quando há kana no OCR, fora do caso coberto pelo ranking da Etapa 2.
