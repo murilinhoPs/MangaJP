@@ -7,7 +7,9 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/kanji.dart';
 import '../../dictionary/data/dictionary_lookup.dart';
 import '../../dictionary/data/jmdict_provider.dart';
+import '../../dictionary/data/jmnedict_provider.dart';
 import '../../dictionary/domain/dict_entry.dart';
+import '../../dictionary/domain/name_word.dart';
 import '../../dictionary/domain/lookup_result.dart';
 import '../../dictionary/presentation/kanji_sheet.dart';
 import '../../dictionary/presentation/lookup_sheet.dart';
@@ -65,13 +67,22 @@ class _NotebookAddPageState extends ConsumerState<NotebookAddPage> {
   }
 
   Future<void> _applyDict(LookupAction action, DictEntry entry) async {
-    final wordId = await ref
-        .read(wordsRepositoryProvider)
-        .saveFromLookup(
-          seq: entry.seq,
-          lemma: entry.lemma,
-          reading: entry.reading,
-        );
+    final words = ref.read(wordsRepositoryProvider);
+    if (entry.isName) {
+      if (action != LookupAction.save) return;
+      final wordId = await words.saveNameFromLookup(
+        jmnedictSeq: entry.seq.abs(),
+        lemma: entry.lemma,
+        reading: entry.reading,
+      );
+      await _afterSave(LookupAction.save, wordId);
+      return;
+    }
+    final wordId = await words.saveFromLookup(
+      seq: entry.seq,
+      lemma: entry.lemma,
+      reading: entry.reading,
+    );
     await _afterSave(action, wordId);
   }
 
@@ -176,7 +187,7 @@ class _NotebookAddPageState extends ConsumerState<NotebookAddPage> {
   }
 }
 
-class _AddBody extends StatelessWidget {
+class _AddBody extends ConsumerWidget {
   const _AddBody({
     required this.query,
     required this.dictionary,
@@ -196,7 +207,7 @@ class _AddBody extends StatelessWidget {
   final Future<void> Function(String surface) onCustom;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final typed = query.trim();
     if (typed.isEmpty) {
       return _Status(
@@ -234,27 +245,8 @@ class _AddBody extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
               ],
-            ] else ...[
-              const Text(
-                NotebookLabels.addMiss,
-                key: NotebookAddKeys.miss,
-                style: AppTypeScale.definicao,
-              ),
-              const SizedBox(height: 12),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: OutlinedButton(
-                  key: NotebookAddKeys.custom,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: context.tokens.text,
-                    minimumSize: const Size(44, 44),
-                    side: BorderSide(color: context.tokens.border),
-                  ),
-                  onPressed: () => onCustom(typed),
-                  child: const Text(NotebookLabels.addCustom),
-                ),
-              ),
-            ],
+            ] else
+              ..._nameFallback(context, ref, typed),
             if (kanji.isNotEmpty) ...[
               const SizedBox(height: 16),
               const _SectionLabel(NotebookLabels.tabKanji),
@@ -267,6 +259,70 @@ class _AddBody extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+
+  List<Widget> _nameFallback(
+    BuildContext context,
+    WidgetRef ref,
+    String typed,
+  ) {
+    final names = ref.watch(jmnedictServiceProvider);
+    return names.when(
+      loading: () => const [
+        Text(
+          NameWords.searching,
+          key: NotebookAddKeys.miss,
+          style: AppTypeScale.definicao,
+        ),
+      ],
+      error: (error, _) => _customMiss(context, typed),
+      data: (service) {
+        final hits = service?.byForm(typed) ?? const <DictEntry>[];
+        if (hits.isEmpty) return _customMiss(context, typed);
+        final result = LookupResult(surface: typed, entries: hits);
+        return [
+          const _SectionLabel(NotebookLabels.tabWords),
+          const SizedBox(height: 8),
+          for (final entry in hits) ...[
+            _WordRow(
+              entry: entry,
+              state: states.ofSeq(entry.seq),
+              onTap: () => onWord(result, entry),
+            ),
+            const SizedBox(height: 8),
+          ],
+          _customButton(context, typed),
+        ];
+      },
+    );
+  }
+
+  List<Widget> _customMiss(BuildContext context, String typed) {
+    return [
+      const Text(
+        NotebookLabels.addMiss,
+        key: NotebookAddKeys.miss,
+        style: AppTypeScale.definicao,
+      ),
+      const SizedBox(height: 12),
+      _customButton(context, typed),
+    ];
+  }
+
+  Widget _customButton(BuildContext context, String typed) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: OutlinedButton(
+        key: NotebookAddKeys.custom,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: context.tokens.text,
+          minimumSize: const Size(44, 44),
+          side: BorderSide(color: context.tokens.border),
+        ),
+        onPressed: () => onCustom(typed),
+        child: const Text(NotebookLabels.addCustom),
+      ),
     );
   }
 }
@@ -327,7 +383,11 @@ class _WordRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final radius = BorderRadius.circular(AppRadius.linha);
-    final gloss = entry.glosses.isEmpty ? null : entry.glosses.first;
+    final gloss = entry.isName
+        ? (entry.nameTypes.isEmpty
+              ? NameWords.label
+              : entry.nameTypes.join(', '))
+        : (entry.glosses.isEmpty ? null : entry.glosses.first);
     return Material(
       color: tokens.surface,
       shape: RoundedRectangleBorder(

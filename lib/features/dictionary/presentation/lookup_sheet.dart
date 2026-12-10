@@ -14,6 +14,7 @@ import '../../words/domain/word_state.dart';
 import 'kanji_tappable_lemma.dart';
 import '../domain/dict_entry.dart';
 import '../domain/lookup_result.dart';
+import '../domain/name_word.dart';
 import '../domain/phrase_term.dart';
 
 /// Keys for the lookup sheet (gloss + state actions; custom note when JMdict misses).
@@ -46,6 +47,14 @@ abstract final class LookupSheetKeys {
 }
 
 enum LookupAction { learn, known, ignore, save }
+
+/// What the open sheet should show while a name query finishes.
+class LookupSnapshot {
+  const LookupSnapshot({this.result, this.namesPending = false});
+
+  final LookupResult? result;
+  final bool namesPending;
+}
 
 /// Half-screen sheet height, minus the on-screen keyboard.
 ///
@@ -156,6 +165,87 @@ Future<void> showCustomLookupSheet(
   );
 }
 
+/// Phone sheet that can start on a JMdict hit, or on «Procurando nomes…»,
+/// and then pick up names without closing. The modal route does not rebuild
+/// with the page, so [live] carries the update.
+Future<void> showResolvingLookupSheet(
+  BuildContext context, {
+  required ValueListenable<LookupSnapshot> live,
+  required String surface,
+  required String sentence,
+  required int highlightStart,
+  required int highlightEnd,
+  required WordState wordState,
+  required Future<void> Function(LookupAction action, DictEntry selected)
+  onAction,
+  required Future<void> Function(LookupAction action, String userNote)
+  onCustomAction,
+  ValueChanged<String>? onKanjiTap,
+  ValueChanged<int>? onSentenceTap,
+  List<PhraseTerm> terms = const [],
+  ValueListenable<List<PhraseTerm>>? termsListenable,
+  ValueChanged<PhraseTerm>? onTermTap,
+}) {
+  return showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    backgroundColor: AppColors.surface,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(AppRadius.sheetReview),
+      ),
+    ),
+    builder: (context) => SizedBox(
+      key: LookupSheetKeys.modal,
+      height: lookupSheetHeightOf(context),
+      child: _LiveTerms(
+        terms: terms,
+        listenable: termsListenable,
+        builder: (context, currentTerms) =>
+            ValueListenableBuilder<LookupSnapshot>(
+              valueListenable: live,
+              builder: (context, snap, _) {
+                final result = snap.result;
+                if (result == null) {
+                  return LookupSheet.custom(
+                    surface: surface,
+                    sentence: sentence,
+                    highlightStart: highlightStart,
+                    highlightEnd: highlightEnd,
+                    wordState: wordState,
+                    namesPending: snap.namesPending,
+                    popOnAction: true,
+                    onAction: onAction,
+                    onCustomAction: onCustomAction,
+                    onKanjiTap: onKanjiTap,
+                    onSentenceTap: onSentenceTap,
+                    terms: currentTerms,
+                    onTermTap: onTermTap,
+                  );
+                }
+                return LookupSheet(
+                  result: result,
+                  sentence: sentence,
+                  highlightStart: result.start,
+                  highlightEnd: result.end,
+                  wordState: wordState,
+                  namesPending: snap.namesPending,
+                  popOnAction: true,
+                  onAction: onAction,
+                  onCustomAction: onCustomAction,
+                  onKanjiTap: onKanjiTap,
+                  onSentenceTap: onSentenceTap,
+                  terms: currentTerms,
+                  onTermTap: onTermTap,
+                );
+              },
+            ),
+      ),
+    ),
+  );
+}
+
 class _LiveTerms extends StatelessWidget {
   const _LiveTerms({
     required this.terms,
@@ -194,9 +284,10 @@ class LookupSheet extends StatefulWidget {
     this.onSentenceTap,
     this.terms = const [],
     this.onTermTap,
+    this.namesPending = false,
+    this.onCustomAction,
   }) : result = result,
-       surface = result.surface,
-       onCustomAction = null;
+       surface = result.surface;
 
   const LookupSheet.custom({
     super.key,
@@ -211,8 +302,9 @@ class LookupSheet extends StatefulWidget {
     this.onSentenceTap,
     this.terms = const [],
     this.onTermTap,
-  }) : result = null,
-       onAction = null;
+    this.namesPending = false,
+    this.onAction,
+  }) : result = null;
 
   final LookupResult? result;
   final String surface;
@@ -229,6 +321,11 @@ class LookupSheet extends StatefulWidget {
   onAction;
   final Future<void> Function(LookupAction action, String userNote)?
   onCustomAction;
+
+  /// True while the name dictionary is still being copied or queried.
+  /// A JMdict hit stays on screen. A miss shows «Procurando nomes…»
+  /// instead of the custom note until the query finishes.
+  final bool namesPending;
 
   @override
   State<LookupSheet> createState() => _LookupSheetState();
@@ -267,7 +364,13 @@ class _LookupSheetState extends State<LookupSheet> {
         'custom',
       );
     }
-    return (result.surface, result.start, result.end, result.selectedSeq);
+    return (
+      result.surface,
+      result.start,
+      result.end,
+      result.selectedSeq,
+      [for (final entry in result.entries) entry.seq].join(','),
+    );
   }
 
   @override
@@ -280,7 +383,11 @@ class _LookupSheetState extends State<LookupSheet> {
 
   void _onNoteChanged() => setState(() {});
 
-  bool get _isCustom => widget.result == null;
+  bool get _isSearchingMiss => widget.result == null && widget.namesPending;
+
+  bool get _isNameOnly => widget.result != null && _selected.isName;
+
+  bool get _isCustom => widget.result == null && !widget.namesPending;
 
   DictEntry get _selected {
     final entries = widget.result!.entries;
@@ -293,7 +400,7 @@ class _LookupSheetState extends State<LookupSheet> {
   }
 
   bool get _canAct {
-    if (_saving) {
+    if (_saving || _isSearchingMiss) {
       return false;
     }
     if (_isCustom) {
@@ -306,6 +413,9 @@ class _LookupSheetState extends State<LookupSheet> {
 
   Future<void> _run(LookupAction action) async {
     if (!_canAct) {
+      return;
+    }
+    if (_isNameOnly && action != LookupAction.save) {
       return;
     }
     setState(() => _saving = true);
@@ -355,6 +465,9 @@ class _LookupSheetState extends State<LookupSheet> {
         actions: {
           _LookupIntent: _LookupPassthroughAction(
             onInvoke: (intent) {
+              if (_isNameOnly && intent.action != LookupAction.save) {
+                return null;
+              }
               _run(intent.action);
               return null;
             },
@@ -427,7 +540,10 @@ class _LookupSheetState extends State<LookupSheet> {
                                     [
                                       if (entry.reading != entry.lemma)
                                         entry.reading,
-                                      if (entry.glosses.isNotEmpty)
+                                      if (entry.isName &&
+                                          entry.nameTypes.isNotEmpty)
+                                        entry.nameTypes.join(', ')
+                                      else if (entry.glosses.isNotEmpty)
                                         entry.glosses.first,
                                     ].join(' · '),
                                   ),
@@ -451,6 +567,21 @@ class _LookupSheetState extends State<LookupSheet> {
                           key: LookupSheetKeys.gloss,
                           style: AppTypeScale.definicao,
                         ),
+                        if (widget.namesPending) ...[
+                          const SizedBox(height: 12),
+                          const Text(
+                            NameWords.searching,
+                            key: LookupSheetKeys.loading,
+                            style: AppTypeScale.definicao,
+                          ),
+                        ],
+                      ] else if (widget.namesPending) ...[
+                        const SizedBox(height: 12),
+                        const Text(
+                          NameWords.searching,
+                          key: LookupSheetKeys.loading,
+                          style: AppTypeScale.definicao,
+                        ),
                       ] else ...[
                         const SizedBox(height: 12),
                         const Text(
@@ -472,12 +603,15 @@ class _LookupSheetState extends State<LookupSheet> {
                           ),
                         ),
                       ],
-                      const SizedBox(height: 16),
-                      _ActionRow(
-                        canAct: _canAct,
-                        active: _activeState,
-                        onPressed: _run,
-                      ),
+                      if (!_isSearchingMiss) ...[
+                        const SizedBox(height: 16),
+                        _ActionRow(
+                          canAct: _canAct,
+                          active: _activeState,
+                          onlySave: _isNameOnly,
+                          onPressed: _run,
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -717,11 +851,13 @@ class _ActionRow extends StatelessWidget {
     required this.canAct,
     required this.active,
     required this.onPressed,
+    this.onlySave = false,
   });
 
   final bool canAct;
   final WordState active;
   final ValueChanged<LookupAction> onPressed;
+  final bool onlySave;
 
   @override
   Widget build(BuildContext context) {
@@ -749,6 +885,16 @@ class _ActionRow extends StatelessWidget {
   }
 
   List<_ActionSpec> _actionSpecs(MangaJpTokens tokens, {required bool wide}) {
+    final save = _ActionSpec(
+      action: LookupAction.save,
+      key: LookupSheetKeys.save,
+      label: PageLabels.salvar,
+      shortcut: wide ? 'S' : null,
+      state: WordState.saved,
+      foreground: tokens.text,
+      fill: tokens.text.withValues(alpha: 0.14),
+    );
+    if (onlySave) return [save];
     return [
       _ActionSpec(
         action: LookupAction.learn,
@@ -777,15 +923,7 @@ class _ActionRow extends StatelessWidget {
         foreground: tokens.text3,
         fill: tokens.text3.withValues(alpha: 0.14),
       ),
-      _ActionSpec(
-        action: LookupAction.save,
-        key: LookupSheetKeys.save,
-        label: PageLabels.salvar,
-        shortcut: wide ? 'S' : null,
-        state: WordState.saved,
-        foreground: tokens.text,
-        fill: tokens.text.withValues(alpha: 0.14),
-      ),
+      save,
     ];
   }
 }

@@ -57,8 +57,14 @@ val ensureJmdict = tasks.register<Exec>("ensureJmdict") {
     commandLine("/bin/bash", repoRoot.resolve("tools/ensure_jmdict.sh").absolutePath)
 }
 
+val ensureJmnedict = tasks.register<Exec>("ensureJmnedict") {
+    group = "build"
+    description = "Bake assets/dict/jmnedict.sqlite when the name dictionary is missing."
+    commandLine("/bin/bash", repoRoot.resolve("tools/ensure_jmnedict.sh").absolutePath)
+}
+
 tasks.configureEach {
     if (name.startsWith("compileFlutterBuild")) {
-        dependsOn(ensureJmdict)
+        dependsOn(ensureJmdict, ensureJmnedict)
     }
 }

@@ -3,6 +3,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/utils/graphemes.dart';
 import '../../../core/utils/kanji.dart';
 import '../../dictionary/data/jmdict_provider.dart';
+import '../../dictionary/data/jmnedict_provider.dart';
+import '../../dictionary/domain/name_word.dart';
 import '../../words/domain/word_state.dart';
 import '../data/notebook_repository.dart';
 import '../domain/notebook_entry.dart';
@@ -13,12 +15,20 @@ part 'notebook_controller.g.dart';
 
 /// Drift word + first crop, with JMdict gloss loaded by seq (not stored).
 class NotebookWordView {
-  const NotebookWordView({required this.detail, required this.glossText});
+  const NotebookWordView({
+    required this.detail,
+    required this.glossText,
+    this.nameTypes = const [],
+  });
 
   final NotebookWordDetail detail;
 
   /// Copied from JMdict `entries.data_json` for [NotebookWordDetail.seq].
+  /// Empty for a saved name (`name:<seq>`).
   final String glossText;
+
+  /// Portuguese JMnedict types. Empty when the name file is missing.
+  final List<String> nameTypes;
 }
 
 /// Search text + optional state filter for `/notebook`.
@@ -159,6 +169,16 @@ Future<NotebookWordView?> notebookWord(Ref ref, String wordId) async {
   final detail = await ref.watch(notebookRepositoryProvider).byId(wordId);
   if (detail == null) {
     return null;
+  }
+  if (NameWords.isId(detail.wordId)) {
+    var types = const <String>[];
+    try {
+      final names = await ref.watch(jmnedictServiceProvider.future);
+      if (names != null) types = names.typesForSeq(detail.seq.abs());
+    } catch (_) {
+      types = const [];
+    }
+    return NotebookWordView(detail: detail, glossText: '', nameTypes: types);
   }
   final jmdict = await ref.watch(jmdictServiceProvider.future);
   final entry = jmdict.entryBySeq(detail.seq);

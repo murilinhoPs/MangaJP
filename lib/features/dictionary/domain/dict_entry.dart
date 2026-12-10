@@ -10,6 +10,8 @@ class DictEntry {
     this.readings = const [],
     this.sensePos = const [],
     this.usuallyKana = false,
+    this.isName = false,
+    this.nameTypes = const [],
   });
 
   final int seq;
@@ -38,5 +40,26 @@ class DictEntry {
   /// True when a sense misc tag is `uk` (usually written in kana).
   final bool usuallyKana;
 
-  String get glossText => glosses.join('; ');
+  /// JMnedict row. [seq] is the negative dictionary id (`name:<abs>`).
+  final bool isName;
+
+  /// Portuguese type labels (sobrenome, nome, lugar, …).
+  final List<String> nameTypes;
+
+  bool get nameIsPerson {
+    for (final label in nameTypes) {
+      if (label == 'sobrenome' || label == 'nome' || label == 'pessoa') {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  String get glossText {
+    if (!isName) return glosses.join('; ');
+    final lines = <String>['nome próprio'];
+    if (nameTypes.isNotEmpty) lines.add(nameTypes.join(', '));
+    if (readings.length > 1) lines.add(readings.join('、'));
+    return lines.join('\n');
+  }
 }

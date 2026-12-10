@@ -28,6 +28,45 @@ void main() {
     expect(json, contains('"words": []'));
   });
 
+  test('a saved name round-trips with a negative seq and no card', () async {
+    final env = await _open();
+    addTearDown(env.db.close);
+    await env.db.wordsDao.insertWord(
+      UserWordsCompanion.insert(
+        id: 'name:100',
+        seq: -100,
+        lemma: 'ことゆき',
+        reading: 'ことゆき',
+        createdAt: DateTime.utc(2026, 1, 2),
+      ),
+    );
+    await env.db
+        .into(env.db.userWordStates)
+        .insert(
+          UserWordStatesCompanion.insert(
+            wordId: 'name:100',
+            state: WordState.saved.name,
+            updatedAt: DateTime.utc(2026, 1, 2),
+          ),
+        );
+
+    final encoded = encodeBackupJson(await env.backup.export());
+    expect(encoded, contains('"seq": -100'));
+    expect(encoded, contains('"id": "name:100"'));
+    expect(encoded, contains('"cards": []'));
+
+    final other = await _open();
+    addTearDown(other.db.close);
+    await other.backup.restore(
+      decodeBackupJson(encoded, currentSchemaVersion: 11),
+    );
+    final words = await other.db.select(other.db.userWords).get();
+    expect(words.single.id, 'name:100');
+    expect(words.single.seq, -100);
+    expect(words.single.lemma, 'ことゆき');
+    expect(await other.db.select(other.db.userCards).get(), isEmpty);
+  });
+
   test('round-trip restores the same words, cards/SRS and kanji', () async {
     final env = await _open();
     addTearDown(env.db.close);

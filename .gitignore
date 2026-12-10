@@ -57,6 +57,8 @@ app.*.map.json
 __pycache__/
 # JMdict / KANJIDIC2 downloads
 tools/build_jmdict_sqlite/.cache/
+# JMnedict download
+tools/build_jmnedict_sqlite/.cache/
 # KanjiVG release zip (kanjivg.sqlite is covered by *.sqlite)
 tools/build_kanjivg_sqlite/.cache/
 # CER bake-off: local venv, HF cache, unzipped M0.2 GT (copyrighted crops)

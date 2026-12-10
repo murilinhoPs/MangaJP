@@ -6,6 +6,7 @@ import '../../../core/shell/shell_dialog.dart';
 import '../../../core/shell/shell_layout.dart';
 import '../../../core/shell/shell_nav.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../dictionary/domain/name_word.dart';
 import '../../dictionary/presentation/kanji_sheet.dart';
 import '../../dictionary/presentation/kanji_tappable_lemma.dart';
 import '../../flashcards/data/flashcards_repository.dart';
@@ -208,7 +209,17 @@ class _NotebookWordBody extends ConsumerWidget {
                   color: tokens.wordState(detail.state.name),
                 ),
               ),
-              if (view.glossText.isNotEmpty) ...[
+              if (NameWords.isId(detail.wordId)) ...[
+                const SizedBox(height: 16),
+                Text(
+                  [
+                    NameWords.label,
+                    if (view.nameTypes.isNotEmpty) view.nameTypes.join(', '),
+                  ].join('\n'),
+                  key: NotebookWordKeys.gloss,
+                  style: AppTypeScale.definicao,
+                ),
+              ] else if (view.glossText.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 Text(
                   view.glossText,
@@ -286,7 +297,8 @@ class _NotebookWordBody extends ConsumerWidget {
                 },
               ),
               const SizedBox(height: 16),
-              if (detail.state != WordState.learning) ...[
+              if (!NameWords.isId(detail.wordId) &&
+                  detail.state != WordState.learning) ...[
                 FilledButton(
                   key: NotebookWordKeys.learn,
                   style: FilledButton.styleFrom(
@@ -301,31 +313,33 @@ class _NotebookWordBody extends ConsumerWidget {
                 ),
                 const SizedBox(height: 8),
               ],
-              OutlinedButton(
-                key: NotebookWordKeys.known,
-                style: OutlinedButton.styleFrom(
-                  minimumSize: detalheSize,
-                  foregroundColor: tokens.mint,
-                  backgroundColor: tokens.surfaceRaised,
-                  side: BorderSide(color: tokens.border),
+              if (!NameWords.isId(detail.wordId)) ...[
+                OutlinedButton(
+                  key: NotebookWordKeys.known,
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: detalheSize,
+                    foregroundColor: tokens.mint,
+                    backgroundColor: tokens.surfaceRaised,
+                    side: BorderSide(color: tokens.border),
+                  ),
+                  onPressed: () =>
+                      _runStudy(ref, (repo) => repo.markKnown(wordId)),
+                  child: const Text(NotebookLabels.conhecido),
                 ),
-                onPressed: () =>
-                    _runStudy(ref, (repo) => repo.markKnown(wordId)),
-                child: const Text(NotebookLabels.conhecido),
-              ),
-              const SizedBox(height: 8),
-              OutlinedButton(
-                key: NotebookWordKeys.ignore,
-                style: OutlinedButton.styleFrom(
-                  minimumSize: detalheSize,
-                  foregroundColor: tokens.text3,
-                  backgroundColor: tokens.surfaceRaised,
-                  side: BorderSide(color: tokens.border),
+                const SizedBox(height: 8),
+                OutlinedButton(
+                  key: NotebookWordKeys.ignore,
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: detalheSize,
+                    foregroundColor: tokens.text3,
+                    backgroundColor: tokens.surfaceRaised,
+                    side: BorderSide(color: tokens.border),
+                  ),
+                  onPressed: () =>
+                      _runStudy(ref, (repo) => repo.markIgnored(wordId)),
+                  child: const Text(NotebookLabels.ignorar),
                 ),
-                onPressed: () =>
-                    _runStudy(ref, (repo) => repo.markIgnored(wordId)),
-                child: const Text(NotebookLabels.ignorar),
-              ),
+              ],
               const SizedBox(height: 16),
               LayoutBuilder(
                 builder: (context, constraints) {
@@ -338,18 +352,19 @@ class _NotebookWordBody extends ConsumerWidget {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      ConstrainedBox(
-                        constraints: BoxConstraints(maxWidth: maxButtonWidth),
-                        child: TextButton(
-                          key: NotebookWordKeys.deleteCard,
-                          style: _dangerTextButtonStyle(tokens),
-                          onPressed: () => _confirmDeleteCard(context, ref),
-                          child: const Text(
-                            NotebookLabels.removerCard,
-                            textAlign: TextAlign.center,
+                      if (!NameWords.isId(detail.wordId))
+                        ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: maxButtonWidth),
+                          child: TextButton(
+                            key: NotebookWordKeys.deleteCard,
+                            style: _dangerTextButtonStyle(tokens),
+                            onPressed: () => _confirmDeleteCard(context, ref),
+                            child: const Text(
+                              NotebookLabels.removerCard,
+                              textAlign: TextAlign.center,
+                            ),
                           ),
                         ),
-                      ),
                       ConstrainedBox(
                         constraints: BoxConstraints(maxWidth: maxButtonWidth),
                         child: TextButton(
