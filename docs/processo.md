@@ -179,6 +179,8 @@ Exceções combinadas:
 | Monitor | radar | PRs, CI, atualizar branch, squash | PM, review |
 | Design | motif | Telas, paleta, tipografia | Código |
 
+Manual de cada bot (o que lê, escreve e quando espera o usuário), passagem de bastão e ciclo: [`AGENTS.md`](../AGENTS.md).
+
 Sem bots, os papéis continuam valendo: uma pessoa (ou uma IA) só troca de chapéu.
 
 ## 6. Checklist pra começar um projeto novo

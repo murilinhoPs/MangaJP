@@ -1,6 +1,6 @@
 # Versão com bots
 
-Proposta de como o MangaJP adota o processo do docs-lite-template com os comandos executados pelos bots (papéis de [`processo.md` §5](processo.md#5-papéis-time-de-bots)). Registro da análise original; vira o manual dos bots na fase 2.
+Proposta de como o MangaJP adota o processo do docs-lite-template com os comandos executados pelos bots (papéis de [`processo.md` §5](processo.md#5-papéis-time-de-bots)). Registro da análise original; o manual dos bots, já em forma de instrução, é o [`AGENTS.md`](../AGENTS.md).
 
 Dá para fazer sem reescrever o processo. Os comandos do template viram o manual de cada bot, e o MangaJP já tem os papéis definidos (processo.md §5). O que falta é a parte mecânica do template: CLAUDE.md/AGENTS.md, .claude/, scripts/, docs/preparo.md e a mini-entrevista.
 
