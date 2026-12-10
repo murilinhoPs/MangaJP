@@ -1,0 +1,8 @@
+head: 62d8dd40496e14f8389ed9bdc2ef63f8af8df246
+source: macOS real app; 390x844 from resized macOS window; 1280x800 replaces Linux by assignment approval
+client crop: title bar only (32 px); no app content removed
+
+kanji-desktop.png 1280x800 sha256:590de28c0ce8dfe73b1cc9f53c2c527d29142838535f1290c9da34c449cf9dd4
+kanji-desktop.jpg 1100x688 sha256:49256caf8e155f643f9be7c5467f3df7a32895a54ecf0830db82af4ad0432dd2
+kanji-phone.png 390x844 sha256:907ebbe55568cd9160f9fd58f3fc0092fb427819bef82a3bbf7fa70db76c6179
+kanji-phone.jpg 390x844 sha256:7a2dac0c45101706da2d5a02890846f9d67638d873462e82b73075ead6921185
