@@ -7,6 +7,7 @@ import 'package:manga_jp/core/utils/ids.dart';
 import 'package:manga_jp/features/flashcards/data/flashcards_repository.dart';
 import 'package:manga_jp/features/flashcards/domain/flashcard.dart';
 import 'package:manga_jp/features/pages/data/pages_repository.dart';
+import 'package:manga_jp/features/dictionary/domain/name_word.dart';
 import 'package:manga_jp/features/words/data/words_repository.dart';
 import 'package:manga_jp/features/words/domain/word_state.dart';
 
@@ -38,10 +39,9 @@ void main() {
     );
     expect(await _cardRowCount(db), 0);
     final wordCols = await db.customSelect("PRAGMA table_info('words')").get();
-    expect(
-      {for (final row in wordCols) row.read<String>('name')},
-      containsAll(<String>['user_note', 'context_sentence', 'lemma_key']),
-    );
+    expect({
+      for (final row in wordCols) row.read<String>('name'),
+    }, containsAll(<String>['user_note', 'context_sentence', 'lemma_key']));
   });
 
   test(
@@ -77,36 +77,71 @@ void main() {
     },
   );
 
-  test('custom save writes custom:<uuid>, surface lemma, required note', () async {
-    final env = await _openRepo();
-    addTearDown(env.db.close);
+  test(
+    'a name save is name:<seq>, negative seq, kana lemma, and no card',
+    () async {
+      final env = await _openRepo();
+      addTearDown(env.db.close);
 
-    await env.words.saveCustomFromLookup(
-      cropId: env.cropId,
-      surface: 'ぴよ',
-      userNote: '  nome do personagem  ',
-    );
+      final id = await env.words.saveNameFromLookup(
+        cropId: env.cropId,
+        jmnedictSeq: 100,
+        lemma: 'ことゆき',
+        reading: 'ことゆき',
+      );
+      expect(id, 'name:100');
 
-    final words = await env.db.select(env.db.userWords).get();
-    expect(words, hasLength(1));
-    expect(words.single.id, startsWith(customWordIdPrefix));
-    expect(words.single.lemma, 'ぴよ');
-    expect(words.single.reading, 'ぴよ');
-    expect(words.single.userNote, 'nome do personagem');
-    expect(words.single.lemmaKey, 'ぴよ');
-    expect(words.single.seq, lessThan(0));
+      final again = await env.words.saveNameFromLookup(
+        jmnedictSeq: 100,
+        lemma: '琴雪',
+        reading: 'ことゆき',
+      );
+      expect(again, id);
 
-    final states = await env.db.select(env.db.userWordStates).get();
-    expect(states, hasLength(1));
-    expect(states.single.wordId, words.single.id);
-    expect(states.single.state, WordState.saved.name);
+      final words = await env.db.select(env.db.userWords).get();
+      expect(words, hasLength(1));
+      expect(words.single.seq, NameWords.storedSeq(100));
+      expect(words.single.lemma, 'ことゆき');
+      expect(await _cardRowCount(env.db), 0);
 
-    final links = await env.db.select(env.db.cropWords).get();
-    expect(links, hasLength(1));
-    expect(links.single.cropId, env.cropId);
-    expect(links.single.wordId, words.single.id);
-    expect(await _cardRowCount(env.db), 0);
-  });
+      final states = await env.db.select(env.db.userWordStates).get();
+      expect(states.single.state, WordState.saved.name);
+    },
+  );
+
+  test(
+    'custom save writes custom:<uuid>, surface lemma, required note',
+    () async {
+      final env = await _openRepo();
+      addTearDown(env.db.close);
+
+      await env.words.saveCustomFromLookup(
+        cropId: env.cropId,
+        surface: 'ぴよ',
+        userNote: '  nome do personagem  ',
+      );
+
+      final words = await env.db.select(env.db.userWords).get();
+      expect(words, hasLength(1));
+      expect(words.single.id, startsWith(customWordIdPrefix));
+      expect(words.single.lemma, 'ぴよ');
+      expect(words.single.reading, 'ぴよ');
+      expect(words.single.userNote, 'nome do personagem');
+      expect(words.single.lemmaKey, 'ぴよ');
+      expect(words.single.seq, lessThan(0));
+
+      final states = await env.db.select(env.db.userWordStates).get();
+      expect(states, hasLength(1));
+      expect(states.single.wordId, words.single.id);
+      expect(states.single.state, WordState.saved.name);
+
+      final links = await env.db.select(env.db.cropWords).get();
+      expect(links, hasLength(1));
+      expect(links.single.cropId, env.cropId);
+      expect(links.single.wordId, words.single.id);
+      expect(await _cardRowCount(env.db), 0);
+    },
+  );
 
   test(
     'custom IVS and plain 葛 share one row; lemma keeps the first-saved form',
@@ -228,34 +263,37 @@ void main() {
     expect(words.single.lemma, withIvs);
   });
 
-  test('second custom save merges a distinct note and keeps the lemma', () async {
-    final env = await _openRepo();
-    addTearDown(env.db.close);
+  test(
+    'second custom save merges a distinct note and keeps the lemma',
+    () async {
+      final env = await _openRepo();
+      addTearDown(env.db.close);
 
-    final first = await env.words.saveCustomFromLookup(
-      cropId: env.cropId,
-      surface: 'ぴよ',
-      userNote: 'nome',
-    );
-    final same = await env.words.saveCustomFromLookup(
-      cropId: env.cropId,
-      surface: 'ぴよ',
-      userNote: 'nome',
-    );
-    final second = await env.words.saveCustomFromLookup(
-      cropId: env.cropId,
-      surface: 'ぴよ',
-      userNote: 'outra nota',
-    );
+      final first = await env.words.saveCustomFromLookup(
+        cropId: env.cropId,
+        surface: 'ぴよ',
+        userNote: 'nome',
+      );
+      final same = await env.words.saveCustomFromLookup(
+        cropId: env.cropId,
+        surface: 'ぴよ',
+        userNote: 'nome',
+      );
+      final second = await env.words.saveCustomFromLookup(
+        cropId: env.cropId,
+        surface: 'ぴよ',
+        userNote: 'outra nota',
+      );
 
-    expect(same, first);
-    expect(second, first);
-    final words = await env.db.select(env.db.userWords).get();
-    expect(words, hasLength(1));
-    expect(words.single.userNote, 'nome\noutra nota');
-    expect(words.single.lemma, 'ぴよ');
-    expect(words.single.lemmaKey, 'ぴよ');
-  });
+      expect(same, first);
+      expect(second, first);
+      final words = await env.db.select(env.db.userWords).get();
+      expect(words, hasLength(1));
+      expect(words.single.userNote, 'nome\noutra nota');
+      expect(words.single.lemma, 'ぴよ');
+      expect(words.single.lemmaKey, 'ぴよ');
+    },
+  );
 
   test('customWordByLemmaKey finds the row by selector-free form', () async {
     final env = await _openRepo();
@@ -270,10 +308,7 @@ void main() {
 
     expect(await env.db.wordsDao.customWordByLemmaKey('葛'), isNotNull);
     expect((await env.db.wordsDao.customWordByLemmaKey('葛'))!.id, id);
-    expect(
-      (await env.db.wordsDao.customWordByLemmaKey('葛'))!.lemma,
-      withIvs,
-    );
+    expect((await env.db.wordsDao.customWordByLemmaKey('葛'))!.lemma, withIvs);
     expect(await env.db.wordsDao.customWordByLemmaKey('辻'), isNull);
     expect(await env.db.wordsDao.customWordByLemmaKey(withIvs), isNull);
   });

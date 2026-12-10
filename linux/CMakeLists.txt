@@ -59,6 +59,14 @@ add_custom_target(ensure_jmdict
 )
 add_dependencies(flutter_assemble ensure_jmdict)
 
+# Same rule for the proper-name dictionary. A failed bake fails the build.
+add_custom_target(ensure_jmnedict
+  COMMAND /bin/bash "${CMAKE_CURRENT_SOURCE_DIR}/../tools/ensure_jmnedict.sh"
+  COMMENT "Bake full JMnedict when the bundled sqlite is missing"
+  VERBATIM
+)
+add_dependencies(flutter_assemble ensure_jmnedict)
+
 # System-level dependencies.
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(GTK REQUIRED IMPORTED_TARGET gtk+-3.0)

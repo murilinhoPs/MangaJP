@@ -1,3 +1,5 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,11 +17,13 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/graphemes.dart';
 import '../../capture/presentation/crop_overlay.dart';
 import '../../dictionary/data/jmdict_provider.dart';
+import '../../dictionary/data/jmnedict_provider.dart';
 import '../../dictionary/data/dictionary_lookup.dart';
 import '../../dictionary/data/mecab_provider.dart';
 import '../../dictionary/data/mecab_segmenter.dart';
 import '../../dictionary/data/segmented_lookup.dart';
 import '../../dictionary/domain/morphological_terms.dart';
+import '../../dictionary/domain/name_query.dart';
 import '../../dictionary/domain/dict_entry.dart';
 import '../../dictionary/domain/lookup_result.dart';
 import '../../dictionary/domain/phrase_term.dart';
@@ -84,6 +88,7 @@ class _LookupSession {
     this.sentence,
     this.result,
     this.terms = const [],
+    this.namesPending = false,
   });
 
   final PageCrop crop;
@@ -94,6 +99,29 @@ class _LookupSession {
   final String? sentence;
   final LookupResult? result;
   final List<PhraseTerm> terms;
+
+  /// Name dictionary still opening or still being queried.
+  final bool namesPending;
+
+  _LookupSession copyWith({
+    LookupResult? result,
+    bool clearResult = false,
+    bool? namesPending,
+    WordState? wordState,
+    List<PhraseTerm>? terms,
+  }) {
+    return _LookupSession(
+      crop: crop,
+      surface: surface,
+      start: start,
+      end: end,
+      wordState: wordState ?? this.wordState,
+      sentence: sentence,
+      result: clearResult ? null : (result ?? this.result),
+      terms: terms ?? this.terms,
+      namesPending: namesPending ?? this.namesPending,
+    );
+  }
 
   String get lookupSentence => sentence ?? crop.ocrText;
 
@@ -148,6 +176,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
   int _imageLoadGen = 0;
   int _lookupGeneration = 0;
   final _liveTerms = ValueNotifier<List<PhraseTerm>>(const []);
+  ValueNotifier<LookupSnapshot>? _lookupSnap;
   late final MecabSegmenter _segmenter;
 
   @override
@@ -162,6 +191,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
   void dispose() {
     _segmenter.removeListener(_segmenterChanged);
     _liveTerms.dispose();
+    _lookupSnap?.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -188,16 +218,7 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
       final terms = analysis.withStates(states);
       _liveTerms.value = terms;
       setState(() {
-        _session = _LookupSession(
-          crop: session.crop,
-          surface: session.surface,
-          start: session.start,
-          end: session.end,
-          wordState: session.wordState,
-          sentence: session.sentence,
-          result: session.result,
-          terms: terms,
-        );
+        _session = session.copyWith(terms: terms);
       });
     } catch (_) {
       // Continue with the fallback terms if initialization or parsing fails.
@@ -721,69 +742,21 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
       final result = selectedTerm == null
           ? lookup.findAt(text, tapIndex: index)
           : selected?.result;
-      if (result != null) {
-        final session = _LookupSession(
-          crop: crop,
-          surface: result.surface,
-          start: result.start,
-          end: result.end,
-          wordState: states.ofSeq(result.selected.seq),
-          sentence: text,
-          result: result,
-          terms: terms,
-        );
-        setState(() {
-          _lookupLoading = false;
-          _session = session;
-          _touch = _TouchRange(
-            cropId: crop.id,
-            start: result.start,
-            end: result.end,
-          );
-        });
-        if (analysis == null && segmenter.status == SegmenterStatus.ready) {
-          _refreshTerms();
-        }
-        if (!ShellLayout.isWide(context) && !_isOverlayPage) {
-          await showLookupSheet(
-            context,
-            result: result,
-            sentence: text,
-            wordState: session.wordState,
-            terms: terms,
-            termsListenable: _liveTerms,
-            onKanjiTap: (literal) => showKanjiSheet(
-              context,
-              literal: literal,
-              originPageId: widget.pageId,
-            ),
-            onSentenceTap: (index) {
-              Navigator.of(context).pop();
-              _lookup(crop, index, fromBox: fromBox);
-            },
-            onTermTap: (term) {
-              Navigator.of(context).pop();
-              _lookup(crop, term.start, fromBox: fromBox);
-            },
-            onAction: (action, entry) => _applyLookup(session, action, entry),
-          );
-          if (mounted && generation == _lookupGeneration) {
-            setState(() {
-              _session = null;
-              _touch = null;
-            });
-          }
-        }
-        return;
-      }
-      final miss = selectedTerm == null
+      final tokens = analysis?.tokens ?? const <MorphToken>[];
+      final nameContext =
+          selectedTerm != null && indicatesName(selectedTerm, tokens);
+      final personFirst =
+          selectedTerm != null && personHonorificAfter(selectedTerm, tokens);
+      final miss = result != null
+          ? null
+          : selectedTerm == null
           ? lookup.missAt(text, tapIndex: index)
           : (
               surface: selectedTerm.surface,
               start: selectedTerm.start,
               end: selectedTerm.end,
             );
-      if (miss == null) {
+      if (result == null && miss == null) {
         setState(() {
           _lookupLoading = false;
           _session = null;
@@ -795,30 +768,56 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
         }
         return;
       }
+      final surface = result?.surface ?? miss!.surface;
+      final start = result?.start ?? miss!.start;
+      final end = result?.end ?? miss!.end;
+      final queryNames = nameContext || result == null;
       final session = _LookupSession(
         crop: crop,
-        surface: miss.surface,
-        start: miss.start,
-        end: miss.end,
-        wordState: states.ofLemma(miss.surface),
+        surface: surface,
+        start: start,
+        end: end,
+        wordState: result == null
+            ? states.ofLemma(surface)
+            : states.ofSeq(result.selected.seq),
         sentence: text,
+        result: result,
         terms: terms,
+        namesPending: queryNames,
       );
+      final snap = ValueNotifier(
+        LookupSnapshot(result: result, namesPending: queryNames),
+      );
+      _lookupSnap?.dispose();
+      _lookupSnap = snap;
       setState(() {
         _lookupLoading = false;
         _session = session;
-        _touch = _TouchRange(cropId: crop.id, start: miss.start, end: miss.end);
+        _touch = _TouchRange(cropId: crop.id, start: start, end: end);
       });
+      if (queryNames) {
+        unawaited(
+          _fillNames(
+            generation: generation,
+            surface: surface,
+            start: start,
+            jmdict: result,
+            nameContext: nameContext,
+            personFirst: personFirst,
+          ),
+        );
+      }
       if (analysis == null && segmenter.status == SegmenterStatus.ready) {
         _refreshTerms();
       }
       if (!ShellLayout.isWide(context) && !_isOverlayPage) {
-        await showCustomLookupSheet(
+        await showResolvingLookupSheet(
           context,
-          surface: miss.surface,
+          live: snap,
+          surface: surface,
           sentence: text,
-          highlightStart: miss.start,
-          highlightEnd: miss.end,
+          highlightStart: start,
+          highlightEnd: end,
           wordState: session.wordState,
           terms: terms,
           termsListenable: _liveTerms,
@@ -835,7 +834,9 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
             Navigator.of(context).pop();
             _lookup(crop, term.start, fromBox: fromBox);
           },
-          onAction: (action, note) => _applyCustomLookup(session, action, note),
+          onAction: (action, entry) => _applyLookup(session, action, entry),
+          onCustomAction: (action, note) =>
+              _applyCustomLookup(session, action, note),
         );
         if (mounted && generation == _lookupGeneration) {
           setState(() {
@@ -861,23 +862,68 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
     }
   }
 
+  Future<void> _fillNames({
+    required int generation,
+    required String surface,
+    required int start,
+    required LookupResult? jmdict,
+    required bool nameContext,
+    required bool personFirst,
+  }) async {
+    LookupResult? merged = jmdict;
+    try {
+      final names = await ref.read(jmnedictServiceProvider.future);
+      if (!mounted || generation != _lookupGeneration) return;
+      var hits = names?.byForm(surface) ?? const <DictEntry>[];
+      if (personFirst) hits = placePersonNamesFirst(hits);
+      merged = withNames(
+        jmdict: jmdict,
+        names: hits,
+        nameContext: nameContext,
+        surface: surface,
+        start: start,
+      );
+    } catch (_) {
+      merged = jmdict;
+    }
+    if (!mounted || generation != _lookupGeneration) return;
+    final session = _session;
+    _lookupSnap?.value = LookupSnapshot(result: merged, namesPending: false);
+    if (session == null) return;
+    setState(() {
+      _session = session.copyWith(
+        result: merged,
+        clearResult: merged == null,
+        namesPending: false,
+      );
+    });
+  }
+
   Future<void> _applyLookup(
     _LookupSession session,
     LookupAction action,
     DictEntry entry,
   ) {
+    if (entry.isName && action != LookupAction.save) return Future.value();
     return _commit(
       session: session,
       action: action,
       save: () {
-        return ref
-            .read(wordsRepositoryProvider)
-            .saveFromLookup(
-              cropId: session.crop.id,
-              seq: entry.seq,
-              lemma: entry.lemma,
-              reading: entry.reading,
-            );
+        final words = ref.read(wordsRepositoryProvider);
+        if (entry.isName) {
+          return words.saveNameFromLookup(
+            cropId: session.crop.id,
+            jmnedictSeq: entry.seq.abs(),
+            lemma: entry.lemma,
+            reading: entry.reading,
+          );
+        }
+        return words.saveFromLookup(
+          cropId: session.crop.id,
+          seq: entry.seq,
+          lemma: entry.lemma,
+          reading: entry.reading,
+        );
       },
     );
   }
@@ -938,14 +984,8 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
       return;
     }
     setState(() {
-      _session = _LookupSession(
-        crop: session.crop,
-        surface: session.surface,
-        start: session.start,
-        end: session.end,
+      _session = session.copyWith(
         wordState: shown,
-        sentence: session.sentence,
-        result: session.result,
         terms: [
           for (final term in session.terms)
             if (term.start == session.start && term.end == session.end)
@@ -1514,6 +1554,7 @@ class _LookupDrawer extends StatelessWidget {
         highlightStart: session.start,
         highlightEnd: session.end,
         wordState: session.wordState,
+        namesPending: session.namesPending,
         terms: session.terms,
         onKanjiTap: (literal) => showKanjiSheet(
           context,
@@ -1535,6 +1576,7 @@ class _LookupDrawer extends StatelessWidget {
       highlightStart: session.start,
       highlightEnd: session.end,
       wordState: session.wordState,
+      namesPending: session.namesPending,
       terms: session.terms,
       onKanjiTap: (literal) =>
           showKanjiSheet(context, literal: literal, originPageId: originPageId),
@@ -1543,6 +1585,7 @@ class _LookupDrawer extends StatelessWidget {
           : (index) => onSentenceTap!(session, index),
       onTermTap: onTermTap == null ? null : (term) => onTermTap!(session, term),
       onAction: (action, entry) => onAction(session, action, entry),
+      onCustomAction: (action, note) => onCustomAction(session, action, note),
     );
   }
 }

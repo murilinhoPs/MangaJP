@@ -55,6 +55,12 @@ class _AboutSectionState extends State<AboutSection> {
             ),
             const SizedBox(height: 8),
             const _LicenseLine(
+              key: BackupKeys.jmnedictAttr,
+              label: BackupLabels.jmnedict,
+              url: BackupLabels.jmnedictUrl,
+            ),
+            const SizedBox(height: 8),
+            const _LicenseLine(
               key: BackupKeys.kanjidicAttr,
               label: BackupLabels.kanjidic,
               url: BackupLabels.kanjidicUrl,

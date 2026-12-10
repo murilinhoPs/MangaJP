@@ -200,6 +200,12 @@ python3 tools/build_jmdict_sqlite/test_smoke.py
 
 Details: `tools/build_jmdict_sqlite/README.md`.
 
+The same native builds also bake `assets/dict/jmnedict.sqlite` (proper names, JMnedict, CC BY-SA 4.0) when that file is missing or under 40 MiB. Chrome does not. A failed bake fails the native build.
+
+```bash
+bash tools/ensure_jmnedict.sh
+```
+
 ## OCR CER bake-off (M0.3 / Q-B1)
 
 Score ML Kit, Cloud Vision, and manga-ocr against the M0.2 kanji GT (44 crops). Glyph-as-drawn CER (no NFKC). Measured: **manga-ocr 20.75%**, **Cloud Vision 44.53%** (44/44). An unofficial Vision ruby-box filter (size+position) is **21.32%** and is not the official CER. ML Kit skips unless you pass a device dump.
@@ -216,6 +222,8 @@ See `tools/cer_bakeoff/README.md` and `docs/m0.3-cer-bakeoff.md`.
 ```bash
 python3 tools/build_jmdict_sqlite/test_smoke.py
 bash tools/ensure_jmdict_test.sh
+python3 tools/build_jmnedict_sqlite/test_smoke.py
+bash tools/ensure_jmnedict_test.sh
 python3 tools/cer_bakeoff/test_cer.py
 flutter analyze
 flutter test

@@ -5,6 +5,7 @@ import '../../../core/database/app_database.dart';
 import '../../../core/database/app_database_provider.dart';
 import '../../../core/utils/graphemes.dart';
 import '../../../core/utils/ids.dart';
+import '../../dictionary/domain/name_word.dart';
 import '../domain/custom_word_merge.dart';
 import '../domain/word_state.dart';
 import '../domain/word_state_index.dart';
@@ -71,6 +72,52 @@ class WordsRepository {
         );
       }
       return wordId;
+    });
+  }
+
+  /// Persist one JMnedict entry. No card.
+  ///
+  /// [jmnedictSeq] is the positive dictionary id. The row is
+  /// `name:<seq>` / `words.seq = -<seq>`. [lemma] is the writing the user
+  /// saw or typed, including a kana name, and is not replaced by a kanji
+  /// from the dictionary. A second save does not duplicate or rewrite it.
+  Future<String> saveNameFromLookup({
+    String? cropId,
+    required int jmnedictSeq,
+    required String lemma,
+    required String reading,
+  }) {
+    final written = lemma.trim();
+    if (written.isEmpty) {
+      throw ArgumentError.value(lemma, 'lemma', 'required');
+    }
+    final id = NameWords.idFor(jmnedictSeq);
+    final seq = NameWords.storedSeq(jmnedictSeq);
+    return _db.transaction(() async {
+      final existing = await _db.wordsDao.wordBySeq(seq);
+      if (existing == null) {
+        await _db.wordsDao.insertWord(
+          UserWordsCompanion.insert(
+            id: id,
+            seq: seq,
+            lemma: written,
+            reading: reading,
+            lemmaKey: Value(stripVariationSelectors(written)),
+            createdAt: DateTime.now().toUtc(),
+          ),
+        );
+      }
+      await _ensureSavedState(existing?.id ?? id);
+      if (cropId != null) {
+        await _db.wordsDao.insertCropWord(
+          CropWordsCompanion.insert(
+            cropId: cropId,
+            wordId: existing?.id ?? id,
+            createdAt: DateTime.now().toUtc(),
+          ),
+        );
+      }
+      return existing?.id ?? id;
     });
   }
 

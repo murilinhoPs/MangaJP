@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE JMnedict [
+<!ENTITY fem "female given name">
+<!ENTITY surname "surname">
+<!ENTITY place "place name">
+]>
+<JMnedict>
+<entry>
+<ent_seq>100</ent_seq>
+<r_ele><reb>ことゆき</reb></r_ele>
+<trans><name_type>&fem;</name_type><trans_det>Kotoyuki</trans_det></trans>
+</entry>
+<entry>
+<ent_seq>150</ent_seq>
+<k_ele><keb>橋</keb></k_ele>
+<r_ele><reb>ばし</reb></r_ele>
+<trans><name_type>&place;</name_type></trans>
+</entry>
+<entry>
+<ent_seq>300</ent_seq>
+<k_ele><keb>橋</keb></k_ele>
+<r_ele><reb>はし</reb></r_ele>
+<trans><name_type>&surname;</name_type></trans>
+</entry>
+</JMnedict>

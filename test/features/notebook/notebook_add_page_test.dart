@@ -8,6 +8,7 @@ import 'package:manga_jp/core/database/app_database.dart';
 import 'package:manga_jp/core/database/app_database_provider.dart';
 import 'package:manga_jp/core/router/routes.dart';
 import 'package:manga_jp/features/dictionary/data/jmdict_provider.dart';
+import 'package:manga_jp/features/dictionary/data/jmnedict_provider.dart';
 import 'package:manga_jp/features/dictionary/data/jmdict_service.dart';
 import 'package:manga_jp/features/dictionary/presentation/kanji_sheet.dart';
 import 'package:manga_jp/features/dictionary/presentation/lookup_sheet.dart';
@@ -227,6 +228,9 @@ Future<AppDatabase> _openNotebook(
             ref.onDispose(service.close);
             return service;
           }),
+        // The bundled name file is not part of this fixture. Opening it
+        // leaves «Procurando nomes…» up, and pumpAndSettle does not wait.
+        jmnedictServiceProvider.overrideWith((ref) async => null),
       ],
     ),
   );
