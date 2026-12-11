@@ -15,6 +15,7 @@ if [[ -f "$output" ]]; then
   size="$(wc -c < "$output" | tr -d '[:space:]')"
   if [[ "$size" -ge "$min_bytes" ]]; then
     echo "jmdict.sqlite already present ($size bytes)"
+    python3 "$root/tools/dictionary_manifest.py" "$output"
     exit 0
   fi
   echo "jmdict.sqlite is $size bytes; rebuilding the full dictionary" >&2

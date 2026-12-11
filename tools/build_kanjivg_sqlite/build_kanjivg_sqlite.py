@@ -156,6 +156,9 @@ def build(output: Path, source: Path) -> int:
         finally:
             con.close()
         staged.replace(output)
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from dictionary_manifest import write_manifest
+    write_manifest(output)
     return count
 
 

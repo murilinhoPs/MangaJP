@@ -525,6 +525,10 @@ def build(
             con.close()
 
     tmp_out.replace(output)
+    # The manifest is a build artifact, shipped beside the sqlite asset.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from dictionary_manifest import write_manifest
+    write_manifest(output)
     print(f"Wrote {output}", file=sys.stderr)
     return output
 
