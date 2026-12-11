@@ -1,4 +1,5 @@
-import 'package:drift/drift.dart' show Value;
+import 'package:drift/drift.dart'
+    show Value, QueryInterceptor, QueryExecutor, ApplyInterceptor;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:manga_jp/core/database/app_database.dart';
@@ -13,6 +14,37 @@ import 'package:manga_jp/features/words/domain/word_state.dart';
 
 void main() {
   final now = DateTime.utc(2026, 10, 5, 12);
+
+  test('queue SELECT count stays fixed as the number of cards grows', () async {
+    final counter = _SelectCounter();
+    final db = AppDatabase(NativeDatabase.memory().interceptWith(counter));
+    addTearDown(db.close);
+    final review = ReviewRepository(db, clock: () => now);
+    await _seedPair(
+      db,
+      id: 'first',
+      lemma: '猫',
+      phase: CardPhase.review,
+      dueAt: now,
+    );
+    counter.count = 0;
+    expect(await review.dueQueue(), hasLength(1));
+    final oneCardSelects = counter.count;
+
+    for (var i = 0; i < 40; i++) {
+      await _seedPair(
+        db,
+        id: 'word-$i',
+        lemma: '語$i',
+        phase: CardPhase.review,
+        dueAt: now,
+      );
+    }
+    counter.count = 0;
+    expect(await review.dueQueue(), hasLength(41));
+    expect(counter.count, oneCardSelects);
+    expect(counter.count, lessThanOrEqualTo(4));
+  });
 
   test('onCreate has review_logs and due_at on card_srs', () async {
     final db = AppDatabase(NativeDatabase.memory());
@@ -919,12 +951,42 @@ void main() {
           ),
         );
 
+    for (final (id, linkedAt, text) in [
+      ('crop-2', now.subtract(const Duration(days: 1)), 'segundo no empate'),
+      ('crop-0', now.subtract(const Duration(days: 1)), '  primeira frase  '),
+    ]) {
+      await env.db
+          .into(env.db.capturedCrops)
+          .insert(
+            CapturedCropsCompanion.insert(
+              id: id,
+              pageId: 'page-1',
+              ocrText: text,
+              engineId: 'fake',
+              left: 0,
+              top: 0,
+              width: 1,
+              height: 1,
+              createdAt: now,
+            ),
+          );
+      await env.db
+          .into(env.db.cropWords)
+          .insert(
+            CropWordsCompanion.insert(
+              cropId: id,
+              wordId: 'balloon',
+              createdAt: linkedAt,
+            ),
+          );
+    }
+
     final queue = await env.review.dueQueue();
     final byLemma = {
       for (final card in queue) card.lemma: card.contextSentence,
     };
     expect(byLemma['食べる'], 'frase guardada');
-    expect(byLemma['猫'], '猫だ');
+    expect(byLemma['猫'], 'primeira frase');
   });
 }
 
@@ -1096,4 +1158,18 @@ Future<Set<String>> _tableNames(AppDatabase db) async {
       .customSelect("SELECT name FROM sqlite_master WHERE type = 'table'")
       .get();
   return {for (final row in rows) row.read<String>('name')};
+}
+
+class _SelectCounter extends QueryInterceptor {
+  int count = 0;
+
+  @override
+  Future<List<Map<String, Object?>>> runSelect(
+    QueryExecutor executor,
+    String statement,
+    List<Object?> args,
+  ) {
+    count++;
+    return executor.runSelect(statement, args);
+  }
 }

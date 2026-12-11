@@ -88,6 +88,41 @@ void main() {
     );
   }
 
+  for (final size in [_phone, _desktop]) {
+    testWidgets(
+      'kana search opens and saves kanji without a page at ${size.width}',
+      (tester) async {
+        final db = await _openNotebook(
+          tester,
+          jmdictPath: jmdictPath,
+          size: size,
+        );
+        await tester.tap(find.byKey(NotebookKeys.add));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byKey(NotebookAddKeys.field), 'ねこ');
+        await tester.pumpAndSettle();
+        expect(find.byKey(NotebookAddKeys.kanjiLiteral('猫')), findsNothing);
+        await tester.tap(find.byKey(NotebookAddKeys.word(_catSeq)));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(LookupSheetKeys.kanji('猫', 0)));
+        await tester.pumpAndSettle();
+        expect(find.byKey(KanjiSheetKeys.sheet), findsOneWidget);
+        await tester.tap(find.byKey(KanjiSheetKeys.save));
+        await tester.pumpAndSettle();
+
+        final saved = await db.select(db.savedKanji).get();
+        expect(saved, hasLength(1));
+        expect(saved.single.literal, '猫');
+        expect(saved.single.originPageId, isNull);
+        expect(await db.select(db.capturedPages).get(), isEmpty);
+        expect(await db.select(db.capturedCrops).get(), isEmpty);
+        expect(await db.select(db.userWords).get(), isEmpty);
+        expect(find.byKey(LookupSheetKeys.save), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets('食べた offers 食べる and its kanji', (tester) async {
     await _openNotebook(tester, jmdictPath: jmdictPath, size: _phone);
     await tester.tap(find.byKey(NotebookKeys.add));

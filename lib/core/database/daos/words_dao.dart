@@ -96,6 +96,30 @@ class WordsDao extends DatabaseAccessor<AppDatabase> with _$WordsDaoMixin {
     return row?.readTable(capturedCrops);
   }
 
+  /// Earliest crop per word, using the same link order as [firstCropFor].
+  Future<Map<String, CapturedCrop>> firstCropsFor(
+    Iterable<String> wordIds,
+  ) async {
+    if (wordIds.isEmpty) return {};
+    final query = select(capturedCrops).join([
+      innerJoin(cropWords, cropWords.cropId.equalsExp(capturedCrops.id)),
+    ]);
+    query.where(cropWords.wordId.isIn(wordIds));
+    query.orderBy([
+      OrderingTerm.asc(cropWords.createdAt),
+      OrderingTerm.asc(cropWords.cropId),
+    ]);
+    final rows = await query.get();
+    final first = <String, CapturedCrop>{};
+    for (final row in rows) {
+      first.putIfAbsent(
+        row.readTable(cropWords).wordId,
+        () => row.readTable(capturedCrops),
+      );
+    }
+    return first;
+  }
+
   Future<UserWordState?> stateFor(String wordId) {
     return (select(
       userWordStates,
