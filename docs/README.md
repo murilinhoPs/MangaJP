@@ -16,7 +16,10 @@ Medição OCR M0.3 (números, protocolo): [`m0.3-cer-bakeoff.md`](m0.3-cer-bakeo
 | --- | --- |
 | [`prd.md`](prd.md) | Visão, escopo, jornadas, stack. Linka as specs. |
 | [`roadmap.md`](roadmap.md) | Visão das milestones (sem tasks). |
-| [`processo.md`](processo.md) | Processo de desenvolvimento reutilizável (issues, labels, Project, fluxo, gates). |
+| [`processo.md`](processo.md) | Resumo do processo (issues, labels, Project, fluxo, gates). A fonte dos comandos é o [`CLAUDE.md`](../CLAUDE.md). |
+| [`processo-bots.md`](processo-bots.md) | Versão com bots: papéis, regras e fases. |
+| [`preparo.md`](preparo.md) | Registro retroativo do preparo (`fase: pronto`). |
+| [`prompts/`](prompts/issue-feature.md) | Corpo das issues (feature e bug), usado pelo `/planejar`. |
 | [`specs/`](specs/captura.md) | Uma spec por feature. Comportamento atual. |
 | [`milestones/`](milestones/m2.md) | Plano da milestone em execução. M2: [`m2.md`](milestones/m2.md). Não misturar com `specs/`. |
 | [`adr/`](adr/README.md) | Decisões. Índice e template. |
@@ -36,7 +39,7 @@ Templates GitHub (fora de `/docs`): [`.github/pull_request_template.md`](../.git
 1. **PR que muda comportamento** atualiza a spec ou o ADR correspondente **no mesmo PR**. O review cobra.
 2. **Decisão nova ou revertida** vira ADR. Nunca editar um ADR aceito em silêncio: status `Superada` + ADR novo.
 3. **Versão do PRD** = git tag, não sha no markdown.
-4. **`docs/assets/`** só prints oficiais e finais. Prints de QA: branch `pr-assets` em `pr-N/<head>/<plataforma>/`.
+4. **`docs/assets/`** só prints oficiais e finais. Prints de QA: branch `pr-assets` em `issue-<N>/<sha7>/<plataforma>/`.
 5. **Notion** é vitrine. Se Notion e `/docs` divergirem, vale `/docs`.
 
 ## Specs

@@ -2,6 +2,8 @@
 
 Guia pra repetir a organização do MangaJP Study ([murilinhoPs/MangaJP](https://github.com/murilinhoPs/MangaJP)) em projetos novos, ou pra passar pra outra IA trabalhar do mesmo jeito. Estado lido do repo em 26/10/2026.
 
+> **Atualização 2026-12-10.** Os comandos, scripts e gates do processo agora vivem em [`CLAUDE.md`](../CLAUDE.md) e `.claude/` (template [docs-lite-template](https://github.com/murilinhoPs/docs-lite-template), trazido por patch). Este arquivo fica como resumo para pessoas e para projetos novos; se divergir do `CLAUDE.md`, vale o `CLAUDE.md`. A versão com bots: [`processo-bots.md`](processo-bots.md).
+
 ## 1. Princípio
 
 - **GitHub é a fonte da verdade.** Tasks são issues, o andamento é o GitHub Project, e spec, decisões e regras ficam em [`/docs`](README.md) no próprio repo.
@@ -57,7 +59,7 @@ docs/
 ### Convenções que valem copiar
 
 - IDs estáveis de feature (`F1…`) e de critério de aceite (`AC-…`) vindos do PRD. Não renomear.
-- Prints de QA **não** vão pra `main`: ficam numa branch `pr-assets`, em `docs/pr-assets/pr-<N>/<sha7 do head>/<plataforma>/`, com um `print_sizes.txt` (head completo + sha256 de cada arquivo). Print recortado de propósito leva o token `recorte` ou `recorte=<motivo>` nessa linha; sem ele, print fora do tamanho da regra é marcado **fora da regra**.
+- Prints de QA **não** vão pra `main`: ficam numa branch `pr-assets`, em `issue-<N>/<sha7 do head>/<plataforma>/` (antes de 2026-12-10: `docs/pr-assets/pr-<N>/<sha7>/`, histórico), com um `print_sizes.txt` (head completo + sha256 de cada arquivo). Print recortado de propósito leva o token `recorte` ou `recorte=<motivo>` nessa linha; sem ele, print fora do tamanho da regra é marcado **fora da regra**.
 - Identificadores fixos documentados uma vez (ex. bundle ID `dev.murilinhops.mangajp` em todas as plataformas).
 
 ## 3. Estrutura no GitHub
