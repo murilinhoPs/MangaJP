@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import sqlite3
 import sys
 import tempfile
@@ -177,11 +178,36 @@ def _flush(
     con.commit()
 
 
+def _index_temp_dir(output: Path) -> Path:
+    """Return a writable directory outside output.parent on the same volume."""
+    out_dir = output.parent
+    out_dev = out_dir.stat().st_dev
+    candidates: list[Path] = []
+    root = repo_root()
+    if output.is_relative_to(root):
+        candidates.append(root / "build")
+    candidates.append(out_dir.parent)
+    for candidate in candidates:
+        if candidate.resolve() == out_dir.resolve():
+            continue
+        try:
+            candidate.mkdir(parents=True, exist_ok=True)
+            if candidate.stat().st_dev == out_dev and os.access(candidate, os.W_OK):
+                return candidate
+        except OSError:
+            continue
+    return out_dir
+
+
 def ensure_index(output: Path) -> bool:
     """Ensure idx_name_forms_seq exists on an already-baked jmnedict.sqlite."""
     output = output.resolve()
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from dictionary_manifest import write_manifest
+
+    legacy_tmp = output.with_suffix(output.suffix + ".idx.tmp")
+    legacy_tmp.unlink(missing_ok=True)
+    Path(f"{legacy_tmp}-journal").unlink(missing_ok=True)
 
     uri = f"{output.as_uri()}?mode=ro"
     source = sqlite3.connect(uri, uri=True)
@@ -207,10 +233,15 @@ def ensure_index(output: Path) -> bool:
             write_manifest(output)
             return False
 
-        tmp_out = output.with_suffix(output.suffix + ".idx.tmp")
+        tmp_dir = _index_temp_dir(output)
+        fd, raw_tmp = tempfile.mkstemp(
+            dir=tmp_dir,
+            prefix=f".{output.name}.",
+            suffix=".idx.tmp",
+        )
+        os.close(fd)
+        tmp_out = Path(raw_tmp)
         tmp_journal = Path(f"{tmp_out}-journal")
-        tmp_out.unlink(missing_ok=True)
-        tmp_journal.unlink(missing_ok=True)
         try:
             dest = sqlite3.connect(tmp_out)
             try:
@@ -224,6 +255,7 @@ def ensure_index(output: Path) -> bool:
             finally:
                 dest.close()
             source.close()
+            os.chmod(tmp_out, output.stat().st_mode & 0o777)
             tmp_out.replace(output)
         finally:
             tmp_out.unlink(missing_ok=True)
