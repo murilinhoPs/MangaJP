@@ -52,7 +52,7 @@ Dá leitura e tipo a nomes próprios, offline, sem passar na frente de palavra c
 - **Ficha:** rótulo «nome próprio», tipo (sobrenome, nome, lugar, estação, pessoa, empresa, outro) e leitura. Várias leituras aparecem em lista; a primeira não é garantia.
 - **Primeira consulta de nome:** enquanto o arquivo é copiado e preparado, a ficha mostra «Procurando nomes…», sem travar a tela. Entradas do JMdict, se houver, não esperam essa preparação.
 - **Ações no nome:** só **Salvar** ([caderno](caderno.md#nomes-próprios-168)). Sem Aprendendo, Conhecido ou Ignorar, e sem card.
-- **Busca digitada:** em **Adicionar**, o JMnedict entra quando o JMdict não tem o termo.
+- **Busca digitada:** em **Adicionar**, o JMnedict entra quando o JMdict não tem o termo. A lista mostra também as escritas da entrada no JMnedict (sem repetir a escrita digitada), para distinguir nomes com a mesma leitura e tipo, como `ことゆき`: `琴雪` e `事行` (#180). São informações da entrada, não uma substituição do nome digitado: ao salvar, o texto original e o ID escolhido são preservados.
 - **Sem acerto:** entrada custom, como hoje. Ela também continua disponível quando os nomes achados não servem e o JMdict não tem o termo.
 - **Arquivo ausente ou com erro:** busca segue só com o JMdict, sem crash.
 - **Limite conhecido:** `千鶴屋` não existe no JMnedict (`千鶴` existe). Esta entrega não junta o `屋` nem muda a segmentação.

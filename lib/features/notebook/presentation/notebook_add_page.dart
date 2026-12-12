@@ -389,6 +389,9 @@ class _WordRow extends StatelessWidget {
               ? NameWords.label
               : entry.nameTypes.join(', '))
         : (entry.glosses.isEmpty ? null : entry.glosses.first);
+    final nameWritings = entry.isName
+        ? entry.kanjiForms.where((form) => form != entry.lemma).join('、')
+        : '';
     return Material(
       color: tokens.surface,
       shape: RoundedRectangleBorder(
@@ -409,6 +412,11 @@ class _WordRow extends StatelessWidget {
                 style: const TextStyle(fontFamily: AppFonts.jp),
               ),
               if (gloss != null) TextSpan(text: ' · $gloss'),
+              if (nameWritings.isNotEmpty)
+                TextSpan(
+                  text: ' · $nameWritings',
+                  style: const TextStyle(fontFamily: AppFonts.jp),
+                ),
             ],
           ),
           maxLines: 2,

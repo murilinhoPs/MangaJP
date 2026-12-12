@@ -41,6 +41,13 @@ void main() {
     ]);
     db.execute('INSERT INTO name_forms(text, seq) VALUES (?, ?)', ['橋', 300]);
 
+    db.execute('INSERT INTO name_forms(text, seq) VALUES (?, ?)', ['琴雪', 100]);
+    db.execute('INSERT INTO name_forms(text, seq) VALUES (?, ?)', ['琴雪', 100]);
+    db.execute('INSERT INTO name_forms(text, seq) VALUES (?, ?)', [
+      'ことゆき',
+      100,
+    ]);
+
     final service = JmnedictService(db);
     final kotoyuki = service.byForm('ことゆき');
     expect(kotoyuki, hasLength(1));
@@ -49,6 +56,7 @@ void main() {
     expect(kotoyuki.single.reading, 'ことゆき');
     expect(kotoyuki.single.isName, isTrue);
     expect(kotoyuki.single.nameTypes, ['nome']);
+    expect(kotoyuki.single.kanjiForms, ['琴雪']);
 
     expect(service.byForm('橋').map((entry) => entry.seq), [-150, -300]);
     expect(service.byForm('橋').map((entry) => entry.nameTypes.single), [
