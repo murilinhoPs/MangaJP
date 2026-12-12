@@ -37,6 +37,22 @@ void main() {
     await segmenter.initialize();
     await ready.future.timeout(const Duration(seconds: 30));
     expect(segmenter.status, SegmenterStatus.ready);
+    final cached = MecabSegmenter();
+    addTearDown(cached.dispose);
+    final cachedReady = Completer<void>();
+    cached.addListener(() {
+      if (cached.status != SegmenterStatus.pending &&
+          !cachedReady.isCompleted) {
+        cachedReady.complete();
+      }
+    });
+    await cached.initialize(
+      loadAsset: () async => throw StateError('must not read ZIP'),
+    );
+    await cachedReady.future.timeout(const Duration(seconds: 30));
+    expect(cached.status, SegmenterStatus.ready);
+    expect(await cached.parse('猫'), isNotEmpty);
+
     const source = 'ぼ、ぼくは、ことゆきっていいます！';
     final raw = await segmenter.parse(source);
     final terms = buildMorphTerms(source, raw);

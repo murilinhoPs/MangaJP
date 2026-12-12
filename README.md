@@ -198,6 +198,18 @@ The app copies `assets/dict/jmdict.sqlite` out of the Flutter bundle on first lo
 python3 tools/build_jmdict_sqlite/test_smoke.py
 ```
 
+Native dictionary bakers also generate `<asset>.manifest.json` with SHA-256 and size. Build hooks generate a missing sidecar for cached sqlite files; unchanged size and modification time skip build-time hashing. If replacing a baked file manually while preserving both attributes, remove its sidecar or run the baker again.
+
+On first lookup after an asset change, the app verifies and stages the sqlite and its marker, then publishes the directory atomically. Each digest has its own immutable path, so two builds sharing app support keep their own dictionary. An unchanged open reads the small manifest, marker and file size, without loading or hashing the sqlite. A truncated copy is reinstalled; same-size corruption is not checked on every open. Complete older versions remain on disk for readers still using them. A SQLite transaction coordinates installation across processes and isolates and cleans orphan staging after an interruption.
+
+IPADIC is a pinned release. Before release builds, fetch it explicitly:
+
+```bash
+bash tools/fetch_ipadic.sh
+```
+
+A fresh extraction verifies the pinned checksum. Later opens check the completion marker and required files without reading the ZIP again. If the ZIP is missing and there is no extracted copy, MeCab remains unavailable and lookup uses its existing fallback. Native JMdict build hooks do not fetch IPADIC automatically.
+
 Details: `tools/build_jmdict_sqlite/README.md`.
 
 The same native builds also bake `assets/dict/jmnedict.sqlite` (proper names, JMnedict, CC BY-SA 4.0) when that file is missing or under 40 MiB. Chrome does not. A failed bake fails the native build.
@@ -220,6 +232,7 @@ See `tools/cer_bakeoff/README.md` and `docs/m0.3-cer-bakeoff.md`.
 ## Checks
 
 ```bash
+python3 tools/test_dictionary_manifest.py
 python3 tools/build_jmdict_sqlite/test_smoke.py
 bash tools/ensure_jmdict_test.sh
 python3 tools/build_jmnedict_sqlite/test_smoke.py

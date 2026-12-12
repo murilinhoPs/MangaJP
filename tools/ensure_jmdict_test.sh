@@ -9,6 +9,9 @@ trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/bin"
 cat > "$tmp/bin/python3" << 'EOF'
 #!/bin/sh
+case "$1" in
+  */dictionary_manifest.py) exec /usr/bin/python3 "$@" ;;
+esac
 echo called > "$JMDICT_TEST_MARK"
 exit 1
 EOF

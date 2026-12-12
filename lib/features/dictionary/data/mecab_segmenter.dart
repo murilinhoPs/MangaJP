@@ -23,21 +23,27 @@ class MecabSegmenter extends ChangeNotifier {
   int _nextId = 0;
   bool _disposed = false;
 
-  Future<void> initialize() async {
+  Future<void> initialize({Future<ByteData> Function()? loadAsset}) async {
     if (kIsWeb) {
       _setStatus(SegmenterStatus.failed);
       return;
     }
     try {
-      final data = await rootBundle.load('assets/dict/ipadic.zip');
       final dir = await getApplicationSupportDirectory();
+      final cached = _ipadicComplete(
+        Directory('${dir.path}/ipadic-$_ipadicDigest'),
+      );
+      final data = cached
+          ? null
+          : await (loadAsset ??
+                () => rootBundle.load('assets/dict/ipadic.zip'))();
       if (_disposed) return;
       _responses.listen(_receive);
       final isolate = await Isolate.spawn(
         _worker,
         [
           _responses.sendPort,
-          data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+          data?.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
           dir.path,
         ],
         onError: _responses.sendPort,
@@ -104,14 +110,38 @@ class MecabSegmenter extends ChangeNotifier {
   }
 }
 
-Future<void> _worker(List<Object> args) async {
+// Same pinned release verified by tools/fetch_ipadic.sh. Changing the archive
+// requires changing this identity; a cache miss verifies it before extraction.
+const _ipadicDigest =
+    'bdc75127d31495df76c9c977e6e5d1f4e74ca186041dd95311e5bc477f661ab0';
+const _ipadicFiles = [
+  'sys.dic',
+  'unk.dic',
+  'matrix.bin',
+  'char.bin',
+  'dicrc',
+  'mecabrc',
+];
+
+bool _ipadicComplete(Directory directory) {
+  final marker = File('${directory.path}/.complete');
+  return marker.existsSync() &&
+      marker.readAsStringSync() == _ipadicDigest &&
+      _ipadicFiles.every(
+        (name) => File('${directory.path}/$name').existsSync(),
+      );
+}
+
+Future<void> _worker(List<Object?> args) async {
   final reply = args[0] as SendPort;
   try {
-    final bytes = args[1] as Uint8List;
-    final digest = sha256.convert(bytes).toString();
+    final bytes = args[1] as Uint8List?;
+    const digest = _ipadicDigest;
     final destination = Directory('${args[2]}/ipadic-$digest');
-    final marker = File('${destination.path}/.complete');
-    if (!marker.existsSync() || marker.readAsStringSync() != digest) {
+    if (!_ipadicComplete(destination)) {
+      if (bytes == null || sha256.convert(bytes).toString() != digest) {
+        throw const FormatException('IPADIC archive checksum mismatch');
+      }
       final temp = await Directory(args[2] as String).createTemp('ipadic-');
       try {
         final archive = ZipDecoder().decodeBytes(bytes, verify: true);
@@ -127,14 +157,7 @@ Future<void> _worker(List<Object> args) async {
           await File('${temp.path}/$name')
               .writeAsBytes(file.content as List<int>);
         }
-        for (final name in [
-          'sys.dic',
-          'unk.dic',
-          'matrix.bin',
-          'char.bin',
-          'dicrc',
-          'mecabrc',
-        ]) {
+        for (final name in _ipadicFiles) {
           if (!File('${temp.path}/$name').existsSync()) {
             throw StateError('Missing $name');
           }
@@ -143,7 +166,7 @@ Future<void> _worker(List<Object> args) async {
         try {
           await temp.rename(destination.path);
         } on FileSystemException {
-          if (!marker.existsSync() || marker.readAsStringSync() != digest) {
+          if (!_ipadicComplete(destination)) {
             rethrow;
           }
         }

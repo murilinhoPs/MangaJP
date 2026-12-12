@@ -67,3 +67,6 @@ tools/cer_bakeoff/.cache/
 tools/cer_bakeoff/gt/
 # Downloaded IPADIC release; regenerate with tools/fetch_ipadic.sh.
 assets/dict/ipadic.zip
+
+# Build-generated dictionary identity sidecars.
+assets/dict/*.manifest.json
