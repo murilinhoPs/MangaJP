@@ -1,0 +1,6 @@
+head: cd969c0eca2269779adbcc006ad95792e5d2a60b
+fonte: janela macOS; área cliente sem barra de título (32 px); sem Android/iOS
+names-phone.png 390x844 sha256:cb7b75b67f3c4a592de512f702b313594fc68722f89d0180ebfa421dd85f6aa6
+names-phone.jpg 390x844 sha256:b42e19e884bf3cbcfbf774f8b661b2d4aa184eef873ae3d7ecc0ea904f90f881
+names-desktop.png 1280x800 sha256:e45db944ff20de7b4caa147bed2ac0101c4761d29a41fd3347094dcae67490b3
+names-desktop.jpg 1100x688 sha256:fb084d6d1162d74244f22a481b0dd949bacafe0940c8d1a7f20b8614a86efcc9
