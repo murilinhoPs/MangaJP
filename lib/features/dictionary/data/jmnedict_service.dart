@@ -34,7 +34,19 @@ class JmnedictService {
       ''',
       [text],
     );
-    return [for (final row in rows) _entry(row, text)];
+    if (rows.isEmpty) return const [];
+    final forms = <int, List<String>>{};
+    final placeholders = List.filled(rows.length, '?').join(',');
+    final writings = _db.select(
+      'SELECT seq, text FROM name_forms WHERE seq IN ($placeholders) ORDER BY rowid',
+      [for (final row in rows) row['seq']],
+    );
+    for (final row in writings) {
+      final values = forms.putIfAbsent(row['seq'] as int, () => []);
+      final writing = row['text'] as String;
+      if (!values.contains(writing)) values.add(writing);
+    }
+    return [for (final row in rows) _entry(row, text, forms[row['seq']] ?? [])];
   }
 
   /// Portuguese type labels for one dictionary seq, or empty when it is gone.
@@ -48,7 +60,7 @@ class JmnedictService {
 
   void close() => _db.close();
 
-  DictEntry _entry(Row row, String surface) {
+  DictEntry _entry(Row row, String surface, List<String> forms) {
     final seq = row['seq'] as int;
     final readings = _decode(row['readings']);
     final reading = readings.isEmpty ? surface : readings.first;
@@ -57,6 +69,10 @@ class JmnedictService {
       lemma: surface,
       reading: reading,
       readings: readings.isEmpty ? [reading] : readings,
+      kanjiForms: [
+        for (final form in forms)
+          if (!readings.contains(form)) form,
+      ],
       glosses: const [],
       isName: true,
       nameTypes: nameTypeLabels(_decode(row['types'])),

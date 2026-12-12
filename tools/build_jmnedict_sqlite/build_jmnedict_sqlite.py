@@ -36,6 +36,7 @@ CREATE TABLE name_forms (
 
 INDEX_SQL = """
 CREATE INDEX idx_name_forms_text ON name_forms(text);
+CREATE INDEX idx_name_forms_seq ON name_forms(seq);
 """
 
 

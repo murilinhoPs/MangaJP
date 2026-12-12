@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:drift/native.dart';
+import 'package:sqlite3/sqlite3.dart' as sqlite;
+import 'package:manga_jp/features/dictionary/data/jmnedict_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:manga_jp/app.dart';
@@ -40,6 +42,47 @@ void main() {
       await tmp.delete(recursive: true);
     }
   });
+
+  for (final size in [_phone, _desktop]) {
+    testWidgets(
+      'names with the same reading remain distinct at ${size.width}',
+      (tester) async {
+        final namesDb = sqlite.sqlite3.openInMemory();
+        addTearDown(namesDb.close);
+        namesDb.execute('''
+        CREATE TABLE names(seq INTEGER PRIMARY KEY, types TEXT, readings TEXT);
+        CREATE TABLE name_forms(text TEXT, seq INTEGER);
+        INSERT INTO names VALUES (1, '["fem"]', '["ことゆき"]');
+        INSERT INTO names VALUES (2, '["given"]', '["ことゆき"]');
+        INSERT INTO name_forms VALUES ('ことゆき', 1), ('琴雪', 1),
+          ('ことゆき', 2), ('事行', 2);
+      ''');
+        final db = await _openNotebook(
+          tester,
+          jmdictPath: jmdictPath,
+          size: size,
+          names: JmnedictService(namesDb),
+        );
+        await tester.tap(find.byKey(NotebookKeys.add));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byKey(NotebookAddKeys.field), 'ことゆき');
+        await tester.pumpAndSettle();
+        expect(find.textContaining('琴雪'), findsOneWidget);
+        expect(find.textContaining('事行'), findsOneWidget);
+        expect(find.byKey(NotebookAddKeys.word(-1)), findsOneWidget);
+        expect(find.byKey(NotebookAddKeys.word(-2)), findsOneWidget);
+        await tester.tap(find.byKey(NotebookAddKeys.word(-2)));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(LookupSheetKeys.save));
+        await tester.pumpAndSettle();
+        final words = await db.select(db.userWords).get();
+        expect(words.single.seq, -2);
+        expect(words.single.lemma, 'ことゆき');
+        expect(words.single.reading, 'ことゆき');
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
 
   for (final size in [_phone, _desktop]) {
     testWidgets(
@@ -239,6 +282,7 @@ Future<AppDatabase> _openNotebook(
   required String jmdictPath,
   required Size size,
   bool dictionaryUnavailable = false,
+  JmnedictService? names,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -265,7 +309,7 @@ Future<AppDatabase> _openNotebook(
           }),
         // The bundled name file is not part of this fixture. Opening it
         // leaves «Procurando nomes…» up, and pumpAndSettle does not wait.
-        jmnedictServiceProvider.overrideWith((ref) async => null),
+        jmnedictServiceProvider.overrideWith((ref) async => names),
       ],
     ),
   );
