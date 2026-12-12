@@ -56,6 +56,7 @@ class PageImageStore {
 }
 
 /// Normalizes a legacy absolute `.../pages/<file>` path to `pages/<file>`.
+/// Nested paths below `pages/` keep their subdirectories.
 ///
 /// Leaves relative `pages/<file>` paths, `null`, empty strings, and unrelated
 /// paths (such as test paths outside `pages/`) unchanged.
@@ -64,16 +65,15 @@ String? normalizePageImagePath(String? storedPath) {
     return storedPath;
   }
   final normalized = storedPath.replaceAll('\\', '/');
-  if (normalized.startsWith('pages/') &&
-      !normalized.substring(6).contains('/')) {
-    return normalized;
-  }
   const marker = '/pages/';
-  final idx = normalized.lastIndexOf(marker);
-  if (idx != -1) {
-    final file = normalized.substring(idx + marker.length);
-    if (file.isNotEmpty && !file.contains('/')) {
-      return 'pages/$file';
+  final idx = normalized.startsWith('pages/')
+      ? 0
+      : normalized.indexOf(marker) + 1;
+  if (idx >= 0 && normalized.startsWith('pages/', idx)) {
+    final relative = normalized.substring(idx);
+    final parts = relative.substring(6).split('/');
+    if (parts.every((part) => part.isNotEmpty && part != '.' && part != '..')) {
+      return relative;
     }
   }
   return storedPath;
