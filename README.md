@@ -98,9 +98,11 @@ Requires [Flutter stable](https://docs.flutter.dev/get-started/install) (develop
 ```bash
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs
+bash tools/fetch_ipadic.sh
+python3 tools/build_kanjivg_sqlite/build_kanjivg_sqlite.py
 ```
 
-Regenerate after changing `@riverpod`, `@DriftDatabase` / DAOs, `@freezed`, or `@TypedGoRoute` types.
+Regenerate code after changing `@riverpod`, `@DriftDatabase` / DAOs, `@freezed`, or `@TypedGoRoute` types. `fetch_ipadic.sh` downloads the pinned MeCab dictionary archive (`assets/dict/ipadic.zip`), and `build_kanjivg_sqlite.py` generates `assets/dict/kanjivg.sqlite` plus its manifest; native builds fail fast via `tools/check_kanjivg.py` if the KanjiVG asset or manifest is missing.
 
 To use the full loop you also need the dictionary and the OCR sidecar:
 
@@ -202,17 +204,19 @@ Native dictionary bakers also generate `<asset>.manifest.json` with SHA-256 and 
 
 On first lookup after an asset change, the app verifies and stages the sqlite and its marker, then publishes the directory atomically. Each digest has its own immutable path, so two builds sharing app support keep their own dictionary. An unchanged open reads the small manifest, marker and file size, without loading or hashing the sqlite. A truncated copy is reinstalled; same-size corruption is not checked on every open. Complete older versions remain on disk for readers still using them. A SQLite transaction coordinates installation across processes and isolates and cleans orphan staging after an interruption.
 
-IPADIC is a pinned release. Before release builds, fetch it explicitly:
+IPADIC and KanjiVG are pinned releases that native build hooks do not download automatically. Prepare both before building:
 
 ```bash
 bash tools/fetch_ipadic.sh
+python3 tools/build_kanjivg_sqlite/build_kanjivg_sqlite.py
 ```
 
-A fresh extraction verifies the pinned checksum. Later opens check the completion marker and required files without reading the ZIP again. If the ZIP is missing and there is no extracted copy, MeCab remains unavailable and lookup uses its existing fallback. Native JMdict build hooks do not fetch IPADIC automatically.
+- **IPADIC (`assets/dict/ipadic.zip`):** a fresh extraction verifies the pinned checksum. Later opens check the completion marker and required files without reading the ZIP again. If the ZIP is missing and there is no extracted copy, MeCab remains unavailable and lookup uses its existing fallback.
+- **KanjiVG (`assets/dict/kanjivg.sqlite`, CC BY-SA 3.0):** native builds (`android`, `ios`, `macos`, `linux`) run `tools/check_kanjivg.py` before Flutter bundles assets and fail with the command above when `kanjivg.sqlite` or `kanjivg.sqlite.manifest.json` is missing or out of sync. Details: `tools/build_kanjivg_sqlite/README.md`.
 
-Details: `tools/build_jmdict_sqlite/README.md`.
+JMdict details: `tools/build_jmdict_sqlite/README.md`.
 
-The same native builds also bake `assets/dict/jmnedict.sqlite` (proper names, JMnedict, CC BY-SA 4.0) when that file is missing or under 40 MiB. Chrome does not. A failed bake fails the native build.
+The same native builds also bake `assets/dict/jmnedict.sqlite` (proper names, JMnedict, CC BY-SA 4.0) when that file is missing or under 40 MiB, and idempotently ensure `idx_name_forms_seq` (`name_forms(seq)`) plus an updated manifest on an already-baked file without redownloading. Chrome does not. A failed bake or index step fails the native build.
 
 ```bash
 bash tools/ensure_jmnedict.sh
@@ -233,10 +237,12 @@ See `tools/cer_bakeoff/README.md` and `docs/m0.3-cer-bakeoff.md`.
 
 ```bash
 python3 tools/test_dictionary_manifest.py
+python3 tools/test_build_assets.py
 python3 tools/build_jmdict_sqlite/test_smoke.py
 bash tools/ensure_jmdict_test.sh
 python3 tools/build_jmnedict_sqlite/test_smoke.py
 bash tools/ensure_jmnedict_test.sh
+python3 tools/build_kanjivg_sqlite/test_smoke.py
 python3 tools/cer_bakeoff/test_cer.py
 flutter analyze
 flutter test

@@ -50,6 +50,15 @@ endfunction()
 set(FLUTTER_MANAGED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/flutter")
 add_subdirectory(${FLUTTER_MANAGED_DIR})
 
+# Stroke-order data is gitignored and not auto-downloaded by native hooks.
+# Fail before dictionary downloads or asset bundling if it or its manifest is missing.
+add_custom_target(check_kanjivg
+  COMMAND python3 "${CMAKE_CURRENT_SOURCE_DIR}/../tools/check_kanjivg.py"
+  COMMENT "Verify KanjiVG stroke-order sqlite and manifest before bundling"
+  VERBATIM
+)
+add_dependencies(flutter_assemble check_kanjivg)
+
 # The full dictionary is gitignored. Bake it before Flutter copies assets so a
 # fresh Linux build is not the "Dicionário indisponível" case.
 add_custom_target(ensure_jmdict
@@ -57,6 +66,7 @@ add_custom_target(ensure_jmdict
   COMMENT "Bake full JMdict when the bundled sqlite is missing"
   VERBATIM
 )
+add_dependencies(ensure_jmdict check_kanjivg)
 add_dependencies(flutter_assemble ensure_jmdict)
 
 # Same rule for the proper-name dictionary. A failed bake fails the build.
@@ -65,6 +75,7 @@ add_custom_target(ensure_jmnedict
   COMMENT "Bake full JMnedict when the bundled sqlite is missing"
   VERBATIM
 )
+add_dependencies(ensure_jmnedict check_kanjivg)
 add_dependencies(flutter_assemble ensure_jmnedict)
 
 # System-level dependencies.

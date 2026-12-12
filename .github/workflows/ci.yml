@@ -15,6 +15,7 @@ jobs:
       - name: Fetch pr-assets (blobless)
         run: git fetch --filter=blob:none origin pr-assets:refs/remotes/origin/pr-assets
       - run: python3 tools/test_dictionary_manifest.py
+      - run: python3 tools/test_build_assets.py
       - run: python3 tools/build_jmdict_sqlite/test_smoke.py
       - run: bash tools/ensure_jmdict_test.sh
       - run: python3 tools/build_jmnedict_sqlite/test_smoke.py
@@ -81,7 +82,15 @@ jobs:
             assets/dict/jmnedict.sqlite
             tools/build_jmnedict_sqlite/.cache
           key: jmnedict-full-${{ hashFiles('tools/build_jmnedict_sqlite/**/*.py', 'tools/ensure_jmnedict.sh') }}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            assets/dict/kanjivg.sqlite
+            assets/dict/kanjivg.sqlite.manifest.json
+            tools/build_kanjivg_sqlite/.cache
+          key: kanjivg-${{ hashFiles('tools/build_kanjivg_sqlite/**/*.py', 'tools/dictionary_manifest.py') }}
       - run: test -f assets/dict/ipadic.zip || bash tools/fetch_ipadic.sh
+      - run: python3 tools/check_kanjivg.py || python3 tools/build_kanjivg_sqlite/build_kanjivg_sqlite.py
       - if: matrix.platform == 'linux'
         run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev libjsoncpp-dev
       - run: flutter pub get
@@ -122,7 +131,15 @@ jobs:
             assets/dict/jmnedict.sqlite
             tools/build_jmnedict_sqlite/.cache
           key: jmnedict-full-${{ hashFiles('tools/build_jmnedict_sqlite/**/*.py', 'tools/ensure_jmnedict.sh') }}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            assets/dict/kanjivg.sqlite
+            assets/dict/kanjivg.sqlite.manifest.json
+            tools/build_kanjivg_sqlite/.cache
+          key: kanjivg-${{ hashFiles('tools/build_kanjivg_sqlite/**/*.py', 'tools/dictionary_manifest.py') }}
       - run: test -f assets/dict/ipadic.zip || bash tools/fetch_ipadic.sh
+      - run: python3 tools/check_kanjivg.py || python3 tools/build_kanjivg_sqlite/build_kanjivg_sqlite.py
       - run: flutter pub get
       - run: flutter build macos --debug
 

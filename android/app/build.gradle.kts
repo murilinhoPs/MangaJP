@@ -51,20 +51,28 @@ flutter {
 // The full dictionary is gitignored. Bake it before Flutter snapshots assets
 // so an emulator or APK build is not the "Dicionário indisponível" case.
 val repoRoot = rootProject.projectDir.parentFile
+val checkKanjivg = tasks.register<Exec>("checkKanjivg") {
+    group = "build"
+    description = "Verify assets/dict/kanjivg.sqlite and its manifest before bundling."
+    commandLine("python3", repoRoot.resolve("tools/check_kanjivg.py").absolutePath)
+}
+
 val ensureJmdict = tasks.register<Exec>("ensureJmdict") {
     group = "build"
     description = "Bake assets/dict/jmdict.sqlite when the full dictionary is missing."
+    mustRunAfter(checkKanjivg)
     commandLine("/bin/bash", repoRoot.resolve("tools/ensure_jmdict.sh").absolutePath)
 }
 
 val ensureJmnedict = tasks.register<Exec>("ensureJmnedict") {
     group = "build"
     description = "Bake assets/dict/jmnedict.sqlite when the name dictionary is missing."
+    mustRunAfter(checkKanjivg)
     commandLine("/bin/bash", repoRoot.resolve("tools/ensure_jmnedict.sh").absolutePath)
 }
 
 tasks.configureEach {
     if (name.startsWith("compileFlutterBuild")) {
-        dependsOn(ensureJmdict, ensureJmnedict)
+        dependsOn(checkKanjivg, ensureJmdict, ensureJmnedict)
     }
 }

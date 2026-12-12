@@ -177,6 +177,65 @@ def _flush(
     con.commit()
 
 
+def ensure_index(output: Path) -> bool:
+    """Ensure idx_name_forms_seq exists on an already-baked jmnedict.sqlite."""
+    output = output.resolve()
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from dictionary_manifest import write_manifest
+
+    uri = f"{output.as_uri()}?mode=ro"
+    source = sqlite3.connect(uri, uri=True)
+    try:
+        tables = {
+            row[0]
+            for row in source.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )
+        }
+        if not {"names", "name_forms"}.issubset(tables):
+            raise RuntimeError(f"{output} is missing names/name_forms tables")
+        target = source.execute(
+            "SELECT tbl_name FROM sqlite_master "
+            "WHERE type = 'index' AND name = 'idx_name_forms_seq'"
+        ).fetchone()
+        cols = [
+            row[2]
+            for row in source.execute("PRAGMA index_info(idx_name_forms_seq)")
+        ]
+        if target == ("name_forms",) and cols == ["seq"]:
+            source.close()
+            write_manifest(output)
+            return False
+
+        tmp_out = output.with_suffix(output.suffix + ".idx.tmp")
+        tmp_journal = Path(f"{tmp_out}-journal")
+        tmp_out.unlink(missing_ok=True)
+        tmp_journal.unlink(missing_ok=True)
+        try:
+            dest = sqlite3.connect(tmp_out)
+            try:
+                source.backup(dest)
+                dest.execute("PRAGMA journal_mode = DELETE;")
+                dest.execute("DROP INDEX IF EXISTS idx_name_forms_seq;")
+                dest.execute(
+                    "CREATE INDEX idx_name_forms_seq ON name_forms(seq);"
+                )
+                dest.commit()
+            finally:
+                dest.close()
+            source.close()
+            tmp_out.replace(output)
+        finally:
+            tmp_out.unlink(missing_ok=True)
+            tmp_journal.unlink(missing_ok=True)
+    finally:
+        source.close()
+
+    write_manifest(output, force=True)
+    print(f"Indexed name_forms(seq) in {output}", file=sys.stderr)
+    return True
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=default_output())
@@ -184,7 +243,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--url", default=JMNEDICT_URL)
     parser.add_argument("--cache-dir", type=Path, default=default_cache_dir())
     parser.add_argument("--no-download", action="store_true")
+    parser.add_argument(
+        "--ensure-index",
+        action="store_true",
+        help="Ensure idx_name_forms_seq and manifest on an existing sqlite.",
+    )
     args = parser.parse_args(argv)
+    if args.ensure_index:
+        ensure_index(args.output)
+        return 0
     build(
         output=args.output,
         input_path=args.input,
