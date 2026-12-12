@@ -16,7 +16,8 @@ See `tools/build_jmdict_sqlite/README.md` for flags, schema, fixtures, and EDRDG
 Read-only JMnedict asset (proper names). **Not committed** either.
 
 The same native builds generate it when the file is missing or under 40 MiB
-(`tools/ensure_jmnedict.sh`) and fail the build if that step fails. Chrome
+(`tools/ensure_jmnedict.sh`), ensure `idx_name_forms_seq` and its `.manifest.json`
+when the file already exists, and fail the build if that step fails. Chrome
 does not. The app copies it on the first name lookup, not at launch. Without
 the file, lookup stays on JMdict and does not crash.
 
@@ -37,7 +38,9 @@ Read-only stroke-order data (KanjiVG, ADR-0007). **Not committed** either.
 python3 tools/build_kanjivg_sqlite/build_kanjivg_sqlite.py
 ```
 
-Without it the app still runs: the kanji ficha just hides the stroke-order
-play button. Release builds must bake it. See
+Native builds (`android`, `ios`, `macos`, `linux`) run `tools/check_kanjivg.py`
+and stop with an error if `kanjivg.sqlite` or `kanjivg.sqlite.manifest.json` is
+missing or out of sync. On targets without the native hook (such as web), the
+kanji ficha hides the stroke-order play button when the asset is absent. See
 `tools/build_kanjivg_sqlite/README.md` for schema, size, and the CC BY-SA 3.0
 notice.

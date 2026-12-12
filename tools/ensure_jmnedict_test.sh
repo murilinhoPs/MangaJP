@@ -9,9 +9,11 @@ trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/bin"
 cat > "$tmp/bin/python3" << 'EOF'
 #!/bin/sh
-case "$1" in
-  */dictionary_manifest.py) exec /usr/bin/python3 "$@" ;;
-esac
+for arg in "$@"; do
+  case "$arg" in
+    */dictionary_manifest.py|--ensure-index) exec /usr/bin/python3 "$@" ;;
+  esac
+done
 echo called > "$JMNEDICT_TEST_MARK"
 exit 1
 EOF
@@ -20,11 +22,30 @@ chmod +x "$tmp/bin/python3"
 out="$tmp/jmnedict.sqlite"
 mark="$tmp/called"
 
-printf '0123456789abcdef' > "$out"
+/usr/bin/python3 - "$out" << 'SQLITE_SEED'
+import sqlite3
+import sys
+
+con = sqlite3.connect(sys.argv[1])
+con.executescript(
+    """
+    CREATE TABLE names(seq INTEGER PRIMARY KEY, types TEXT, readings TEXT);
+    CREATE TABLE name_forms(text TEXT, seq INTEGER);
+    INSERT INTO names VALUES (100, '["fem"]', '["ことゆき"]');
+    INSERT INTO name_forms VALUES ('琴雪', 100);
+    """
+)
+con.close()
+SQLITE_SEED
+
 JMNEDICT_MIN_BYTES=10 JMNEDICT_OUTPUT="$out" JMNEDICT_TEST_MARK="$mark" \
   PATH="$tmp/bin:$PATH" bash "$root/tools/ensure_jmnedict.sh"
 if [[ -f "$mark" ]]; then
   echo "error: baker ran even though the sqlite was large enough" >&2
+  exit 1
+fi
+if [[ ! -f "$out.manifest.json" ]]; then
+  echo "error: ensure_jmnedict.sh did not write manifest sidecar" >&2
   exit 1
 fi
 

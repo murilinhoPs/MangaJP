@@ -337,7 +337,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "/bin/bash \"$PROJECT_DIR/../tools/ensure_jmdict.sh\" || exit 1\n/bin/bash \"$PROJECT_DIR/../tools/ensure_jmnedict.sh\" || exit 1\n\"$FLUTTER_ROOT\"/packages/flutter_tools/bin/macos_assemble.sh && touch Flutter/ephemeral/tripwire";
+			shellScript = "python3 \"$PROJECT_DIR/../tools/check_kanjivg.py\" || exit 1\n/bin/bash \"$PROJECT_DIR/../tools/ensure_jmdict.sh\" || exit 1\n/bin/bash \"$PROJECT_DIR/../tools/ensure_jmnedict.sh\" || exit 1\n\"$FLUTTER_ROOT\"/packages/flutter_tools/bin/macos_assemble.sh && touch Flutter/ephemeral/tripwire";
 		};
 /* End PBXShellScriptBuildPhase section */
 

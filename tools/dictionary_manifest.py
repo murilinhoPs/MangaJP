@@ -9,21 +9,22 @@ import sys
 import tempfile
 
 
-def write_manifest(asset: Path) -> None:
+def write_manifest(asset: Path, *, force: bool = False) -> None:
     asset = asset.resolve()
     target = Path(str(asset) + ".manifest.json")
     stat = asset.stat()
     # Build hooks run often. Rehash only if the baked file changed.
     stamp = {"size": stat.st_size, "mtime_ns": stat.st_mtime_ns}
-    try:
-        current = json.loads(target.read_text())
-        if (isinstance(current, dict)
-                and all(current.get(k) == v for k, v in stamp.items())
-                and isinstance(current.get("sha256"), str)
-                and re.fullmatch(r"[a-f0-9]{64}", current["sha256"])):
-            return
-    except (OSError, ValueError, KeyError, TypeError):
-        pass
+    if not force:
+        try:
+            current = json.loads(target.read_text())
+            if (isinstance(current, dict)
+                    and all(current.get(k) == v for k, v in stamp.items())
+                    and isinstance(current.get("sha256"), str)
+                    and re.fullmatch(r"[a-f0-9]{64}", current["sha256"])):
+                return
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
     digest = hashlib.sha256()
     with asset.open("rb") as source:
         for chunk in iter(lambda: source.read(1024 * 1024), b""):
