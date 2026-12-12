@@ -563,22 +563,35 @@ class _PageDetailPageState extends ConsumerState<PageDetailPage>
     _imageSize = null;
     _imageOrientation = 1;
     _imageResolved = false;
-    ref.read(pageImageStoreProvider).resolvePageImagePath(imagePath).then((
-      resolved,
-    ) async {
-      final size = resolved == null ? null : await pageImagePixelSize(resolved);
-      final orientation = resolved == null
+    _loadImageSize(imagePath, gen);
+  }
+
+  Future<void> _loadImageSize(String imagePath, int gen) async {
+    String? resolved;
+    Size? size;
+    var orientation = 1;
+    try {
+      resolved = await ref
+          .read(pageImageStoreProvider)
+          .resolvePageImagePath(imagePath);
+      size = resolved == null ? null : await pageImagePixelSize(resolved);
+      orientation = resolved == null
           ? 1
           : await pageImageExifOrientation(resolved);
-      if (!mounted || gen != _imageLoadGen) {
-        return;
-      }
-      setState(() {
-        _resolvedImagePath = resolved;
-        _imageSize = size;
-        _imageOrientation = orientation;
-        _imageResolved = true;
-      });
+    } catch (_) {
+      // Keep persisted OCR usable when storage or image reads fail.
+      resolved = null;
+      size = null;
+      orientation = 1;
+    }
+    if (!mounted || gen != _imageLoadGen) {
+      return;
+    }
+    setState(() {
+      _resolvedImagePath = resolved;
+      _imageSize = size;
+      _imageOrientation = orientation;
+      _imageResolved = true;
     });
   }
 

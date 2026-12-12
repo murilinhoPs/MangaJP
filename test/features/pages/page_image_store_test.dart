@@ -95,6 +95,99 @@ void main() {
     expect(normalizePageImagePath(null), isNull);
   });
 
+  test('nested legacy paths resolve to the image in the current container', () async {
+    final dir = Directory.systemTemp.createTempSync('page-nested-');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final image = File('${dir.path}/pages/book/vol1/page.png');
+    image.parent.createSync(recursive: true);
+    image.writeAsBytesSync([1, 2, 3]);
+    final store = PageImageStore(documentsPath: dir.path);
+    for (final stored in [
+      '/old-ios/Documents/pages/book/vol1/page.png',
+      r'C:\old\Documents\pages\book\vol1\page.png',
+      'pages/book/vol1/page.png',
+    ]) {
+      final resolved = await store.resolvePageImagePath(stored);
+      expect(resolved, image.path);
+      expect(File(resolved!).readAsBytesSync(), [1, 2, 3]);
+    }
+  });
+
+  test('normalization preserves nested page paths without traversal', () {
+    expect(
+      normalizePageImagePath('/old/Documents/pages/book/vol1/p.png'),
+      'pages/book/vol1/p.png',
+    );
+    expect(
+      normalizePageImagePath(r'C:\old\pages\book\p.png'),
+      'pages/book/p.png',
+    );
+    expect(normalizePageImagePath('pages/book/p.png'), 'pages/book/p.png');
+    expect(normalizePageImagePath('/old/pages/book/pages/p.png'),
+        'pages/book/pages/p.png');
+    for (final path in [
+      '/old/pages/../p.png',
+      '/old/pages/book/../../p.png',
+      '/old/pages/',
+      '/old/pages/book//p.png',
+    ]) {
+      expect(normalizePageImagePath(path), path);
+    }
+  });
+
+  test(
+    'beforeOpen migrates persisted paths on reopen and remains idempotent',
+    () async {
+      final dir = Directory.systemTemp.createTempSync('page-path-migration-');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final file = File('${dir.path}/app.sqlite');
+      final seed = AppDatabase(NativeDatabase(file));
+      final paths = <String, String?>{
+        'ios': '/var/mobile/OLD/Documents/pages/book/p1.png',
+        'flat': '/var/mobile/OLD/Documents/pages/flat.png',
+        'windows': r'C:\Users\old\Documents\pages\book\p2.png',
+        'relative': 'pages/book/p3.png',
+        'external': '/tmp/unrelated.png',
+        'empty': '',
+        'none': null,
+      };
+      try {
+        for (final entry in paths.entries) {
+          await seed.pagesDao.insertPage(
+            CapturedPagesCompanion.insert(
+              id: entry.key,
+              sha256: entry.key,
+              createdAt: DateTime.utc(2026),
+              imagePath: Value(entry.value),
+            ),
+          );
+        }
+      } finally {
+        await seed.close();
+      }
+      final expected = {
+        ...paths,
+        'ios': 'pages/book/p1.png',
+        'flat': 'pages/flat.png',
+        'windows': 'pages/book/p2.png',
+      };
+      for (var i = 0; i < 2; i++) {
+        final reopened = AppDatabase(NativeDatabase(file));
+        try {
+          final rows = await reopened.pagesDao.listPages();
+          expect({for (final row in rows) row.id: row.imagePath}, expected);
+          expect(
+            (await reopened.customSelect('PRAGMA user_version').getSingle())
+                .read<int>('user_version'),
+            11,
+          );
+        } finally {
+          await reopened.close();
+        }
+      }
+    },
+  );
+
   test('migrateAbsolutePageImagePaths migrates legacy rows and is idempotent', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);

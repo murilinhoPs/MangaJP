@@ -18,12 +18,14 @@ import 'package:manga_jp/features/dictionary/data/jmdict_service.dart';
 import 'package:manga_jp/features/dictionary/presentation/lookup_sheet.dart';
 import 'package:manga_jp/features/home/presentation/home_page.dart';
 import 'package:manga_jp/features/pages/data/ocr_blocks_json.dart';
+import 'package:manga_jp/features/pages/data/page_image_store.dart';
 import 'package:manga_jp/features/pages/domain/ocr_block_geometry.dart';
 import 'package:manga_jp/features/pages/domain/page_labels.dart';
 import 'package:manga_jp/features/pages/presentation/ocr_overlay.dart';
 import 'package:manga_jp/features/pages/presentation/page_detail_page.dart';
 import 'package:manga_jp/features/pages/presentation/page_image.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../dictionary/bake_jmdict_fixture.dart';
 
@@ -514,6 +516,52 @@ void main() {
     expect(image.bottom, lessThanOrEqualTo(bar.top + 0.5));
   });
 
+  for (final size in [_phone, _desktop]) {
+    testWidgets(
+      'failed image path resolution falls back to usable text at $size',
+      (tester) async {
+        await _openPage(
+          tester,
+          size: size,
+          jmdictPath: jmdictPath,
+          imagePath: 'pages/old.png',
+          cropId: 'failed-path',
+          imageStore: _FailingImageStore(),
+        );
+        expect(find.byKey(PageDetailKeys.image), findsNothing);
+        expect(_toggle(size.width >= 900), findsNothing);
+        expect(find.byType(CircularProgressIndicator), findsNothing);
+        expect(find.text('猫を食べた。'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.tap(find.byKey(PageDetailKeys.ocrText));
+        await tester.pumpAndSettle();
+        expect(find.byKey(LookupSheetKeys.sheet), findsOneWidget);
+      },
+    );
+
+    testWidgets('legacy PNG lost after reinstall keeps text at $size', (
+      tester,
+    ) async {
+      debugPageImageUsePlaceholder = false;
+      final current = Directory.systemTemp.createTempSync('page-reinstall-');
+      addTearDown(() => current.deleteSync(recursive: true));
+      await _openPage(
+        tester,
+        size: size,
+        jmdictPath: jmdictPath,
+        imagePath: '/old-ios-container/Documents/pages/book/lost.png',
+        cropId: 'lost-png',
+        imageStore: PageImageStore(documentsPath: current.path),
+      );
+      expect(File('${current.path}/pages/book/lost.png').existsSync(), isFalse);
+      expect(find.byKey(PageDetailKeys.image), findsNothing);
+      expect(_toggle(size.width >= 900), findsNothing);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.text('猫を食べた。'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('orphan image_path falls back to text cards', (tester) async {
     debugPageImageUsePlaceholder = false;
     await _openPage(
@@ -769,6 +817,7 @@ Future<void> _openPage(
   required String jmdictPath,
   required String cropId,
   String? imagePath,
+  PageImageStore? imageStore,
   String? extraCropId,
   double extraLeft = 0.55,
   double extraTop = 0.15,
@@ -827,6 +876,8 @@ Future<void> _openPage(
     MangaJpApp(
       overrides: [
         appDatabaseProvider.overrideWith((ref) => db),
+        if (imageStore != null)
+          pageImageStoreProvider.overrideWith((ref) => imageStore),
         jmdictServiceProvider.overrideWith((ref) async {
           final service = JmdictService()..openFile(jmdictPath);
           ref.onDispose(service.close);
@@ -839,4 +890,11 @@ Future<void> _openPage(
   const PageDetailRoute(id: pageId).go(tester.element(find.byType(HomePage)));
   await tester.pumpAndSettle();
   expect(find.byType(PageDetailPage), findsOneWidget);
+}
+
+class _FailingImageStore extends PageImageStore {
+  @override
+  Future<String?> resolvePageImagePath(String? storedPath) async {
+    throw MissingPlatformDirectoryException('Documents unavailable');
+  }
 }
