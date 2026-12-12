@@ -140,6 +140,82 @@ class BuildAssetsTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(before, [(p.read_bytes(), p.stat().st_mtime_ns) for p in [asset, manifest]])
 
+    def test_ensure_index_cleans_stale_idx_tmp_even_when_already_indexed(self):
+        dict_dir = Path(self.tmp.name) / "dict"
+        dict_dir.mkdir()
+        asset = dict_dir / "jmnedict.sqlite"
+        with sqlite3.connect(asset) as con:
+            con.executescript("""
+                CREATE TABLE names(seq INTEGER PRIMARY KEY, types TEXT, readings TEXT);
+                CREATE TABLE name_forms(text TEXT, seq INTEGER);
+                CREATE INDEX idx_name_forms_seq ON name_forms(seq);
+                INSERT INTO names VALUES (100, '["fem"]', '["ことゆき"]');
+                INSERT INTO name_forms VALUES ('琴雪', 100), ('ことゆき', 100);
+            """)
+        subprocess.run(
+            [sys.executable, str(ROOT / "tools/dictionary_manifest.py"), str(asset)],
+            check=True,
+        )
+        manifest = Path(str(asset) + ".manifest.json")
+        before = [(p.read_bytes(), p.stat().st_mtime_ns) for p in [asset, manifest]]
+        stale_tmp = Path(str(asset) + ".idx.tmp")
+        stale_journal = Path(str(stale_tmp) + "-journal")
+        stale_tmp.write_bytes(b"stale temp payload")
+        stale_journal.write_bytes(b"stale journal")
+
+        env = {**os.environ, "JMNEDICT_OUTPUT": str(asset), "JMNEDICT_MIN_BYTES": "1"}
+        result = subprocess.run(
+            ["bash", str(ROOT / "tools/ensure_jmnedict.sh")],
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(stale_tmp.exists())
+        self.assertFalse(stale_journal.exists())
+        self.assertEqual(before, [(p.read_bytes(), p.stat().st_mtime_ns) for p in [asset, manifest]])
+        self.assertEqual(
+            sorted(p.name for p in dict_dir.iterdir()),
+            ["jmnedict.sqlite", "jmnedict.sqlite.manifest.json"],
+        )
+
+    def test_ensure_index_stages_temp_file_outside_asset_dir(self):
+        from unittest import mock
+        from build_jmnedict_sqlite import build_jmnedict_sqlite as jmnedict
+
+        dict_dir = Path(self.tmp.name) / "dict"
+        dict_dir.mkdir()
+        asset = dict_dir / "jmnedict.sqlite"
+        with sqlite3.connect(asset) as con:
+            con.executescript("""
+                CREATE TABLE names(seq INTEGER PRIMARY KEY, types TEXT, readings TEXT);
+                CREATE TABLE name_forms(text TEXT, seq INTEGER);
+                INSERT INTO names VALUES (100, '["fem"]', '["ことゆき"]');
+                INSERT INTO name_forms VALUES ('琴雪', 100), ('ことゆき', 100);
+            """)
+
+        staged_paths = []
+        real_replace = Path.replace
+
+        def record_replace(path_self, target):
+            if Path(target).resolve() == asset.resolve():
+                staged_paths.append(path_self)
+            return real_replace(path_self, target)
+
+        with mock.patch.object(Path, "replace", record_replace):
+            changed = jmnedict.ensure_index(asset)
+
+        self.assertTrue(changed)
+        self.assertEqual(len(staged_paths), 1)
+        staged = staged_paths[0]
+        self.assertNotEqual(staged.parent.resolve(), dict_dir.resolve())
+        self.assertEqual(staged.parent.stat().st_dev, dict_dir.stat().st_dev)
+        self.assertFalse(staged.exists())
+        self.assertEqual(
+            sorted(p.name for p in dict_dir.iterdir()),
+            ["jmnedict.sqlite", "jmnedict.sqlite.manifest.json"],
+        )
+
     def test_native_hooks_check_before_flutter_bundles(self):
         for platform in ["ios", "macos"]:
             text = (ROOT / platform / "Runner.xcodeproj/project.pbxproj").read_text()
